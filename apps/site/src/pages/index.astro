@@ -10,8 +10,9 @@ import Icon from "../components/Icon.astro";
 import { brand, type BrandKey } from "../lib/brands";
 
 /**
- * The six offers, in the order Ben set on 2026-12-03. Every row links to the brand's own site, taken from
- * lib/brands.ts so the address is written in one place. Items 4 to 6 are three faces of YourTal.
+ * The six ways, in the order Ben set on 2026-12-03, each written as what the business gets. Every row links to
+ * the brand's own site, taken from lib/brands.ts so the address is written in one place. Items 4 to 6 are three
+ * faces of YourTal. The audience is the business: you, with consumers as "your customers" or "people".
  */
 interface Offer {
   key: BrandKey;
@@ -22,43 +23,43 @@ interface Offer {
 const offers: Offer[] = [
   {
     key: "ftr",
-    title: "A bigger tax refund, guaranteed, and it's free",
-    text: "Pick your occupation and Free Tax Returns walks you through the deductions people in your job tend to miss. No fees. You copy the totals into your own return on myGov.",
+    title: "Know their job, and their income bracket",
+    text: "People choose Free Tax Returns to get a bigger refund, guaranteed, with no fees. To do it they tell it their occupation. You get occupation and income-bracket profiles of your customers, counted in groups.",
   },
   {
     key: "snapapp",
-    title: "Receipts and expenses, tracked and protected",
-    text: "Snap a receipt and SnapApps reads every line, splits GST-free from taxable and keeps a true copy for five years. Work expenses go straight across to Free Tax Returns.",
+    title: "See where your customers spend",
+    text: "People snap receipts in SnapApps to track and protect their expenses. You see where your customers shop, by suburb, and what they buy by category, counted in groups.",
   },
   {
     key: "spambank",
-    title: "SpamBank: create your anonymous avatar",
-    text: "Get a name that isn't yours and an email address we issue (your avatar's phone number and P.O. Box are coming). Spam and bulk mail get filed away at the door.",
+    title: "Reach people who are glad to hear from you",
+    text: "Every member takes part under an anonymous avatar: a name that isn't theirs and an email address SpamBank issues (a phone number and P.O. Box are coming). Spam is filtered at the door, so people stay willing to take part.",
   },
   {
     key: "yourtal",
-    title: "YourTal: get paid to take part, on every channel",
-    text: "Businesses pay for people who take part. You're rewarded in cash, points, coupons, freebies, prizes and instant gifts, whether a business reaches you online, on TV, on radio, in print, by mail or text, with a sample or at an event.",
+    title: "Pay for participation, on every channel",
+    text: "You pay for people who take part, not for impressions. Online, TV, radio, print, direct mail, text, sampling and events. Guaranteed participation or you don't pay.",
   },
   {
     key: "yourtal",
-    title: "YourTal: the discount library and the tender",
-    text: "Search coupons that match what you're about to buy. Or put the purchase up for tender and let businesses compete for it.",
+    title: "Be there when they're about to buy",
+    text: "Put your coupons in the discount library, found by people searching for what you sell. Or answer a customer's tender and compete for the purchase.",
   },
   {
     key: "yourtal",
-    title: "YourTal: freebies and competitions, filled in for you",
-    text: "Enter freebies and competitions without typing your life story. The entry form fills itself in with your avatar's name and contacts, so businesses never get your real ones.",
+    title: "Run freebies and competitions people finish",
+    text: "Entries arrive filled in with the member's avatar name and contacts, so people finish them. You get complete entries and never see a member's real details.",
   },
 ];
 
-const gets = [
+const why = [
   {
     h: "Hand-picked participants",
-    p: "You choose who takes part. Target by interest and by district, from suburb to postcode, and add occupation and spending as the profiles deepen.",
+    p: "You choose who takes part. Target by interest and by district, from suburb to postcode, and add occupation and spending as profiles deepen.",
   },
   {
-    h: "Pay for participation",
+    h: "You pay for participation",
     p: "You pay for people who take part. Guaranteed participation or you don't pay, and guaranteed attention for your brand.",
   },
   {
@@ -66,37 +67,101 @@ const gets = [
     p: "Online, TV, radio, print, direct mail, text, sampling and events. Video runs on YourTal now, and the other channels are being added.",
   },
   {
-    h: "The deepest consumer profiles",
+    h: "Rewards that are real",
+    p: "Your customers are rewarded in vouchers, coupons, freebies, prizes, cash and points. You deposit the cash part, unspent cash is refunded, and the rest keeps people taking part after it runs out.",
+  },
+  {
+    h: "An avatar people trust",
+    p: "Each member takes part under an anonymous avatar, so they engage more freely. You get the participation without their real details.",
+  },
+  {
+    h: "Deep profiles",
     p: "Occupation questionnaires from Free Tax Returns, receipts from SnapApps, declared interests from YourTal. Each brand a member uses deepens the picture.",
   },
   {
-    h: "Aggregated, privacy-safe results",
-    p: "Reports describe groups, never a person. Any group under 10 shows as “⁠<10”, and you never see a member's real name or contacts.",
+    h: "Privacy-safe, aggregated results",
+    p: "Reports describe groups, never a person. Any group under 10 shows as “⁠<10”.",
+  },
+];
+
+const roles = [
+  {
+    who: "Owner",
+    cares: "Whether the money works",
+    p: "You pay for people who take part, not for impressions. Guaranteed participation or you don't pay, and unspent cash comes back.",
+  },
+  {
+    who: "Marketing manager",
+    cares: "Choosing the right people",
+    p: "You pick who takes part by interest and district, set the reward and see results by campaign and by brand.",
+  },
+  {
+    who: "Ads and media manager",
+    cares: "Reach and proof",
+    p: "You buy participation across the channels you already plan, and read completion, accuracy, recall and redemptions for each campaign.",
+  },
+];
+
+const flow = [
+  { h: "Tell us who", p: "Who you sell to, where, and what you want them to do." },
+  {
+    h: "Pick the people",
+    p: "Choose participants by interest and district. Profiles from the sister brands sharpen the pick.",
+  },
+  {
+    h: "Set the reward",
+    p: "Choose the mix: vouchers, coupons, freebies, prizes, cash, points. Set a total and a daily budget.",
+  },
+  { h: "We review it", p: "Every campaign is checked before it goes live." },
+  { h: "They take part", p: "You pay for participation, and only when people take part." },
+  { h: "You read the results", p: "Grouped results for the campaign and the brand." },
+];
+
+const faq = [
+  {
+    q: "What do I pay for?",
+    a: "Participation: people who actually take part. Guaranteed participation or you don't pay. You deposit the cash part of the reward and unspent cash is refunded.",
+  },
+  {
+    q: "How do I choose who sees it?",
+    a: "By interest and by district, from suburb to postcode. As the profiles deepen you can add occupation and spending.",
+  },
+  {
+    q: "Where does it run?",
+    a: "Video runs on YourTal today. Online, TV, radio, print, direct mail, text, sampling and events are the channels we are adding.",
+  },
+  {
+    q: "How are results reported?",
+    a: "By campaign and by brand: completion, accuracy, recall and redemptions. Always grouped, never one person, and any group under 10 shows as “⁠<10”.",
+  },
+  {
+    q: "What do people receive?",
+    a: "Vouchers, coupons, freebies, prizes, cash and points, depending on what you set. They take part under an anonymous avatar, so you never see their real name or contacts.",
   },
 ];
 ---
 
 <Base
-  title="GOD (Global Omni Data): six ways to get more back, and one way to reach the people who take part"
-  description="GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. Six ways Australians get more back, then what brands get: hand-picked participants, pay for participation, every channel and privacy-safe results."
+  title="GOD (Global Omni Data): six ways we put your brand in front of people who chose to be there"
+  description="GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. You pay for participation, pick who takes part, reach them on every channel and read privacy-safe results."
 >
   <div class="index">
     <section class="intro night" aria-labelledby="h1">
       <div class="intro-in">
         <p class="kicker">Global Omni Data · Australia</p>
-        <h1 id="h1">Six ways to get more back</h1>
+        <h1 id="h1">Six ways we put your brand in front of people who chose to be there</h1>
         <p class="lede">
           GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. Each
-          has its own site. Start at the top of the list.
+          one gives you something different: reach, attention, data or results. Start at the top.
         </p>
-        <a class="go" href="#for-brands">
-          Own a brand? See what brands get
+        <a class="go" href="/contact/">
+          Talk to us
           <Icon name="arrow" />
         </a>
       </div>
     </section>
 
-    <section class="list" aria-label="The six offers, in order">
+    <section class="list" aria-label="The six ways, in order">
       <ol class="offers">
         {offers.map((o, i) => {
           const b = brand(o.key);
@@ -126,33 +191,15 @@ const gets = [
     </section>
   </div>
 
-  <section class="sec tint" id="avatar">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">Behind items 3 to 6</p>
-        <h2>One avatar. Your real details stay yours.</h2>
-        <p class="lede">
-          Businesses deal with your avatar: a name that isn't yours and an email address we issue.
-          Its phone number and P.O. Box are coming. You are paid, entered and discounted under that
-          name, and your real details never leave you.
-        </p>
-        <p class="small">
-          The deeper your profile, the more you earn. Free Tax Returns, SnapApps and SpamBank each
-          add to it.
-        </p>
-      </div>
-      <AvatarCard />
-    </div>
-  </section>
-
-  <section class="night brands" id="for-brands">
+  <section class="night brands" id="why">
     <div class="wrap">
       <div class="bhead">
         <div>
-          <p class="kicker">For brands</p>
-          <h2>Pay for the people who take part. Choose who they are.</h2>
+          <p class="kicker">Why GOD</p>
+          <h2>You pay for the people who take part, and you choose who they are</h2>
           <p class="lede">
-            GOD is where a business finds participants, instead of buying attention and hoping.
+            Most media sells you a chance of being seen. GOD sells you participation from people you
+            picked.
           </p>
           <div class="row">
             <a class="btn btn-primary" href="/for-brands/">
@@ -172,7 +219,7 @@ const gets = [
         </figure>
       </div>
       <ol class="gets">
-        {gets.map((g, i) => (
+        {why.map((g, i) => (
           <li>
             <span class="num">{i + 1}</span>
             <h3>{g.h}</h3>
@@ -180,6 +227,111 @@ const gets = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Who it is for</p>
+        <h2>Built for the people who answer for the budget</h2>
+      </div>
+      <ul class="roles">
+        {roles.map((r) => (
+          <li>
+            <p class="meta">{r.who}</p>
+            <h3>{r.cares}</h3>
+            <p>{r.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint" id="campaign">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How a campaign runs with us</p>
+        <h2>From a brief to a result in six steps</h2>
+      </div>
+      <ol class="flow">
+        {flow.map((f, i) => (
+          <li>
+            <span class="num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">What you will see</p>
+        <h2>Results for each campaign and each brand</h2>
+        <p class="lede">
+          Every report is grouped. You see how many people took part, never who they are, and any
+          group under 10 shows as &ldquo;&#8288;&lt;10&rdquo;.
+        </p>
+      </div>
+      <ul class="ledger">
+        <li>
+          <span>Per campaign</span>
+          <span>Completion, accuracy, recall and redemptions.</span>
+        </li>
+        <li>
+          <span>Per brand</span>
+          <span>The same measures rolled up across all your campaigns.</span>
+        </li>
+        <li>
+          <span>
+            Per question <em class="soon">Coming</em>
+          </span>
+          <span>
+            A funnel for each question: how many people reached question 1, how many reached
+            question 4, how many attempted each one and how many got it right.
+          </span>
+        </li>
+        <li>
+          <span>Per person</span>
+          <span>Not shown. Results stay aggregate and privacy-safe.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint" id="avatar">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Why people engage</p>
+        <h2>Your customers take part as an avatar</h2>
+        <p class="lede">
+          Each member deals with you through an anonymous avatar: a name that isn't theirs and an
+          email address SpamBank issues. A phone number and P.O. Box are coming. People are more
+          willing to take part when their real details stay theirs, and you get the participation
+          without them.
+        </p>
+      </div>
+      <AvatarCard />
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Questions from buyers</p>
+        <h2>What you will want to know first</h2>
+      </div>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -194,8 +346,8 @@ const gets = [
         </div>
         <div class="stack">
           <p class="lede">
-            Every count that can reach a brand passes through one threshold. The rules are written
-            into the software, not left to good intentions.
+            Every count that can reach you passes through one threshold. The rules are written into
+            the software, not left to good intentions.
           </p>
           <a class="go" href="/privacy/">
             Read our privacy standard
@@ -207,7 +359,12 @@ const gets = [
     </div>
   </section>
 
-  <Cta />
+  <Cta
+    title="Tell us who you want to reach"
+    lede="Tell us who you sell to and what you want them to do. We reply within two business days with who could take part, what it would cost and how long it would take."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={{ href: "/for-brands/", label: "What brands get" }}
+  />
 </Base>
 
 <style>
@@ -232,8 +389,8 @@ const gets = [
     max-width: 30rem;
   }
   .intro h1 {
-    font-size: clamp(3rem, 1.6rem + 3.6vw, 5rem);
-    line-height: 1;
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+    line-height: 1.04;
   }
   .intro .lede {
     margin: 4px 0 8px;
@@ -355,8 +512,8 @@ const gets = [
     margin-bottom: 72px;
   }
   .bhead h2 {
-    font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
-    max-width: 14ch;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    max-width: 16ch;
   }
   .bhead .lede {
     margin: 20px 0 32px;
@@ -369,14 +526,15 @@ const gets = [
   }
   .gets {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     list-style: none;
     border-top: 1px solid var(--night-line);
   }
   .gets li {
-    padding: 28px 24px 0 0;
+    padding: 28px 24px 24px 0;
+    border-bottom: 1px solid var(--night-line);
   }
-  .gets li + li {
+  .gets li:not(:nth-child(4n + 1)) {
     padding-left: 24px;
     border-left: 1px solid var(--night-line);
   }
@@ -402,10 +560,9 @@ const gets = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .gets li,
-    .gets li + li {
+    .gets li:not(:nth-child(4n + 1)) {
       padding: 24px 16px 24px 0;
       border-left: 0;
-      border-bottom: 1px solid var(--night-line);
     }
     .gets li:nth-child(even) {
       padding-left: 16px;
@@ -429,6 +586,99 @@ const gets = [
     .gets li:nth-child(even) {
       padding-left: 0;
       border-left: 0;
+    }
+  }
+
+  .roles,
+  .flow {
+    display: grid;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flow {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .roles li,
+  .flow li {
+    padding: 28px 24px 8px 0;
+  }
+  .roles li + li,
+  .flow li + li {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .roles h3 {
+    margin: 8px 0 10px;
+    font-family: var(--f-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+  }
+  .roles p:not(.meta),
+  .flow p {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .flow .num {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+  .flow h3 {
+    margin-bottom: 8px;
+  }
+  .soon {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font: 500 0.75rem/1.4 var(--f-mono);
+    font-style: normal;
+    color: var(--ink-2);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq details:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    padding: 20px 0;
+    font-weight: 560;
+    cursor: pointer;
+  }
+  .faq details p {
+    margin: 0 0 20px;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+  @media (max-width: 1100px) {
+    .flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .flow li:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .flow li:nth-child(n + 4) {
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 720px) {
+    .roles,
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .roles li,
+    .roles li + li,
+    .flow li,
+    .flow li + li {
+      padding: 24px 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
     }
   }
 </style>
