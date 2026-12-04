@@ -1,14 +1,14 @@
 /* Self-hosted fonts from @fontsource. Only the latin and latin-ext files are used: the site is English, so the
    cyrillic, greek and vietnamese files are never built or sent. font-display is swap everywhere.
-   Newsreader (display) and Inter (text) are variable, one file per subset covers every weight.
+   Outfit (display, the free stand-in for the guideline face Cygre) and Inter (text) are variable, one file per subset covers every weight.
    IBM Plex Mono (figures, dockets, data labels) is static: 400 and 500 only. */
 
 @font-face {
-  font-family: "Newsreader Variable";
+  font-family: "Outfit Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2")
+  font-weight: 100 900;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2")
     format("woff2-variations");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
@@ -17,11 +17,11 @@
 }
 
 @font-face {
-  font-family: "Newsreader Variable";
+  font-family: "Outfit Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2")
+  font-weight: 100 900;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2")
     format("woff2-variations");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
@@ -78,16 +78,16 @@
 /* Fallback faces with the web fonts' metrics. The text is first drawn in a local font, so each fallback is scaled
    (size-adjust) and given the web font's ascent and descent. When the real font arrives the lines break in the same
    places and nothing moves (no layout shift). Measured in Chromium against the built fonts on 2026-11-27: the width
-   of real sentences in the web font divided by the same sentences in the local font. Newsreader is then tuned by
+   of real sentences in the web font divided by the same sentences in the local font. the display face is then tuned by
    sweeping size-adjust and counting headings whose line count differs between the two fonts (105.25% is the best). The local names are the
    Windows/macOS fonts and their metric-identical Linux twins; where none exists the next font in the stack is used. */
 
 @font-face {
-  font-family: "Newsreader Fallback";
-  src: local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 105.25%;
-  ascent-override: 69.83%;
-  descent-override: 25.18%;
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }
 

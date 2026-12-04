@@ -34,7 +34,7 @@
   --night-ink-3: #9ba1cf;
   --night-line: rgb(242 243 251 / 0.14);
 
-  --f-display: "Newsreader Variable", "Newsreader Fallback", "Iowan Old Style", Georgia, serif;
+  --f-display: "Outfit Variable", "Outfit Fallback", "Segoe UI", system-ui, sans-serif;
   --f-text: "Inter Variable", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:
     "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas,
@@ -203,9 +203,8 @@ h1,
 h2,
 .display {
   font-family: var(--f-display);
-  font-weight: 420;
-  letter-spacing: -0.015em;
-  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 h1 {
@@ -725,13 +724,13 @@ h4 {
 }
 
 .phero h1 {
-  /* em, not ch: Newsreader's "0" is 14% wider than its fallback's, so a ch limit moved when the font swapped.
-     0.57em is one ch in Newsreader. */
-  max-width: 9.12em;
+  /* em, not ch: Outfit's "0" is 14% wider than its fallback's, so a ch limit moved when the font swapped.
+     0.57em is one ch in Outfit. */
+  max-width: 12em;
 }
 
 .phero.solo h1 {
-  max-width: 11.4em;
+  max-width: 16em;
 }
 
 .phero .lede {

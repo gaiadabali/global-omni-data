@@ -4,6 +4,7 @@ import PageHero from "../../components/PageHero.astro";
 import GroupDiagram from "../../components/GroupDiagram.astro";
 import BrandLockup from "../../components/BrandLockup.astro";
 import BrandLinks from "../../components/BrandLinks.astro";
+import AvatarCard from "../../components/AvatarCard.astro";
 import Phone from "../../components/Phone.astro";
 import Browser from "../../components/Browser.astro";
 import MailMock from "../../components/MailMock.astro";
@@ -11,7 +12,6 @@ import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { BRANDS, brand } from "../../lib/brands";
 import { NOTICE } from "../../lib/notice";
-import ytHome from "../../assets/screens/yourtal-home.webp";
 import saHome from "../../assets/screens/snapapp-home-desktop.webp";
 import ftrWorksheet from "../../assets/screens/ftr-worksheet.webp";
 
@@ -65,27 +65,27 @@ const stays = [
     <div class="wrap">
       <h2 class="visually-hidden">The four brands</h2>
       <div class="panels">
-        <article data-brand="yourtal" class="panel split" data-reveal>
+        <article data-brand="ftr" class="panel split" data-reveal>
           <div class="panel-text">
-            <BrandLockup brand="yourtal" name={yourtal.name} />
-            <p class="said">{yourtal.tagline}</p>
-            <p>{yourtal.summary}</p>
+            <BrandLockup brand="ftr" name={ftr.name} />
+            <p class="said">{ftr.tagline}</p>
+            <p>{ftr.summary}</p>
             <p class="small">
-              <b>For:</b> {yourtal.serves}
+              <b>For:</b> {ftr.serves}
             </p>
             <ul class="chips">
-              {yourtal.facts.map((f) => (
+              {ftr.facts.map((f) => (
                 <li class="chip">{f}</li>
               ))}
             </ul>
-            <span class={`status ${yourtal.status.kind}`}>{yourtal.status.label}</span>
-            <BrandLinks brand="yourtal" />
+            <span class={`status ${ftr.status.kind}`}>{ftr.status.label}</span>
+            <BrandLinks brand="ftr" />
           </div>
           <div class="panel-visual">
             <Phone
-              src={ytHome}
-              alt="The YourTal home screen: “Watch, learn, earn — and spend it where you live”, over a video from a local café"
-              caption="member.yourtal.gaiada.com · staging, demo data"
+              src={ftrWorksheet}
+              alt="Free Tax Returns, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
+              caption="freetaxreturns.com.au/worksheet"
             />
           </div>
         </article>
@@ -115,32 +115,7 @@ const stays = [
           </div>
         </article>
 
-        <article data-brand="ftr" class="panel split" data-reveal>
-          <div class="panel-text">
-            <BrandLockup brand="ftr" name={ftr.name} />
-            <p class="said">{ftr.tagline}</p>
-            <p>{ftr.summary}</p>
-            <p class="small">
-              <b>For:</b> {ftr.serves}
-            </p>
-            <ul class="chips">
-              {ftr.facts.map((f) => (
-                <li class="chip">{f}</li>
-              ))}
-            </ul>
-            <span class={`status ${ftr.status.kind}`}>{ftr.status.label}</span>
-            <BrandLinks brand="ftr" />
-          </div>
-          <div class="panel-visual">
-            <Phone
-              src={ftrWorksheet}
-              alt="Free Tax Returns, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
-              caption="freetaxreturns.com.au/worksheet"
-            />
-          </div>
-        </article>
-
-        <article data-brand="spambank" class="panel split flip" data-reveal>
+        <article data-brand="spambank" class="panel split" data-reveal>
           <div class="panel-text">
             <BrandLockup brand="spambank" name={spambank.name} />
             <p class="said">{spambank.tagline}</p>
@@ -158,6 +133,27 @@ const stays = [
           </div>
           <div class="panel-visual">
             <MailMock view="inbox" />
+          </div>
+        </article>
+
+        <article data-brand="yourtal" class="panel split flip" data-reveal>
+          <div class="panel-text">
+            <BrandLockup brand="yourtal" name={yourtal.name} />
+            <p class="said">{yourtal.tagline}</p>
+            <p>{yourtal.summary}</p>
+            <p class="small">
+              <b>For:</b> {yourtal.serves}
+            </p>
+            <ul class="chips">
+              {yourtal.facts.map((f) => (
+                <li class="chip">{f}</li>
+              ))}
+            </ul>
+            <span class={`status ${yourtal.status.kind}`}>{yourtal.status.label}</span>
+            <BrandLinks brand="yourtal" />
+          </div>
+          <div class="panel-visual">
+            <AvatarCard />
           </div>
         </article>
       </div>

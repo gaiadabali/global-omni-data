@@ -100,7 +100,7 @@ describe("brand links", () => {
   });
 
   it("has exactly one brand key per brand, three apps and one feature", () => {
-    expect(BRANDS.map((b) => b.key)).toEqual(["yourtal", "snapapp", "ftr", "spambank"]);
+    expect(BRANDS.map((b) => b.key)).toEqual(["ftr", "snapapp", "spambank", "yourtal"]);
     expect(BRANDS.filter((b) => b.kind === "app")).toHaveLength(3);
     expect(BRANDS.filter((b) => b.kind === "feature").map((b) => b.key)).toEqual(["spambank"]);
   });

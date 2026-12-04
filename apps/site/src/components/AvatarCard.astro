@@ -1,0 +1,113 @@
+---
+/**
+ * The avatar idea in one picture: the member's real details on one side, the avatar a business sees on the other.
+ * A drawn illustration with made-up sample details, not a screenshot of the product.
+ */
+---
+
+<figure class="av" aria-label="Sample screen: a member's real details kept private, and the anonymous avatar a business sees instead">
+  <div class="side you">
+    <p class="who">You</p>
+    <dl>
+      <div><dt>Name</dt><dd>Your real name</dd></div>
+      <div><dt>Email</dt><dd>Your own inbox</dd></div>
+      <div><dt>Phone</dt><dd>Your own number</dd></div>
+      <div><dt>Address</dt><dd>Your own street</dd></div>
+    </dl>
+    <p class="note">Stays with you</p>
+  </div>
+  <div class="gate" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+  </div>
+  <div class="side avatar">
+    <p class="who">Your avatar</p>
+    <dl>
+      <div><dt>Name</dt><dd>Quick Loris</dd></div>
+      <div><dt>Email</dt><dd class="num">quickloris@yourtal.gaiada.com</dd></div>
+      <div><dt>Phone</dt><dd>Coming soon</dd></div>
+      <div><dt>P.O. Box</dt><dd>Coming soon</dd></div>
+    </dl>
+    <p class="note">What a business sees</p>
+  </div>
+  <figcaption class="meta">Sample screen. The name and address are made up.</figcaption>
+</figure>
+
+<style>
+  .av {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0 16px;
+    align-items: stretch;
+    margin: 0;
+  }
+  .side {
+    padding: 24px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: var(--card);
+    min-width: 0;
+  }
+  .avatar {
+    border-color: var(--indigo-ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .who {
+    margin: 0 0 16px;
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .you dd {
+    color: var(--ink-3);
+  }
+  .note {
+    margin: 16px 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .gate {
+    display: grid;
+    place-items: center;
+  }
+  .gate svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--indigo-ink);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  figcaption {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) {
+    .av {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px 0;
+    }
+    .gate svg {
+      transform: rotate(90deg);
+    }
+  }
+</style>

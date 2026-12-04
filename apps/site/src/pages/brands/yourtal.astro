@@ -2,29 +2,59 @@
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
 import AddsStays from "../../components/AddsStays.astro";
-import Phone from "../../components/Phone.astro";
+import AvatarCard from "../../components/AvatarCard.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
-import ytHome from "../../assets/screens/yourtal-home.webp";
-import ytRewards from "../../assets/screens/yourtal-rewards.webp";
-import ytBusiness from "../../assets/screens/yourtal-business.webp";
 
 const steps = [
   {
-    h: "Watch",
-    p: "Pick a video from a local business, honestly labelled with its length and data cost before you start.",
+    h: "Pick",
+    p: "Choose what you want to take part in: a video, a question or two, a freebie, a competition.",
   },
   {
-    h: "Answer honestly",
-    p: "A question or two along the way, about what you just watched. No trick questions, no personal ones.",
+    h: "Play",
+    p: "Take part. The length, data cost and reward are shown before you start, and they never change once you do.",
   },
   {
-    h: "Earn and spend",
-    p: "Points land in your wallet and unlock within a few days. Spend them on real vouchers at the businesses you watched.",
+    h: "Get paid",
+    p: "Your reward lands in your wallet. Cash, points, coupons, freebies, prizes and instant gifts all sit side by side.",
   },
 ];
 
+const basket = [
+  "Cash",
+  "GOD points",
+  "A business's loyalty points",
+  "Discount coupons",
+  "Freebies",
+  "Prizes",
+  "Competition entries",
+  "Instant gifts",
+];
+
+const channels = "Online, TV, radio, print, direct mail, text, sampling and events";
+
 const viewers = [
+  {
+    h: "Cash-out",
+    p: "The cash part of a reward is yours to cash out.",
+  },
+  {
+    h: "Dollars that stretch",
+    p: "Each dollar in your wallet can be inflated at partner outlets to be worth up to $2.",
+  },
+  {
+    h: "The discount library and the tender",
+    p: "Search coupons that match what you're about to buy. Or put the purchase up for tender and let businesses compete for it.",
+  },
+  {
+    h: "Freebies and competitions, filled in for you",
+    p: "The entry form fills itself in with your avatar's name and contacts. Your avatar's phone number and P.O. Box are coming.",
+  },
+  {
+    h: "A prize vault, and a wallet you can trade from",
+    p: "Keep your prizes in one place. Trade or sell items from your wallet.",
+  },
   {
     h: "Terms before you press play",
     p: "The length, data cost, reward and scoring rule are shown first, and they never change once you start watching.",
@@ -52,6 +82,14 @@ const viewers = [
 ];
 
 const business = [
+  {
+    k: "Guaranteed participation",
+    v: "Guaranteed participation or you don't pay, and guaranteed attention for your brand.",
+  },
+  {
+    k: "Rewards that outlast the cash",
+    v: "You deposit the cash part of a reward and unspent cash is refunded. Coupons, freebies and prizes ride along, so people keep taking part after the cash runs out.",
+  },
   {
     k: "Make the campaign",
     v: "Upload a video, write the questions and set the reward. An accuracy bonus can be added, capped at 40% of the reward.",
@@ -81,29 +119,23 @@ const business = [
 
 <Base
   brand="yourtal"
-  title="YourTal: rewards for paying attention | GOD (Global Omni Data)"
-  description="YourTal is a video app for local businesses and the people near them. Viewers watch, answer a question or two, earn points and spend them on vouchers. Currently in staging review on demo data."
+  title="YourTal: get paid for taking part | GOD (Global Omni Data)"
+  description="YourTal pays you to take part. Cash, points, coupons, freebies, prizes and instant gifts, on every channel, behind an anonymous avatar. Businesses pay only for people who take part."
   ogImage="/og/yourtal.png"
 >
   <BrandHero
     brand="yourtal"
-    title="Rewards for paying attention, spent where you live"
-    lede="YourTal is a video app for local businesses and the people who live near them. Viewers watch, answer a question or two and earn points they spend on real vouchers. Businesses pay only for videos that were actually watched."
+    title="Get paid for taking part, on every channel"
+    lede="Businesses pay for people who take part. YourTal puts you first in line: you're rewarded in cash, points, coupons, freebies, prizes and instant gifts, and businesses deal with your anonymous avatar, never with you."
   >
-    <Phone
-      slot="visual"
-      src={ytHome}
-      alt="The YourTal home screen: “Watch, learn, earn — and spend it where you live”, over a video from a local café"
-      caption="member.yourtal.gaiada.com · staging, demo data"
-      eager
-    />
+    <AvatarCard slot="visual" />
   </BrandHero>
 
   <section class="sec" id="how">
     <div class="wrap split">
       <div data-reveal>
         <p class="kicker">How it works</p>
-        <h2>Watch, answer, earn</h2>
+        <h2>Pick, play, get paid</h2>
         <p class="lede">
           Three steps, and the rules are stated before the first one. It is a web app, so there is
           nothing to download from an app store.
@@ -124,22 +156,23 @@ const business = [
     <div class="wrap">
       <div class="sec-head split">
         <div data-reveal>
-          <p class="kicker">For viewers</p>
-          <h2>Fair terms, stated first</h2>
+          <p class="kicker">For members</p>
+          <h2>Paid fairly, with the terms stated first</h2>
         </div>
         <p class="lede" data-reveal="2">
-          Points are YourTal rewards. They have no cash value and are spent on vouchers at local
-          businesses, in the region where you earned them. Australia and Indonesia are separate
-          regions.
+          Points are one part of the basket. Cash comes first, then the rest rides along, so you
+          keep being rewarded after a business's cash budget runs out. Australia and Indonesia are
+          separate regions.
         </p>
       </div>
       <div class="split flip viewers">
         <div class="vis" data-reveal>
-          <Phone
-            src={ytRewards}
-            alt="The YourTal rewards catalogue: a list of vouchers from local businesses such as Wharf Espresso Co and Cedar Deli Bar, each priced in points"
-            caption="Rewards · staging, demo data"
-          />
+          <ul class="basket" aria-label="Sample screen: the rewards basket">
+            {basket.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+          <p class="meta">Sample screen. Every reward type sits in one wallet.</p>
         </div>
         <ul class="feats two" data-reveal="2">
           {viewers.map((v) => (
@@ -156,17 +189,16 @@ const business = [
   <section class="sec tint" id="businesses">
     <div class="wrap split">
       <div class="vis" data-reveal>
-        <Phone
-          src={ytBusiness}
-          alt="The “YourTal for business” page: put your video in front of people who choose to watch it, and reward them with your own vouchers"
-          caption="YourTal for business · staging, demo data"
-        />
+        <p class="chan">
+          <span class="meta">Every channel</span>
+          {channels}. Video runs now, and the other channels are being added.
+        </p>
       </div>
       <div>
         <p class="kicker" data-reveal>
           For businesses
         </p>
-        <h2 data-reveal>A campaign you control, reviewed before it runs</h2>
+        <h2 data-reveal>Pay for participation, and pick who takes part</h2>
         <ul class="ledger biz" data-reveal="2">
           {business.map((x) => (
             <li>
@@ -228,8 +260,6 @@ const business = [
         staysNote="A ring marks what never leaves."
       />
       <p class="small note" data-reveal>
-        Screens on this page come from YourTal's staging app, which runs on demo data. YourTal is in
-        staging review.
         <a class="go" href="/privacy/">
           Our privacy standard
           <Icon name="arrow" />
@@ -239,8 +269,8 @@ const business = [
   </section>
 
   <Cta
-    title="Run a campaign when YourTal opens"
-    lede="If you are a local business, or a brand that wants to understand a market, tell us what you want to know. We reply within two business days."
+    title="Pay for the people who take part"
+    lede="If you are a business, tell us who you want to take part. Guaranteed participation or you don't pay. We reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
     secondary={{ href: "/brands/", label: "See all our brands" }}
   />
@@ -260,6 +290,31 @@ const business = [
   }
   .tint .vis {
     background: var(--paper);
+  }
+  .basket {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 16px;
+    list-style: none;
+  }
+  .basket li {
+    padding: 12px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    font-weight: 560;
+  }
+  .basket li:first-child {
+    border-color: var(--indigo-ink);
+  }
+  .chan {
+    display: grid;
+    gap: 8px;
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--ink);
   }
   .biz {
     margin-top: 28px;

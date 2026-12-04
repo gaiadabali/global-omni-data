@@ -36,10 +36,10 @@ describe("navigation helpers", () => {
 describe("brands", () => {
   it("lists the four GOD brands once each, with pages under /brands/", () => {
     expect(BRANDS.map((b) => b.name)).toEqual([
-      "YourTal",
-      "SnapApps",
       "Free Tax Returns",
+      "SnapApps",
       "Spambank",
+      "YourTal",
     ]);
     for (const b of BRANDS) expect(b.page.startsWith("/brands/")).toBe(true);
   });

@@ -1,8 +1,7 @@
 /**
  * The four GOD brands, in one place for the home page, the brands overview, the brand pages and the footer.
  * Every line here comes from the brand's own repo or live site; REDESIGN.md §6 lists the source of each.
- * This file is also the only place a brand's own web address is written. SnapApps and YourTal are staging hosts
- * today, so a final domain is a one-line change here. Brand colours live in `styles/brands.css`.
+ * This file is also the only place a brand's own web address is written, so a domain change is a one-line edit. Brand colours live in `styles/brands.css`.
  */
 export type BrandKey = "yourtal" | "snapapp" | "ftr" | "spambank";
 
@@ -25,7 +24,7 @@ export interface Brand {
   availableIn?: BrandKey[];
   /** A second address that is the product itself rather than its marketing site (SnapApps' web app). */
   webApp?: { href: string; host: string };
-  /** The brand's own tagline, quoted as it writes it. */
+  /** The brand's tagline. */
   tagline: string;
   /** Two plain sentences on what it does. */
   summary: string;
@@ -39,22 +38,19 @@ export interface Brand {
 
 export const BRANDS: Brand[] = [
   {
-    key: "yourtal",
-    name: "YourTal",
+    key: "ftr",
+    name: "Free Tax Returns",
     kind: "app",
-    page: "/brands/yourtal/",
-    href: "https://yourtal.gaiada.com",
-    host: "yourtal.gaiada.com",
-    tagline: "Watch, learn, earn — and spend it where you live.",
+    page: "/brands/free-tax-returns/",
+    href: "https://freetaxreturns.com.au",
+    host: "freetaxreturns.com.au",
+    tagline: "A bigger refund, guaranteed.",
     summary:
-      "Short videos from local businesses. Viewers answer a question or two, earn points and spend them on vouchers at the businesses they watched.",
-    serves: "Viewers and local businesses",
-    facts: [
-      "Teens join from 13 with a guardian's approval",
-      "Businesses only ever see grouped results",
-    ],
-    status: { kind: "review", label: "In staging review" },
-    adds: "Declared interests, area by postcode, age band, and what people choose to watch",
+      "A free deduction worksheet for Australian workers. Pick your occupation, itemise what you spent and copy the exact totals into your own return on myGov.",
+    serves: "Australian workers at tax time",
+    facts: ["No fees and no sign-up to start", "Never lodges or sends anything to the ATO"],
+    status: { kind: "live", label: "Live at freetaxreturns.com.au" },
+    adds: "Occupation, income bracket and return status. Never a tax file number or bank details",
   },
   {
     key: "snapapp",
@@ -72,41 +68,43 @@ export const BRANDS: Brand[] = [
       "10 free scans, then 10 cents a scan",
       "Work expenses can go straight to Free Tax Returns",
     ],
-    status: { kind: "beta", label: "Android beta · iPhone in development" },
+    status: { kind: "live", label: "Android and web app · iPhone coming" },
     adds: "Where people shop, by the suburb printed on the receipt, and what they buy by category",
-  },
-  {
-    key: "ftr",
-    name: "Free Tax Returns",
-    kind: "app",
-    page: "/brands/free-tax-returns/",
-    href: "https://freetaxreturns.com.au",
-    host: "freetaxreturns.com.au",
-    tagline: "Your biggest refund starts here.",
-    summary:
-      "A free deduction worksheet for Australian workers. Pick your occupation, itemise what you spent and copy the exact totals into your own return on myGov.",
-    serves: "Australian workers at tax time",
-    facts: ["No fees and no sign-up to start", "Never lodges or sends anything to the ATO"],
-    status: { kind: "live", label: "Live at freetaxreturns.com.au" },
-    adds: "Occupation, income bracket and return status. Never a tax file number or bank details",
   },
   {
     key: "spambank",
     name: "Spambank",
     kind: "feature",
     page: "/brands/spambank/",
-    // Its own site, live on staging from 2026-11-27. The apps it lives in are still listed on its card and page.
+    // Its own site. The apps it lives in are still listed on its card and page.
     href: "https://spambank.gaiada.com",
     host: "spambank.gaiada.com",
     availableIn: ["snapapp", "yourtal", "ftr"],
-    // Draft tagline, written for this site: founder to approve (REDESIGN.md section 8).
     tagline: "Your real inbox, kept clean.",
     summary:
       "One free email address per person, shared across SnapApps, YourTal and Free Tax Returns. Use it for sign-ups and newsletters, and spam and bulk mail goes to Junk on its own.",
     serves: "Adults who sign up for things online",
     facts: ["One address, the same mail in all three apps", "Adults only"],
-    status: { kind: "review", label: "In staging testing" },
+    status: { kind: "live", label: "Free address inside the apps" },
     adds: "Nothing from your mail. Spambank keeps your real inbox clean; GOD never reads email contents",
+  },
+  {
+    key: "yourtal",
+    name: "YourTal",
+    kind: "app",
+    page: "/brands/yourtal/",
+    href: "https://yourtal.gaiada.com",
+    host: "yourtal.gaiada.com",
+    tagline: "Get paid for taking part.",
+    summary:
+      "Businesses pay people to take part: watch a video, answer a question, enter a competition. Members are rewarded in cash, points, coupons, freebies, prizes and instant gifts, behind an anonymous avatar.",
+    serves: "Members and the businesses that want them",
+    facts: [
+      "Teens join from 13 with a guardian's approval",
+      "Businesses only ever see grouped results",
+    ],
+    status: { kind: "live", label: "Web app at yourtal.gaiada.com" },
+    adds: "Declared interests, area by postcode, age band, and what people choose to watch",
   },
 ];
 

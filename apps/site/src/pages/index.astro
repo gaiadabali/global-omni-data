@@ -1,292 +1,187 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import AustraliaMap from "../components/AustraliaMap.astro";
+import AvatarCard from "../components/AvatarCard.astro";
 import Standards from "../components/Standards.astro";
-import BrandLockup from "../components/BrandLockup.astro";
-import BrandLinks from "../components/BrandLinks.astro";
-import Phone from "../components/Phone.astro";
-import Browser from "../components/Browser.astro";
-import MailMock from "../components/MailMock.astro";
-import Journey from "../components/Journey.astro";
-import SampleReport from "../components/SampleReport.astro";
+import BrandMark from "../components/BrandMark.astro";
 import Promises from "../components/Promises.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import { brand } from "../lib/brands";
-import ytHome from "../assets/screens/yourtal-home.webp";
-import saHome from "../assets/screens/snapapp-home-desktop.webp";
-import ftrWorksheet from "../assets/screens/ftr-worksheet.webp";
-import cafe from "../assets/photos/cafe-espresso-melbourne.jpg";
-import fuel from "../assets/photos/fuel-longreach-dusk.jpg";
-import produce from "../assets/photos/produce-queen-victoria-market.jpg";
+import { brand, type BrandKey } from "../lib/brands";
 
-const yourtal = brand("yourtal");
-const snapapp = brand("snapapp");
-const ftr = brand("ftr");
-const spambank = brand("spambank");
+/**
+ * The six offers, in the order Ben set on 2026-12-03. Every row links to the brand's own site, taken from
+ * lib/brands.ts so the address is written in one place. Items 4 to 6 are three faces of YourTal.
+ */
+interface Offer {
+  key: BrandKey;
+  title: string;
+  text: string;
+}
 
-const questions = [
+const offers: Offer[] = [
   {
-    q: "Where do my customers actually come from?",
-    a: "Catchments: home and everyday areas, suburb by suburb",
+    key: "ftr",
+    title: "A bigger tax refund, guaranteed, and it's free",
+    text: "Pick your occupation and Free Tax Returns walks you through the deductions people in your job tend to miss. No fees. You copy the totals into your own return on myGov.",
   },
-  { q: "Who are they?", a: "Age band, occupation and income bracket" },
-  { q: "Who is most likely to buy next?", a: "Segments scored by affinity against the area" },
-  { q: "Where else do they spend?", a: "Also-shops-at, loyalty and switching" },
-  { q: "How often do they come back?", a: "Visit frequency and spend bands" },
-  { q: "How big is the teen market here?", a: "Teen reports, in groups of 20 or more" },
+  {
+    key: "snapapp",
+    title: "Receipts and expenses, tracked and protected",
+    text: "Snap a receipt and SnapApps reads every line, splits GST-free from taxable and keeps a true copy for five years. Work expenses go straight across to Free Tax Returns.",
+  },
+  {
+    key: "spambank",
+    title: "SpamBank: create your anonymous avatar",
+    text: "Get a name that isn't yours and an email address we issue (your avatar's phone number and P.O. Box are coming). Spam and bulk mail get filed away at the door.",
+  },
+  {
+    key: "yourtal",
+    title: "YourTal: get paid to take part, on every channel",
+    text: "Businesses pay for people who take part. You're rewarded in cash, points, coupons, freebies, prizes and instant gifts, whether a business reaches you online, on TV, on radio, in print, by mail or text, with a sample or at an event.",
+  },
+  {
+    key: "yourtal",
+    title: "YourTal: the discount library and the tender",
+    text: "Search coupons that match what you're about to buy. Or put the purchase up for tender and let businesses compete for it.",
+  },
+  {
+    key: "yourtal",
+    title: "YourTal: freebies and competitions, filled in for you",
+    text: "Enter freebies and competitions without typing your life story. The entry form fills itself in with your avatar's name and contacts, so businesses never get your real ones.",
+  },
+];
+
+const gets = [
+  {
+    h: "Hand-picked participants",
+    p: "You choose who takes part. Target by interest and by district, from suburb to postcode, and add occupation and spending as the profiles deepen.",
+  },
+  {
+    h: "Pay for participation",
+    p: "You pay for people who take part. Guaranteed participation or you don't pay, and guaranteed attention for your brand.",
+  },
+  {
+    h: "Every channel",
+    p: "Online, TV, radio, print, direct mail, text, sampling and events. Video runs on YourTal now, and the other channels are being added.",
+  },
+  {
+    h: "The deepest consumer profiles",
+    p: "Occupation questionnaires from Free Tax Returns, receipts from SnapApps, declared interests from YourTal. Each brand a member uses deepens the picture.",
+  },
+  {
+    h: "Aggregated, privacy-safe results",
+    p: "Reports describe groups, never a person. Any group under 10 shows as “⁠<10”, and you never see a member's real name or contacts.",
+  },
 ];
 ---
 
 <Base
-  title="GOD (Global Omni Data): know your market by what Australians actually do"
-  description="GOD is the group behind YourTal, SnapApps, Free Tax Returns and Spambank. With people's consent, we count what they do by suburb, age and occupation, so brands can understand a market without seeing a person in it."
+  title="GOD (Global Omni Data): six ways to get more back, and one way to reach the people who take part"
+  description="GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. Six ways Australians get more back, then what brands get: hand-picked participants, pay for participation, every channel and privacy-safe results."
 >
-  <section class="night hero">
-    <div class="wrap">
-      <div class="hero-text">
+  <div class="index">
+    <section class="intro night" aria-labelledby="h1">
+      <div class="intro-in">
         <p class="kicker">Global Omni Data · Australia</p>
-        <h1>Know your market by what Australians actually do</h1>
+        <h1 id="h1">Six ways to get more back</h1>
         <p class="lede">
-          GOD is the group behind YourTal, SnapApps, Free Tax Returns and Spambank. People use each
-          one for its own reasons. With their consent, we count what they do by suburb, age and
-          occupation, so a brand can understand its market without ever seeing a person in it.
+          GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. Each
+          has its own site. Start at the top of the list.
         </p>
-        <div class="row">
-          <a class="btn btn-primary" href="/for-brands/">
-            See what brands get
-            <Icon name="arrow" />
-          </a>
-          <a class="btn btn-line" href="/how-it-works/">
-            How it works
-          </a>
-        </div>
+        <a class="go" href="#for-brands">
+          Own a brand? See what brands get
+          <Icon name="arrow" />
+        </a>
       </div>
-      <figure class="hero-map">
-        <AustraliaMap />
-        <figcaption class="meta">
-          Each dot is a patch of land, not a person. Density follows where Australians live.
-        </figcaption>
-      </figure>
+    </section>
+
+    <section class="list" aria-label="The six offers, in order">
+      <ol class="offers">
+        {offers.map((o, i) => {
+          const b = brand(o.key);
+          return (
+            <li data-brand={o.key}>
+              <span class="no num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div class="body">
+                <BrandMark brand={o.key} name={b.name} />
+                <h2>
+                  <a href={b.href ?? undefined} target="_blank" rel="noopener">
+                    {o.title}
+                    <span class="visually-hidden"> (opens {b.host} in a new tab)</span>
+                  </a>
+                </h2>
+                <p>{o.text}</p>
+                <p class="meta host">
+                  {b.host}
+                  <Icon name="external" />
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+
+  <section class="sec tint" id="avatar">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Behind items 3 to 6</p>
+        <h2>One avatar. Your real details stay yours.</h2>
+        <p class="lede">
+          Businesses deal with your avatar: a name that isn't yours and an email address we issue.
+          Its phone number and P.O. Box are coming. You are paid, entered and discounted under that
+          name, and your real details never leave you.
+        </p>
+        <p class="small">
+          The deeper your profile, the more you earn. Free Tax Returns, SnapApps and SpamBank each
+          add to it.
+        </p>
+      </div>
+      <AvatarCard />
+    </div>
+  </section>
+
+  <section class="night brands" id="for-brands">
+    <div class="wrap">
+      <div class="bhead">
+        <div>
+          <p class="kicker">For brands</p>
+          <h2>Pay for the people who take part. Choose who they are.</h2>
+          <p class="lede">
+            GOD is where a business finds participants, instead of buying attention and hoping.
+          </p>
+          <div class="row">
+            <a class="btn btn-primary" href="/for-brands/">
+              What brands get
+              <Icon name="arrow" />
+            </a>
+            <a class="btn btn-line" href="/how-it-works/">How it works</a>
+          </div>
+        </div>
+        <figure class="map">
+          <AustraliaMap />
+          <figcaption class="meta">
+            Each dot is a patch of land, not a person. Density follows where Australians live.
+          </figcaption>
+        </figure>
+      </div>
+      <ol class="gets">
+        {gets.map((g, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <h3>{g.h}</h3>
+            <p>{g.p}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <Standards />
-
-  <section class="sec" id="group">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker">The group</p>
-          <h2>Four brands. One careful company.</h2>
-        </div>
-        <p class="lede">
-          Each GOD brand does one useful job for the people who use it. GOD sits behind all four. It
-          keeps one privacy standard across them and turns what the apps learn, together, into
-          insight no single app could give.
-        </p>
-      </div>
-
-      <div class="brands">
-        <article data-brand="yourtal" class="brand split" data-reveal>
-          <div class="brand-text">
-            <BrandLockup brand="yourtal" name={yourtal.name} />
-            <p class="said">{yourtal.tagline}</p>
-            <p>{yourtal.summary} Businesses pay only for videos that were actually watched.</p>
-            <ul class="chips">
-              {yourtal.facts.map((f) => (
-                <li class="chip">{f}</li>
-              ))}
-            </ul>
-            <span class={`status ${yourtal.status.kind}`}>{yourtal.status.label}</span>
-            <BrandLinks brand="yourtal" />
-          </div>
-          <div class="brand-visual">
-            <Phone
-              src={ytHome}
-              alt="The YourTal home screen: “Watch, learn, earn — and spend it where you live”, over a video from a local café"
-              caption="member.yourtal.gaiada.com · staging, demo data"
-            />
-          </div>
-        </article>
-
-        <article data-brand="snapapp" class="brand split flip" data-reveal>
-          <div class="brand-text">
-            <BrandLockup brand="snapapp" name={snapapp.name} />
-            <p class="said">{snapapp.tagline}</p>
-            <p>{snapapp.summary} Then it shows where the money went.</p>
-            <ul class="chips">
-              {snapapp.facts.map((f) => (
-                <li class="chip">{f}</li>
-              ))}
-            </ul>
-            <span class={`status ${snapapp.status.kind}`}>{snapapp.status.label}</span>
-            <BrandLinks brand="snapapp" />
-          </div>
-          <div class="brand-visual">
-            <Browser
-              src={saHome}
-              alt="The SnapApps home page: “The receipt app that reads every line”, beside a phone showing a receipt split into GST-free and taxable lines"
-              url="snapapps.gaiada.com"
-            />
-          </div>
-        </article>
-
-        <article data-brand="ftr" class="brand split" data-reveal>
-          <div class="brand-text">
-            <BrandLockup brand="ftr" name={ftr.name} />
-            <p class="said">{ftr.tagline}</p>
-            <p>{ftr.summary}</p>
-            <ul class="chips">
-              {ftr.facts.map((f) => (
-                <li class="chip">{f}</li>
-              ))}
-            </ul>
-            <span class={`status ${ftr.status.kind}`}>{ftr.status.label}</span>
-            <BrandLinks brand="ftr" />
-          </div>
-          <div class="brand-visual">
-            <Phone
-              src={ftrWorksheet}
-              alt="Free Tax Returns, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
-              caption="freetaxreturns.com.au/worksheet"
-            />
-          </div>
-        </article>
-
-        <article data-brand="spambank" class="brand split flip" data-reveal>
-          <div class="brand-text">
-            <BrandLockup brand="spambank" name={spambank.name} />
-            <p class="said">{spambank.tagline}</p>
-            <p>{spambank.summary} GOD never reads or uses the contents of anyone's email.</p>
-            <ul class="chips">
-              {spambank.facts.map((f) => (
-                <li class="chip">{f}</li>
-              ))}
-            </ul>
-            <span class={`status ${spambank.status.kind}`}>{spambank.status.label}</span>
-            <BrandLinks brand="spambank" />
-          </div>
-          <div class="brand-visual">
-            <MailMock view="inbox" />
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec tint" id="journey">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker">How it works</p>
-          <h2>From a docket to a decision</h2>
-        </div>
-        <div class="stack">
-          <p class="lede">
-            Every GOD app shows the same group privacy notice at sign-up. Nothing reaches GOD until
-            a person accepts it. After that, what they do is counted, never listed.
-          </p>
-          <a class="go" href="/how-it-works/">
-            Follow the whole journey
-            <Icon name="arrow" />
-          </a>
-        </div>
-      </div>
-      <Journey />
-    </div>
-  </section>
-
-  <section class="sec" id="questions">
-    <div class="wrap split qa">
-      <div>
-        <p class="kicker">For brands</p>
-        <h2>Questions you can finally answer</h2>
-        <p class="lede">
-          Surveys ask people what they remember. GOD counts what they did: the receipts, the videos
-          they chose to watch and the work they claim at tax time.
-        </p>
-        <dl class="questions">
-          {questions.map((x, i) => (
-            <div data-reveal={String((i % 6) + 1)}>
-              <dt>{x.q}</dt>
-              <dd>{x.a}</dd>
-            </div>
-          ))}
-        </dl>
-        <a class="go" href="/for-brands/">
-          Everything brands can ask for
-          <Icon name="arrow" />
-        </a>
-      </div>
-      <div class="qa-report" data-reveal>
-        <SampleReport />
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="everyday">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker">Built on everyday life</p>
-          <h2>Every docket tells a small story. Together they describe a market.</h2>
-        </div>
-        <p class="lede">
-          The flat white on the way to work, the fill-up on the drive home, the Saturday market run.
-          Counted together and by suburb, they answer the questions brands in each industry ask.
-        </p>
-      </div>
-      <div class="photos">
-        <figure class="ph-a" data-reveal="1">
-          <div class="photo">
-            <Picture
-              src={cafe}
-              alt="An espresso pouring into a glass at a Melbourne café"
-              widths={[480, 720, 960, 1200]}
-              sizes="(max-width: 720px) 100vw, 40vw"
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-            />
-          </div>
-          <figcaption>
-            <b>Cafés.</b> How far do your regulars travel, and when do they come in?
-          </figcaption>
-        </figure>
-        <figure class="ph-b" data-reveal="2">
-          <div class="photo">
-            <Picture
-              src={fuel}
-              alt="A country service station in Longreach, Queensland, under a red dusk sky"
-              widths={[640, 960, 1280, 1600]}
-              sizes="(max-width: 720px) 100vw, 58vw"
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-            />
-          </div>
-          <figcaption>
-            <b>Fuel.</b> Who fills up twice a week, and what else do they buy at the counter?
-          </figcaption>
-        </figure>
-        <figure class="ph-c" data-reveal="3">
-          <div class="photo">
-            <Picture
-              src={produce}
-              alt="Crates of fresh vegetables and fruit at Queen Victoria Market, Melbourne"
-              widths={[640, 960, 1280, 1600]}
-              sizes="(max-width: 720px) 100vw, 58vw"
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-            />
-          </div>
-          <figcaption>
-            <b>Grocery.</b> Which suburbs shop with you, and what is in the rest of the basket?
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="rules">
     <div class="wrap">
@@ -314,154 +209,224 @@ const questions = [
 </Base>
 
 <style>
-  .hero {
-    padding: 96px 0 112px;
+  /* The first screen is a ledger. A fixed night panel on the left, the six offers scrolling on the right. */
+  .index {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .intro {
+    position: sticky;
+    top: 72px;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    padding: 64px 48px 64px max(24px, calc((100vw - 1200px) / 2 + 24px));
+  }
+  .intro-in {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-width: 30rem;
+  }
+  .intro h1 {
+    font-size: clamp(3rem, 1.6rem + 3.6vw, 5rem);
+    line-height: 1;
+  }
+  .intro .lede {
+    margin: 4px 0 8px;
+  }
+  .list {
+    padding: 0 max(24px, calc((100vw - 1200px) / 2 + 24px)) 0 0;
+  }
+  .offers {
+    list-style: none;
+  }
+  .offers > li {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 8px;
+    padding: 40px 0 40px 48px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .offers > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 40px;
+    bottom: 40px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--b-fill, var(--indigo));
+  }
+  .no {
+    font-family: var(--f-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    font-weight: 300;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .body {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    min-width: 0;
+  }
+  .body h2 {
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .body h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .body h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .body h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .body p:not(.meta) {
+    color: var(--ink-2);
+    max-width: 36rem;
+  }
+  .host {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .host :global(svg) {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+  .offers > li:hover {
+    background: var(--card);
+  }
+  @media (max-width: 960px) {
+    .index {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .intro {
+      position: relative;
+      top: auto;
+      min-height: 0;
+      padding: 48px 16px 56px;
+    }
+    .list {
+      padding: 0 16px;
+    }
+    .offers > li {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 32px 0 32px 24px;
+    }
+    .offers > li::before {
+      top: 32px;
+      bottom: 32px;
+    }
+    .no {
+      font-size: 2.5rem;
+    }
+  }
+
+  .brands {
+    padding: 112px 0 120px;
     overflow: hidden;
     --map-dot: #e8eaff;
     --map-dim: #4b54ad;
     --map-city: #e0a14a;
     --map-label: #9ba1cf;
   }
-  .hero .wrap {
+  .bhead {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
     align-items: center;
+    margin-bottom: 72px;
   }
-  .hero h1 {
-    max-width: 7.41em;
-    font-size: clamp(2.75rem, 1.6rem + 4vw, 4.75rem);
+  .bhead h2 {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+    max-width: 14ch;
   }
-  .hero .lede {
-    margin: 28px 0 0;
+  .bhead .lede {
+    margin: 20px 0 32px;
   }
-  .hero .row {
-    margin-top: 40px;
-  }
-  .hero-map {
+  .map {
     margin: 0;
   }
-  .hero-map .meta {
+  .map .meta {
     margin-top: 12px;
-    text-align: right;
   }
-  @media (max-width: 960px) {
-    .hero {
-      padding: 56px 0 64px;
-    }
-    .hero .wrap {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
-    }
-    .hero-map .meta {
-      text-align: left;
-    }
-  }
-
-  .brands {
+  .gets {
     display: grid;
-    gap: 112px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    border-top: 1px solid var(--night-line);
   }
-  .brand {
-    gap: 80px;
+  .gets li {
+    padding: 28px 24px 0 0;
   }
-  .brand-text {
-    display: grid;
-    gap: 20px;
-    justify-items: start;
+  .gets li + li {
+    padding-left: 24px;
+    border-left: 1px solid var(--night-line);
   }
-  .brand-text > p:not(.said) {
-    color: var(--ink-2);
-    max-width: 34rem;
+  .gets .num {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    color: var(--night-ink-3);
   }
-  .brand-visual {
-    display: grid;
-    justify-items: center;
-    padding: 48px 32px;
-    border-radius: 28px;
-    background: var(--b-soft);
+  .gets h3 {
+    margin-bottom: 10px;
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .gets p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  @media (max-width: 1100px) {
+    .gets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gets li,
+    .gets li + li {
+      padding: 24px 16px 24px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--night-line);
+    }
+    .gets li:nth-child(even) {
+      padding-left: 16px;
+      border-left: 1px solid var(--night-line);
+    }
   }
   @media (max-width: 960px) {
     .brands {
-      gap: 80px;
+      padding: 72px 0;
     }
-    .brand {
-      gap: 32px;
-    }
-    .brand-visual {
-      padding: 32px 16px;
-    }
-  }
-
-  .qa {
-    align-items: start;
-  }
-  .qa h2 {
-    max-width: 7.98em;
-  }
-  .qa .lede {
-    margin: 20px 0 32px;
-  }
-  @media (min-width: 961px) {
-    .qa-report {
-      position: sticky;
-      top: 104px;
+    .bhead {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
     }
   }
-  .questions {
-    margin: 0 0 28px;
-    border-top: 1px solid var(--line);
-  }
-  .questions div {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .questions dt {
-    font-weight: 580;
-  }
-  .questions dd {
-    margin: 4px 0 0;
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-  }
-
-  .photos {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto;
-    gap: 24px;
-  }
-  .ph-a {
-    grid-row: span 2;
-  }
-  .ph-a .photo {
-    height: calc(100% - 52px);
-    min-height: 420px;
-  }
-  .ph-b .photo,
-  .ph-c .photo {
-    aspect-ratio: 16 / 9;
-  }
-  .photos figcaption {
-    margin-top: 14px;
-    font-size: 0.9375rem;
-    color: var(--ink-2);
-  }
-  .photos figcaption b {
-    font-weight: 580;
-    color: var(--ink);
-  }
-  @media (max-width: 720px) {
-    .photos {
+  @media (max-width: 560px) {
+    .gets {
       grid-template-columns: minmax(0, 1fr);
     }
-    .ph-a {
-      grid-row: auto;
-    }
-    .ph-a .photo {
-      height: auto;
-      min-height: 0;
-      aspect-ratio: 4 / 5;
+    .gets li:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
     }
   }
 </style>
