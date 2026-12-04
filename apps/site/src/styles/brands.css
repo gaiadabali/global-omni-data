@@ -66,8 +66,8 @@
   --spambank-on-stage: #ffffff;
   --spambank-stage-rule: #67d4ea;
 
-  /* The SpamBank Mail screen as an illustration. It draws the app's own light screen, so these do not change with
-     the site's theme. Sample mail only. */
+  /* The SpamBank Mail screen as a screen. It draws the app's own light screen, so these do not change with
+     the site's theme. */
   --sbui-bg: #ffffff;
   --sbui-ink: #0f172a;
   --sbui-muted: #5b6375;

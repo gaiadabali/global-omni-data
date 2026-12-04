@@ -1213,22 +1213,6 @@ a.framelink:hover {
   object-fit: cover;
 }
 
-/* ---------- Sample data label ---------- */
-
-.sample {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 8px;
-  border: 1px dashed var(--line-2);
-  border-radius: 6px;
-  font-family: var(--f-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-
 /* ---------- Dot bars (the report's one chart type) ---------- */
 
 .br {
@@ -1636,10 +1620,3 @@ html:not(.js) .needs-js {
 
 /* ---------- Drawn figures ----------
    Illustrations and diagrams drawn in code. One stroke weight (1.5), one 8 px grid, the page's own type. */
-.fig-cap {
-  margin-top: 14px;
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--ink-3);
-}

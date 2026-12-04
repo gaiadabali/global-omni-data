@@ -1,6 +1,6 @@
 ---
 /**
- * The SpamBank Mail screen as an illustration: a phone showing sample mail, drawn in HTML and CSS (no screenshot,
+ * The SpamBank Mail screen as a phone showing mail, drawn in HTML and CSS (no screenshot,
  * no real messages, made-up senders). Two views: the inbox, and the Junk folder with one-tap unsubscribe.
  * The screen is the app's own light screen, so it keeps the same colours in light and dark mode
  * (`--sbui-*` tokens in styles/brands.css).
@@ -10,7 +10,7 @@ interface Props {
   caption?: string;
 }
 
-const { view = "inbox", caption = "Sample mail, not real messages" } = Astro.props;
+const { view = "inbox", caption } = Astro.props;
 
 const inbox = [
   {
@@ -52,8 +52,8 @@ const tabs = ["Inbox", "Junk", "Sent", "Trash"];
 const active = view === "junk" ? "Junk" : "Inbox";
 const label =
   view === "junk"
-    ? "The SpamBank Junk folder on a phone: four sample bulk messages, each with an Unsubscribe button."
-    : "The SpamBank inbox on a phone: four sample messages, two unread, under the address quickloris@yourtal.gaiada.com.";
+    ? "The SpamBank Junk folder on a phone: four bulk messages, each with an Unsubscribe button."
+    : "The SpamBank inbox on a phone: four messages, two unread, under the address quickloris@yourtal.gaiada.com.";
 ---
 
 <figure class="device mm">

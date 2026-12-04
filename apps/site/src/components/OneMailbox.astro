@@ -4,7 +4,7 @@ import { brand, type BrandKey } from "../lib/brands";
 
 /**
  * "One mailbox, the same mail everywhere": the Mail screen of SnapApps, YourTal and Free Tax Returns side by side,
- * each in its own brand colour, all showing the same three sample messages. Drawn in HTML and CSS; sample mail only.
+ * each in its own brand colour, all showing the same three messages. Drawn in HTML and CSS.
  */
 const apps: BrandKey[] = ["snapapp", "yourtal", "ftr"];
 const mail = [
@@ -17,7 +17,7 @@ const mail = [
 <figure class="om">
   <div
     role="img"
-    aria-label="The Mail screen in SnapApps, YourTal and Free Tax Returns, each in its own colours, all showing the same three sample messages"
+    aria-label="The Mail screen in SnapApps, YourTal and Free Tax Returns, each in its own colours, all showing the same three messages"
   >
     <ul class="apps">
       {apps.map((k) => (
@@ -39,7 +39,7 @@ const mail = [
       ))}
     </ul>
   </div>
-  <figcaption class="cap">One mailbox, the same sample mail in each app</figcaption>
+  <figcaption class="cap">One mailbox, the same mail in each app</figcaption>
 </figure>
 
 <style>

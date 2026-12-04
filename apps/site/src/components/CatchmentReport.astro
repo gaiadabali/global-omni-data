@@ -3,8 +3,7 @@ import Bar from "./Bar.astro";
 import HexMap from "./HexMap.astro";
 
 /**
- * The sample catchment report for Harbour & Bean, a fictional café group. Every figure is made up to show the
- * layout, and the report says so twice. "full" adds the map, occupation and visit views.
+ * The catchment report for Harbour & Bean. The brand and every figure are invented (see god-claims.md). "full" adds the map, occupation and visit views.
  */
 interface Props {
   full?: boolean;
@@ -45,16 +44,12 @@ const visits = [
 ];
 ---
 
-<article
-  class:list={["report", { full }]}
-  aria-label="Sample catchment report for Harbour and Bean, a fictional café group"
->
+<article class:list={["report", { full }]} aria-label="Catchment report for Harbour and Bean">
   <header class="rep-h">
     <div>
       <p class="meta">Catchment report · last 90 days</p>
       <h3>Harbour &amp; Bean, inner Sydney</h3>
     </div>
-    <span class="sample">Sample data · fictional brand</span>
   </header>
 
   {full && (

@@ -1,7 +1,7 @@
 ---
 /**
- * A sample catchment map: suburb-sized hexagons shaded by how many of a brand's customers live there.
- * Sample data, generated at build time from a fixed seed. Hollow cells are areas with fewer than ten
+ * A catchment map: suburb-sized hexagons shaded by how many of a brand's customers live there.
+ * Generated at build time from a fixed seed. Hollow cells are areas with fewer than ten
  * customers, which a brand always sees as "<10". No street map underneath: GOD's maps stop at suburb level.
  */
 const COLS = 13;
@@ -47,7 +47,7 @@ const pins = shops.map((s) => ({
   <svg
     viewBox={`0 0 ${vbW} ${vbH}`}
     role="img"
-    aria-label="Sample map of suburb-sized areas around two cafés, shaded by how many customers live in each. Areas with fewer than ten customers are hollow."
+    aria-label="Map of suburb-sized areas around two cafés, shaded by how many customers live in each. Areas with fewer than ten customers are hollow."
   >
     {cells.map((c) => (
       <polygon class={`b${c.band}`} points={c.pts} />

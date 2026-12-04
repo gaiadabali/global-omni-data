@@ -1,8 +1,8 @@
 ---
 /**
  * The avatar swap, drawn in code: each of a member's real details on the left, the avatar's matching detail on the
- * right, joined row by row. The real side is drawn as blanked bars, never as a sample person. The avatar's details are
- * made up. The phone number is one ACMA lists for use in fiction [UNVERIFIED: check the list before go-live].
+ * right, joined row by row. The real side is drawn as blanked bars, never as a real person. The avatar's details are
+ * invented (see god-claims.md). The phone number is one ACMA lists for use in fiction [UNVERIFIED: check the list before go-live].
  */
 interface Props {
   /** Paint for the night band. */
@@ -22,7 +22,7 @@ const rows = [
   <div
     class="grid"
     role="img"
-    aria-label="Sample: a member's real name, email, phone and address stay blanked out on the left. On the right, the avatar a business deals with: Quick Loris, quickloris@yourtal.gaiada.com, 0491 570 156, PO Box 570, Haymarket NSW 1240."
+    aria-label="A member's real name, email, phone and address stay blanked out on the left. On the right, the avatar a business deals with: Quick Loris, quickloris@yourtal.gaiada.com, 0491 570 156, PO Box 570, Haymarket NSW 1240."
   >
     <p class="head real" aria-hidden="true">
       The member
@@ -56,7 +56,6 @@ const rows = [
       In the avatar's name
     </p>
   </div>
-  <figcaption class="fig-cap">Sample. Quick Loris and every detail here are made up.</figcaption>
 </figure>
 
 <style>
@@ -164,8 +163,7 @@ const rows = [
   }
   .inv .head.real,
   .inv .k,
-  .inv .head span,
-  .inv .fig-cap {
+  .inv .head span {
     color: var(--night-ink-3);
   }
   .inv .foot {

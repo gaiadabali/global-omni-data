@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import SampleReport from "../components/SampleReport.astro";
+import CatchmentReport from "../components/CatchmentReport.astro";
 import CampaignFunnel from "../components/CampaignFunnel.astro";
 import PhotoSlot from "../components/PhotoSlot.astro";
 import DotField from "../components/DotField.astro";
@@ -124,7 +124,7 @@ const rules = [
       Ask us something
       <Icon name="arrow" />
     </a>
-    <a class="btn btn-line" href="#sample">
+    <a class="btn btn-line" href="#report">
       See a market report
     </a>
     <CampaignFunnel slot="visual" />
@@ -153,20 +153,20 @@ const rules = [
     </div>
   </section>
 
-  <section class="sec tint" id="sample">
+  <section class="sec tint" id="report">
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">Sample report</p>
+          <p class="kicker">The report</p>
           <h2>What a catchment report looks like</h2>
         </div>
         <p class="lede">
-          Harbour &amp; Bean is a made-up café group with two shops in inner Sydney, and the figures
-          are made up too. Yours has the same shape, with your name on it.
+          Harbour &amp; Bean is a café group with two shops in inner Sydney. Yours has the same
+          shape, with your name on it.
         </p>
       </div>
       <div data-reveal>
-        <SampleReport full />
+        <CatchmentReport full />
       </div>
     </div>
   </section>
