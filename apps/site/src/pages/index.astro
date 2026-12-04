@@ -78,20 +78,29 @@ const faq = [
     <h1 id="h1" class="visually-hidden">
       Global Omni Data: pay for people who actually take part
     </h1>
-    <div class="film-stage">
-      <video
-        id="god-film"
-        class="film-video"
-        controls
-        muted
-        playsinline
-        preload="metadata"
-        poster="/video/god-motion-poster.jpg"
-        aria-label="Global Omni Data, the film (26 seconds, with sound)"
-      >
-        <source src="/video/god-motion.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <video
+      id="god-film"
+      class="film-video"
+      muted
+      playsinline
+      autoplay
+      preload="auto"
+      poster="/video/god-motion-poster.jpg"
+      aria-label="Global Omni Data. The World of Data, in the smartest hands."
+    >
+      <source src="/video/god-motion.mp4" type="video/mp4" />
+    </video>
+    <div class="film-fade" aria-hidden="true"></div>
+    <button type="button" class="film-sound" id="film-sound" aria-pressed="false">
+      <span class="film-sound-off">Sound on</span>
+      <span class="film-sound-on">Sound off</span>
+    </button>
+    <a class="film-cue" href="#seven">
+      What we do
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </a>
   </section>
 
   <section class="sec seven" id="seven" aria-labelledby="seven-h">
@@ -331,23 +340,80 @@ const faq = [
 </Base>
 
 <style>
-  /* Hero: the brand film on a white stage, then straight into the points. */
+  /* Hero: the brand film runs edge to edge, then melts into the page. */
   .film {
+    position: relative;
     background: #fff;
-    padding: 0;
-    border-bottom: 1px solid var(--line, #e3e5f0);
-  }
-  .film-stage {
-    max-width: 1280px;
-    margin: 0 auto;
+    height: clamp(420px, calc(100svh - 72px), 880px);
+    overflow: hidden;
   }
   .film-video {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 78vh;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 50%;
     background: #fff;
-    object-fit: contain;
+  }
+  .film-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--paper));
+    pointer-events: none;
+  }
+  .film-sound {
+    position: absolute;
+    right: clamp(16px, 3vw, 40px);
+    bottom: 28px;
+    padding: 8px 14px;
+    border: 1px solid rgb(12 21 142 / 0.25);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.85);
+    color: #0c158e;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    cursor: pointer;
+  }
+  .film-sound .film-sound-on,
+  .film-sound[aria-pressed="true"] .film-sound-off {
+    display: none;
+  }
+  .film-sound[aria-pressed="true"] .film-sound-on {
+    display: inline;
+  }
+  .film-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0c158e;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 700px) {
+    .film {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .film-video {
+      object-fit: contain;
+    }
+    .film-sound {
+      bottom: 12px;
+    }
+    .film-cue {
+      display: none;
+    }
   }
 
   /* The seven. Rows 1 to 4 are a ruled ledger; 5 to 7 sit under one YourTal header. */
@@ -731,7 +797,21 @@ const faq = [
 
 <script>
   const v = document.getElementById("god-film") as HTMLVideoElement | null;
-  if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    v.play().catch(() => {});
+  const btn = document.getElementById("film-sound") as HTMLButtonElement | null;
+  if (v) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    } else {
+      v.play().catch(() => {});
+    }
+  }
+  if (v && btn) {
+    btn.addEventListener("click", () => {
+      v.muted = !v.muted;
+      btn.setAttribute("aria-pressed", String(!v.muted));
+      if (!v.muted && v.ended) v.currentTime = 0;
+      if (!v.muted) v.play().catch(() => {});
+    });
   }
 </script>
