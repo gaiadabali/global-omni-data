@@ -11,13 +11,12 @@ interface Crumb {
 interface Props {
   title: string;
   lede: string;
-  kicker?: string;
   crumbs?: Crumb[];
   /** Paint the hero on the deep indigo band. */
   night?: boolean;
 }
 
-const { title, lede, kicker, crumbs, night = false } = Astro.props;
+const { title, lede, crumbs, night = false } = Astro.props;
 const hasVisual = Astro.slots.has("visual");
 ---
 
@@ -39,7 +38,6 @@ const hasVisual = Astro.slots.has("visual");
           </ol>
         </nav>
       )}
-      {kicker && <p class="kicker">{kicker}</p>}
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
       {Astro.slots.has("default") && (

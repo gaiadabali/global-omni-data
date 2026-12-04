@@ -107,7 +107,6 @@ const faq = [
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">What we do</p>
           <h2 id="seven-h">Seven points, four brands</h2>
         </div>
         <p class="lede">
@@ -215,7 +214,6 @@ const faq = [
   <section class="sec night avatar" id="avatar" aria-labelledby="avatar-h">
     <div class="wrap split">
       <div>
-        <p class="kicker">Point 4, up close</p>
         <h2 id="avatar-h">Your customer, minus the personal details</h2>
         <p class="lede">
           Every member is given their own anonymous avatar: a name that isn't theirs, their own
@@ -236,7 +234,6 @@ const faq = [
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">Behind the seven</p>
           <h2 id="brands-h">Four brands, each with a day job</h2>
         </div>
         <p class="lede">
@@ -278,7 +275,6 @@ const faq = [
   <section class="sec tint campaign" id="campaign" aria-labelledby="campaign-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">How a campaign runs</p>
         <h2 id="campaign-h">From a paragraph to a result</h2>
       </div>
       <ol class="flow">
@@ -315,7 +311,6 @@ const faq = [
   <section class="sec faq-sec" id="faq" aria-labelledby="faq-h">
     <div class="wrap split top">
       <div>
-        <p class="kicker">Fair questions</p>
         <h2 id="faq-h">What the owner, the marketer and the media buyer ask first</h2>
       </div>
       <div class="faq">
@@ -432,6 +427,22 @@ const faq = [
   .pt:hover {
     background: var(--card);
   }
+  /* Hover takes the brand's own colour: a soft wash, a bar down the left edge and a coloured title. */
+  .pt[data-brand] {
+    box-shadow: inset 0 0 0 0 var(--b-fill);
+    transition:
+      background-color var(--t-fast) var(--ease),
+      box-shadow var(--t-fast) var(--ease);
+  }
+  .pt[data-brand]:hover,
+  .pt[data-brand]:focus-within {
+    background: var(--b-soft);
+    box-shadow: inset 6px 0 0 0 var(--b-fill);
+  }
+  .pt[data-brand]:hover h3 a,
+  .pt[data-brand]:focus-within h3 a {
+    color: var(--b-text);
+  }
   .no {
     font-family: var(--f-display);
     font-size: 4rem;
@@ -473,6 +484,17 @@ const faq = [
   }
   .av:hover {
     background: var(--night-2);
+    box-shadow: inset 0 -6px 0 0 transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--snapapp-fill) 0 25%,
+      var(--ftr-stage-rule, #54be92) 25% 50%,
+      var(--spambank-fill) 50% 75%,
+      var(--yourtal-fill) 75% 100%
+    );
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 6px;
   }
   .av .no {
     padding-left: 24px;
@@ -552,8 +574,14 @@ const faq = [
   .ytg-pts > li + li {
     border-left: 1px solid var(--line);
   }
-  .ytg-pts > li:hover {
+  .ytg-pts > li:hover,
+  .ytg-pts > li:focus-within {
     background: var(--yourtal-soft);
+    box-shadow: inset 0 4px 0 0 var(--yourtal-fill);
+  }
+  .ytg-pts > li:hover h4 a,
+  .ytg-pts > li:focus-within h4 a {
+    color: var(--yourtal-text);
   }
   .ytg-pts .no {
     font-size: 3rem;
