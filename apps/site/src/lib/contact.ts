@@ -84,7 +84,7 @@ export function buildPayload(input: ContactInput): ContactInput {
 
 export const MESSAGES = {
   notConfigured:
-    "This form is not switched on yet, so nothing was sent. Please email hello@god.gaiada.com instead.",
+    "The form can't send your message right now, so nothing was sent. Please email hello@god.gaiada.com instead.",
   failed:
     "Something went wrong and your enquiry was not sent. Please try again, or email hello@god.gaiada.com.",
 } as const;

@@ -5,7 +5,7 @@ import Icon from "../components/Icon.astro";
 import { CONTACT_EMAIL } from "../lib/site";
 import { FIELD_LIMITS } from "../lib/contact";
 
-// Where the form POSTs its JSON. Unset means the form says it is not switched on yet and sends nothing.
+// Where the form POSTs its JSON. Unset means the form says it cannot send and sends nothing.
 const endpoint = (import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "").trim();
 
 const next = [

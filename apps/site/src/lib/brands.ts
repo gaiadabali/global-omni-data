@@ -68,7 +68,7 @@ export const BRANDS: Brand[] = [
       "10 free scans, then 10 cents a scan",
       "Work expenses can go straight to Free Tax Returns",
     ],
-    status: { kind: "live", label: "Android and web app · iPhone coming" },
+    status: { kind: "live", label: "iPhone, Android and web app" },
     adds: "Where people shop, by the suburb printed on the receipt, and what they buy by category",
   },
   {

@@ -13,15 +13,15 @@ import Icon from "../../components/Icon.astro";
  * (lib/offers.ts; offers.test.ts checks the ids exist).
  */
 const channels = [
-  { k: "Video in YourTal", live: true },
-  { k: "Online" },
-  { k: "TV" },
-  { k: "Radio" },
-  { k: "Print" },
-  { k: "Direct mail" },
-  { k: "Text" },
-  { k: "Sampling" },
-  { k: "Events" },
+  "Video in YourTal",
+  "Online",
+  "TV",
+  "Radio",
+  "Print",
+  "Direct mail",
+  "Text",
+  "Sampling",
+  "Events",
 ];
 
 const basket = [
@@ -123,10 +123,9 @@ const run = [
           <ul class="chan">
             {
               channels.map((c) => (
-                <li class:list={{ live: c.live }}>
+                <li>
                   <span class="dot" aria-hidden="true" />
-                  {c.k}
-                  <span class="st">{c.live ? "Running now" : "Being added"}</span>
+                  {c}
                 </li>
               ))
             }
@@ -321,28 +320,15 @@ const run = [
     line-height: 1.2;
     color: var(--ink);
   }
+  .chan li {
+    background: var(--yourtal-soft);
+  }
   .chan .dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 1.5px solid var(--ring);
-  }
-  .chan .live .dot {
-    border: 0;
     background: var(--b-charcoal);
     box-shadow: 0 0 0 3px var(--yourtal-fill);
-  }
-  .chan .live {
-    background: var(--yourtal-soft);
-  }
-  .st {
-    grid-column: 2;
-    font-family: var(--f-mono);
-    font-size: 0.75rem;
-    color: var(--ink-3);
-  }
-  .live .st {
-    color: var(--ink);
   }
   .basket {
     display: flex;
