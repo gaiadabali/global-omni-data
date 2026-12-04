@@ -12,7 +12,7 @@ export interface Brand {
   name: string;
   /**
    * "app" is a product with its own site and its own data that feeds GOD (YourTal, SnapApps, Free Tax Returns).
-   * "feature" lives inside the apps (Spambank): it has its own site too, and its card also lists the apps it lives in.
+   * "feature" lives inside the apps (SpamBank): it has its own site too, and its card also lists the apps it lives in.
    */
   kind: "app" | "feature";
   /** This site's page about the brand. */
@@ -73,7 +73,7 @@ export const BRANDS: Brand[] = [
   },
   {
     key: "spambank",
-    name: "Spambank",
+    name: "SpamBank",
     kind: "feature",
     page: "/brands/spambank/",
     // Its own site. The apps it lives in are still listed on its card and page.
@@ -86,7 +86,7 @@ export const BRANDS: Brand[] = [
     serves: "Adults who sign up for things online",
     facts: ["One address, the same mail in all three apps", "Adults only"],
     status: { kind: "live", label: "Free address inside the apps" },
-    adds: "Nothing from your mail. Spambank keeps your real inbox clean; GOD never reads email contents",
+    adds: "Nothing from your mail. SpamBank keeps your real inbox clean; GOD never reads email contents",
   },
   {
     key: "yourtal",

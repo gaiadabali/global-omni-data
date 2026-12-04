@@ -38,7 +38,7 @@ describe("brands", () => {
     expect(BRANDS.map((b) => b.name)).toEqual([
       "Free Tax Returns",
       "SnapApps",
-      "Spambank",
+      "SpamBank",
       "YourTal",
     ]);
     for (const b of BRANDS) expect(b.page.startsWith("/brands/")).toBe(true);

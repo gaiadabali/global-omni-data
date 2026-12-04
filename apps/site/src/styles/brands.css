@@ -53,7 +53,7 @@
   --ftr-on-stage: #ffffff;
   --ftr-stage-rule: #54be92;
 
-  /* Spambank identity v1, created 2026-11-27 for the GOD site. Founder to approve. A calm cerulean teal, apart
+  /* SpamBank identity v1, created 2026-11-27 for the GOD site. Founder to approve. A calm cerulean teal, apart
      from SnapApps orange, YourTal yellow, Free Tax Returns navy and green, and GOD indigo. White on the fill is 5.6:1;
      the plate and stage are deep teal with white text (9.8:1). */
   --spambank-fill: #0b7285;
@@ -66,7 +66,7 @@
   --spambank-on-stage: #ffffff;
   --spambank-stage-rule: #67d4ea;
 
-  /* The Spambank Mail screen as an illustration. It draws the app's own light screen, so these do not change with
+  /* The SpamBank Mail screen as an illustration. It draws the app's own light screen, so these do not change with
      the site's theme. Sample mail only. */
   --sbui-bg: #ffffff;
   --sbui-ink: #0f172a;
@@ -221,7 +221,7 @@
 }
 .lockup[data-brand="ftr"] {
   /* Wider than the others: its logo is two stacked lines inside a tall box, so at the same width its letters read
-     smaller than YourTal's, SnapApps' and Spambank's (founder, 2026-11-27). */
+     smaller than YourTal's, SnapApps' and SpamBank's (founder, 2026-11-27). */
   --w: 272px;
 }
 .lockup[data-brand="spambank"] {
@@ -282,7 +282,7 @@
   height: auto;
 }
 
-/* The SnapApps and Spambank marks are their own rounded squares. */
+/* The SnapApps and SpamBank marks are their own rounded squares. */
 .mark[data-brand="snapapp"] .tile img,
 .mark[data-brand="spambank"] .tile img {
   width: 36px;
