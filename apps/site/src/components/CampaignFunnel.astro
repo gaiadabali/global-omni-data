@@ -38,41 +38,43 @@ const pct = (n: number) => `${((n / top) * 100).toFixed(1)}%`;
       <thead>
         <tr>
           <th scope="col">Step</th>
-          <th scope="col"><span class="visually-hidden">Bar</span></th>
-          <th scope="col" class="n">Reached</th>
-          <th scope="col" class="n">Right</th>
+          <th scope="col">
+            <span class="visually-hidden">Bar</span>
+          </th>
+          <th scope="col" class="n">
+            Reached
+          </th>
+          <th scope="col" class="n">
+            Right
+          </th>
         </tr>
       </thead>
       <tbody>
-        {
-          rows.map((r, i) => {
-            const prev = i > 0 ? rows[i - 1]!.reached : r.reached;
-            const lost = prev - r.reached;
-            const weak = r.right !== undefined && r.right / r.reached < 0.6;
-            return (
-              <tr class:list={{ weak }}>
-                <th scope="row">{r.step}</th>
-                <td class="barcell" aria-hidden="true">
-                  <span class="track">
-                    <span class="reach" style={`width:${pct(r.reached)}`} />
-                    {r.right !== undefined && (
-                      <span class="right" style={`width:${pct(r.right)}`} />
-                    )}
-                  </span>
-                  {lost > 0 && <span class="lost">−{fmt(lost)}</span>}
-                </td>
-                <td class="n">{fmt(r.reached)}</td>
-                <td class="n">{r.right !== undefined ? fmt(r.right) : ""}</td>
-              </tr>
-            );
-          })
-        }
+        {rows.map((r, i) => {
+          const prev = i > 0 ? rows[i - 1]!.reached : r.reached;
+          const lost = prev - r.reached;
+          const weak = r.right !== undefined && r.right / r.reached < 0.6;
+          return (
+            <tr class:list={{ weak }}>
+              <th scope="row">{r.step}</th>
+              <td class="barcell" aria-hidden="true">
+                <span class="track">
+                  <span class="reach" style={`width:${pct(r.reached)}`} />
+                  {r.right !== undefined && <span class="right" style={`width:${pct(r.right)}`} />}
+                </span>
+                {lost > 0 && <span class="lost">−{fmt(lost)}</span>}
+              </td>
+              <td class="n">{fmt(r.reached)}</td>
+              <td class="n">{r.right !== undefined ? fmt(r.right) : ""}</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
     <p class="note">
       <span class="dot" aria-hidden="true"></span>
-      Question 4 is where it fell over: 455 of 829 got it right. Either the question was too clever or the
-      video never made the point.
+      Question 4 is where it fell over: 455 of 829 got it right. Either the question was too clever
+      or the video never made the point.
     </p>
   </div>
   <figcaption class="fig-cap">

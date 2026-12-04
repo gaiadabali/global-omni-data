@@ -13,14 +13,14 @@ were removed in the redesign, on the owner's instruction: no stock or AI imagery
 
 `src/assets/screens/` holds screens of the GOD brands' own products. No third-party licence applies.
 
-| File | Source | Used on |
-| --- | --- | --- |
-| `snapapp-dashboard.webp` | `god/brand-assets/screenshots` web-dashboard-light-after, resized to 1360x800 (2026-12-04) | SnapApps hero, Our brands |
-| `yourtal-mail-spam.webp` | `god/brand-assets/screenshots` after-mail-spam-1280-light, cropped to 660 px high so the unbuilt "Deliver a message" button is out of frame (2026-12-04) | SpamBank hero |
-| `yourtal-mail-phone.webp` | same set, phone mail screen, 390x844 (2026-12-04) | Our brands (SpamBank panel) |
-| `ftr-worksheet-desktop.webp` | same set, Free Tax Returns worksheet, cropped to 1280x520 to leave out a US-format date field (2026-12-04) | Free Tax Returns hero |
-| `snapapp-how.webp`, `snapapp-features.webp`, `snapapp-pricing.webp` | https://snapapp.gaiada.com/how-it-works, /features, /pricing (390 px), captured 2026-11-27 | SnapApps |
-| `ftr-car.webp`, `ftr-worksheet.webp`, `ftr-lodge-desktop.webp` | https://freetaxreturns.com.au/claim-your-car, /worksheet, /free-lodgement, captured 2026-11-27 | Free Tax Returns |
+| File                                                                | Source                                                                                                                                                   | Used on                     |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `snapapp-dashboard.webp`                                            | `god/brand-assets/screenshots` web-dashboard-light-after, resized to 1360x800 (2026-12-04)                                                               | SnapApps hero, Our brands   |
+| `yourtal-mail-spam.webp`                                            | `god/brand-assets/screenshots` after-mail-spam-1280-light, cropped to 660 px high so the unbuilt "Deliver a message" button is out of frame (2026-12-04) | SpamBank hero               |
+| `yourtal-mail-phone.webp`                                           | same set, phone mail screen, 390x844 (2026-12-04)                                                                                                        | Our brands (SpamBank panel) |
+| `ftr-worksheet-desktop.webp`                                        | same set, Free Tax Returns worksheet, cropped to 1280x520 to leave out a US-format date field (2026-12-04)                                               | Free Tax Returns hero       |
+| `snapapp-how.webp`, `snapapp-features.webp`, `snapapp-pricing.webp` | https://snapapp.gaiada.com/how-it-works, /features, /pricing (390 px), captured 2026-11-27                                                               | SnapApps                    |
+| `ftr-car.webp`, `ftr-worksheet.webp`, `ftr-lodge-desktop.webp`      | https://freetaxreturns.com.au/claim-your-car, /worksheet, /free-lodgement, captured 2026-11-27                                                           | Free Tax Returns            |
 
 The screens show sample or demo data only: SnapApps' fictional demo user and made-up receipts, an empty tax form, and made-up
 mail. [UNVERIFIED] that each brand-assets shot matches the live product today. The mail, library, tender, entry form,

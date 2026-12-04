@@ -4,9 +4,27 @@
  * is made up (see god-claims.md).
  */
 const coupons = [
-  { biz: "Stride Running Co.", where: "Newtown", off: "$30 off", what: "Runners over $150", ends: "Ends 31 Dec" },
-  { biz: "Footrest Shoes", where: "Marrickville", off: "15% off", what: "Any trail shoe", ends: "Ends 14 Jan" },
-  { biz: "Lap Sports", where: "Enmore", off: "Free socks", what: "With any pair of runners", ends: "Ends 31 Jan" },
+  {
+    biz: "Stride Running Co.",
+    where: "Newtown",
+    off: "$30 off",
+    what: "Runners over $150",
+    ends: "Ends 31 Dec",
+  },
+  {
+    biz: "Footrest Shoes",
+    where: "Marrickville",
+    off: "15% off",
+    what: "Any trail shoe",
+    ends: "Ends 14 Jan",
+  },
+  {
+    biz: "Lap Sports",
+    where: "Enmore",
+    off: "Free socks",
+    what: "With any pair of runners",
+    ends: "Ends 31 Jan",
+  },
 ];
 const bids = [
   { biz: "Coolroom Appliances", price: "$1,289", extra: "Delivered Thursday", best: true },
@@ -19,43 +37,45 @@ const bids = [
   <div class="screens">
     <section class="scr lib" aria-label="Example screen: the discount library">
       <p class="lbl">Discount library</p>
-      <p class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.5-4.5"></path></svg> running shoes</p>
+      <p class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m20 20-4.5-4.5"></path>
+        </svg>{" "}
+        running shoes
+      </p>
       <ul>
-        {
-          coupons.map((c) => (
-            <li>
-              <span class="off">{c.off}</span>
-              <span class="what">{c.what}</span>
-              <span class="biz">
-                {c.biz}, {c.where} · {c.ends}
-              </span>
-            </li>
-          ))
-        }
+        {coupons.map((c) => (
+          <li>
+            <span class="off">{c.off}</span>
+            <span class="what">{c.what}</span>
+            <span class="biz">
+              {c.biz}, {c.where} · {c.ends}
+            </span>
+          </li>
+        ))}
       </ul>
     </section>
     <section class="scr tender" aria-label="Example screen: a tender">
       <p class="lbl">Your tender</p>
-      <p class="want">
-        Two-door fridge, 400 litres or more, delivered to 2042 by Friday
-      </p>
+      <p class="want">Two-door fridge, 400 litres or more, delivered to 2042 by Friday</p>
       <p class="budget">Up to $1,400 · 3 offers so far</p>
       <ol>
-        {
-          bids.map((b) => (
-            <li class:list={{ best: b.best }}>
-              <span class="price">{b.price}</span>
-              <span class="biz">
-                {b.biz}
-                <span>{b.extra}</span>
-              </span>
-            </li>
-          ))
-        }
+        {bids.map((b) => (
+          <li class:list={{ best: b.best }}>
+            <span class="price">{b.price}</span>
+            <span class="biz">
+              {b.biz}
+              <span>{b.extra}</span>
+            </span>
+          </li>
+        ))}
       </ol>
     </section>
   </div>
-  <figcaption class="fig-cap">Example screens. The shops, prices and offers are made up.</figcaption>
+  <figcaption class="fig-cap">
+    Example screens. The shops, prices and offers are made up.
+  </figcaption>
 </figure>
 
 <style>

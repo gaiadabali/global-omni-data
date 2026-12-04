@@ -128,8 +128,8 @@ const deductions = [
         <p class="kicker">What it checks</p>
         <h2>Five checks before a receipt counts as a tax invoice</h2>
         <p class="lede">
-          When a check fails, SnapApps suggests a fix. When it can't read a figure it leaves a blank,
-          because a confident wrong number is worse.
+          When a check fails, SnapApps suggests a fix. When it can't read a figure it leaves a
+          blank, because a confident wrong number is worse.
         </p>
       </div>
       <ul class="ticks" data-reveal="2">
@@ -191,7 +191,9 @@ const deductions = [
           </li>
           <li>
             <span>Location removed</span>
-            <span>GPS is stripped from the photo. The shop's suburb comes off the receipt itself.</span>
+            <span>
+              GPS is stripped from the photo. The shop's suburb comes off the receipt itself.
+            </span>
           </li>
           <li>
             <span>Card numbers shortened</span>
@@ -262,9 +264,9 @@ const deductions = [
         <p class="kicker">Inside the group</p>
         <h2>What SnapApps passes to GOD, and what it keeps</h2>
         <p class="lede">
-          People accept the group privacy notice first, and after that you only ever see counts. Teens
-          aged 13 to 17 get in only when a parent invites them; the parent can see the teen's space,
-          and the teen is told.
+          People accept the group privacy notice first, and after that you only ever see counts.
+          Teens aged 13 to 17 get in only when a parent invites them; the parent can see the teen's
+          space, and the teen is told.
         </p>
       </div>
       <AddsStays
@@ -293,9 +295,7 @@ const deductions = [
   <Cta
     title="Want to know where your customers really shop?"
     lede="SnapApps reads the suburb off every receipt. Tell us your category and your area, and we'll show you what that picture looks like."
-    primary={
-      { href: "/contact/", label: "Talk to us" }
-    }
+    primary={{ href: "/contact/", label: "Talk to us" }}
     secondary={site ? { href: site.href, label: `See ${site.host}` } : undefined}
   />
 </Base>

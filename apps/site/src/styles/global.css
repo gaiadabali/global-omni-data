@@ -1573,7 +1573,6 @@ html:not(.js) .needs-js {
   stroke: none;
 }
 
-
 /* ---------- Stretched links ----------
    A card whose heading link covers the whole card. One real link per card, so screen readers hear one name; a
    second, smaller link (a brand's own web address) sits above the overlay with z-index and stays clickable. Never an

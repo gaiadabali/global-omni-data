@@ -24,35 +24,39 @@ const rows = [
     role="img"
     aria-label="Sample: a member's real name, email, phone and address stay blanked out on the left. On the right, the avatar a business deals with: Quick Loris, quickloris@yourtal.gaiada.com, 0491 570 156, PO Box 570, Haymarket NSW 1240."
   >
-    <p class="head real" aria-hidden="true">The member</p>
+    <p class="head real" aria-hidden="true">
+      The member
+    </p>
     <span aria-hidden="true"></span>
-    <p class="head av" aria-hidden="true">Their avatar <span>what you deal with</span></p>
-    {
-      rows.map((r) => (
-        <>
-          <div class="cell real" aria-hidden="true">
-            <span class="k">{r.k}</span>
-            <span class="bar" style={`--w:${r.real}%`} />
-          </div>
-          <svg class="link" viewBox="0 0 64 16" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2 8H56" vector-effect="non-scaling-stroke" />
-            <path d="M51 3l6 5-6 5" vector-effect="non-scaling-stroke" />
-            <circle cx="2" cy="8" r="2" />
-          </svg>
-          <div class="cell av" aria-hidden="true">
-            <span class="k">{r.k}</span>
-            <span class:list={["v", { mono: r.mono }]}>{r.avatar}</span>
-          </div>
-        </>
-      ))
-    }
-    <p class="foot real" aria-hidden="true">Stays with them</p>
+    <p class="head av" aria-hidden="true">
+      Their avatar <span>what you deal with</span>
+    </p>
+    {rows.map((r) => (
+      <>
+        <div class="cell real" aria-hidden="true">
+          <span class="k">{r.k}</span>
+          <span class="bar" style={`--w:${r.real}%`} />
+        </div>
+        <svg class="link" viewBox="0 0 64 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 8H56" vector-effect="non-scaling-stroke" />
+          <path d="M51 3l6 5-6 5" vector-effect="non-scaling-stroke" />
+          <circle cx="2" cy="8" r="2" />
+        </svg>
+        <div class="cell av" aria-hidden="true">
+          <span class="k">{r.k}</span>
+          <span class:list={["v", { mono: r.mono }]}>{r.avatar}</span>
+        </div>
+      </>
+    ))}
+    <p class="foot real" aria-hidden="true">
+      Stays with them
+    </p>
     <span aria-hidden="true"></span>
-    <p class="foot av" aria-hidden="true">In the avatar's name</p>
+    <p class="foot av" aria-hidden="true">
+      In the avatar's name
+    </p>
   </div>
-  <figcaption class="fig-cap">
-    Sample. Quick Loris and every detail here are made up.
-  </figcaption>
+  <figcaption class="fig-cap">Sample. Quick Loris and every detail here are made up.</figcaption>
 </figure>
 
 <style>

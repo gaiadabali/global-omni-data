@@ -108,49 +108,49 @@ const faq = [
       </div>
 
       <ol class="pts">
-        {
-          SOLO.map((p, i) => {
-            const b = brand(p.key);
-            return (
-              <li class="pt stretch" data-brand={p.key}>
-                <span class="no" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div class="who">
-                  <BrandMark brand={p.key} name={b.name} />
-                  {b.href && (
-                    <a class="host raise" href={b.href} rel="noopener">
-                      {b.host}
-                      <span class="visually-hidden"> ({b.name}'s own site)</span>
-                      <Icon name="external" />
-                    </a>
-                  )}
-                </div>
-                <div class="what">
-                  <h3>
-                    <a class="stretch-link" href={p.href}>
-                      <span class="visually-hidden">{i + 1}. {b.name}: </span>
-                      {p.title}
-                    </a>
-                  </h3>
-                  <p>{p.text}</p>
-                </div>
-              </li>
-            );
-          })
-        }
+        {SOLO.map((p, i) => {
+          const b = brand(p.key);
+          return (
+            <li class="pt stretch" data-brand={p.key}>
+              <span class="no" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div class="who">
+                <BrandMark brand={p.key} name={b.name} />
+                {b.href && (
+                  <a class="host raise" href={b.href} rel="noopener">
+                    {b.host}
+                    <span class="visually-hidden"> ({b.name}'s own site)</span>
+                    <Icon name="external" />
+                  </a>
+                )}
+              </div>
+              <div class="what">
+                <h3>
+                  <a class="stretch-link" href={p.href}>
+                    <span class="visually-hidden">
+                      {i + 1}. {b.name}:{" "}
+                    </span>
+                    {p.title}
+                  </a>
+                </h3>
+                <p>{p.text}</p>
+              </div>
+            </li>
+          );
+        })}
         <li class="pt av stretch">
-          <span class="no" aria-hidden="true">04</span>
+          <span class="no" aria-hidden="true">
+            04
+          </span>
           <div class="who">
             <p class="all">All four brands</p>
             <ul class="marks" aria-hidden="true">
-              {
-                BRANDS.map((b) => (
-                  <li>
-                    <BrandMark brand={b.key} />
-                  </li>
-                ))
-              }
+              {BRANDS.map((b) => (
+                <li>
+                  <BrandMark brand={b.key} />
+                </li>
+              ))}
             </ul>
           </div>
           <div class="what">
@@ -172,36 +172,32 @@ const faq = [
             <span class="visually-hidden">YourTal: </span>Points five to seven are all YourTal, the
             members' portal
           </h3>
-          {
-            yt.href && (
-              <a class="host" href={yt.href} rel="noopener">
-                {yt.host}
-                <span class="visually-hidden"> (YourTal's own site)</span>
-                <Icon name="external" />
-              </a>
-            )
-          }
+          {yt.href && (
+            <a class="host" href={yt.href} rel="noopener">
+              {yt.host}
+              <span class="visually-hidden"> (YourTal's own site)</span>
+              <Icon name="external" />
+            </a>
+          )}
         </div>
         <ol class="ytg-pts" start="5">
-          {
-            YOURTAL.map((p, i) => (
-              <li class="stretch">
-                <span class="no" aria-hidden="true">
-                  {String(i + 5).padStart(2, "0")}
-                </span>
-                <h4>
-                  <a class="stretch-link" href={p.href}>
-                    <span class="visually-hidden">{i + 5}. YourTal: </span>
-                    {p.title}
-                  </a>
-                </h4>
-                <p>{p.text}</p>
-                <span class="more" aria-hidden="true">
-                  Read more <Icon name="arrow" />
-                </span>
-              </li>
-            ))
-          }
+          {YOURTAL.map((p, i) => (
+            <li class="stretch">
+              <span class="no" aria-hidden="true">
+                {String(i + 5).padStart(2, "0")}
+              </span>
+              <h4>
+                <a class="stretch-link" href={p.href}>
+                  <span class="visually-hidden">{i + 5}. YourTal: </span>
+                  {p.title}
+                </a>
+              </h4>
+              <p>{p.text}</p>
+              <span class="more" aria-hidden="true">
+                Read more <Icon name="arrow" />
+              </span>
+            </li>
+          ))}
         </ol>
       </section>
     </div>
@@ -213,9 +209,9 @@ const faq = [
         <p class="kicker">Point 4, up close</p>
         <h2 id="avatar-h">Your customer, minus the personal details</h2>
         <p class="lede">
-          Every member is given their own anonymous avatar: a name that isn't theirs, their own email
-          address, their own phone number and a real P.O. Box, all in the avatar's name. So their
-          real contact details never leave them.
+          Every member is given their own anonymous avatar: a name that isn't theirs, their own
+          email address, their own phone number and a real P.O. Box, all in the avatar's name. So
+          their real contact details never leave them.
         </p>
         <p>
           People are a lot more relaxed about filling in a form when it can't follow them home. You
@@ -240,10 +236,26 @@ const faq = [
         </p>
       </div>
       <div class="cards">
-          <BrandCard brand="ftr" title="Free Tax Returns" text="What people do for work, and roughly what it pays." />
-          <BrandCard brand="snapapp" title="SnapApps" text="Where they shop and what ends up in the bag." />
-          <BrandCard brand="spambank" title="SpamBank" text="Nothing from their mail. It keeps the inbox clean, and that's it." />
-          <BrandCard brand="yourtal" title="YourTal" text="What they're into, their area and age band, and whether they finish what they start." />
+        <BrandCard
+          brand="ftr"
+          title="Free Tax Returns"
+          text="What people do for work, and roughly what it pays."
+        />
+        <BrandCard
+          brand="snapapp"
+          title="SnapApps"
+          text="Where they shop and what ends up in the bag."
+        />
+        <BrandCard
+          brand="spambank"
+          title="SpamBank"
+          text="Nothing from their mail. It keeps the inbox clean, and that's it."
+        />
+        <BrandCard
+          brand="yourtal"
+          title="YourTal"
+          text="What they're into, their area and age band, and whether they finish what they start."
+        />
       </div>
       <p class="behind-more">
         <a class="go" href="/brands/">
@@ -261,15 +273,13 @@ const faq = [
         <h2 id="campaign-h">From a paragraph to a result</h2>
       </div>
       <ol class="flow">
-        {
-          steps.map((s, i) => (
-            <li>
-              <span class="num">{i + 1}</span>
-              <h3>{s.h}</h3>
-              <p>{s.p}</p>
-            </li>
-          ))
-        }
+        {steps.map((s, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
       </ol>
 
       <div class="results">
@@ -280,14 +290,12 @@ const faq = [
             where your ad lost them.
           </p>
           <ul class="ledger small-ledger">
-            {
-              reports.map((r) => (
-                <li>
-                  <span>{r.k}</span>
-                  <span>{r.v}</span>
-                </li>
-              ))
-            }
+            {reports.map((r) => (
+              <li>
+                <span>{r.k}</span>
+                <span>{r.v}</span>
+              </li>
+            ))}
           </ul>
         </div>
         <CampaignFunnel />
@@ -302,14 +310,12 @@ const faq = [
         <h2 id="faq-h">What the owner, the marketer and the media buyer ask first</h2>
       </div>
       <div class="faq">
-        {
-          faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))
-        }
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -721,7 +727,6 @@ const faq = [
     color: var(--ink-2);
     max-width: 38rem;
   }
-
 </style>
 
 <script>

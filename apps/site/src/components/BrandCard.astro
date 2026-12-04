@@ -20,18 +20,18 @@ const b = brand(key);
 <article class="bc stretch" data-brand={key}>
   <BrandMark brand={key} />
   <h3>
-    <a class="stretch-link" href={b.page}>{title}</a>
+    <a class="stretch-link" href={b.page}>
+      {title}
+    </a>
   </h3>
   <p>{text}</p>
-  {
-    b.href && (
-      <a class="host raise" href={b.href} rel="noopener">
-        {b.host}
-        <span class="visually-hidden"> ({b.name}'s own site)</span>
-        <Icon name="external" />
-      </a>
-    )
-  }
+  {b.href && (
+    <a class="host raise" href={b.href} rel="noopener">
+      {b.host}
+      <span class="visually-hidden"> ({b.name}'s own site)</span>
+      <Icon name="external" />
+    </a>
+  )}
 </article>
 
 <style>

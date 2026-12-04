@@ -21,63 +21,55 @@ const adds: Record<string, string> = {
   aria-label="How GOD fits together: Free Tax Returns adds a member's job and income bracket, SnapApps where they shop and what they buy, SpamBank a clean inbox and nothing from their mail, YourTal their interests, area and age band. All four feed one profile held by GOD behind the member's avatar. Your campaign reaches the avatar and sees results in groups, never the person."
 >
   <div class="gd-in">
-  <ol class="apps" aria-hidden="true">
-    {
-      BRANDS.map((b) => (
+    <ol class="apps" aria-hidden="true">
+      {BRANDS.map((b) => (
         <li data-brand={b.key}>
           <BrandMark brand={b.key} name={b.name} />
           <span>{adds[b.key]}</span>
         </li>
-      ))
-    }
-  </ol>
+      ))}
+    </ol>
 
-  <svg class="wires in" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
-    {
-      [50, 150, 250, 350].map((y) => (
+    <svg class="wires in" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+      {[50, 150, 250, 350].map((y) => (
         <path d={`M0 ${y} C 50 ${y}, 50 200, 100 200`} vector-effect="non-scaling-stroke" />
-      ))
-    }
-  </svg>
-  <svg class="wires down" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
-    {
-      [50, 150, 250, 350].map((x) => (
-        <path d={`M${x} 0 C ${x} 24, 200 24, 200 48`} vector-effect="non-scaling-stroke" />
-      ))
-    }
-  </svg>
-
-  <div class="hub" aria-hidden="true">
-    <svg viewBox="0 0 24 24">
-      <circle cx="6" cy="6" r="3.2"></circle>
-      <circle cx="18" cy="6" r="3.2"></circle>
-      <circle cx="6" cy="18" r="3.2"></circle>
-      <circle cx="18" cy="18" r="3.2"></circle>
+      ))}
     </svg>
-    <p class="h">GOD</p>
-    <p class="s">One profile per member, behind their avatar</p>
-  </div>
+    <svg class="wires down" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
+      {[50, 150, 250, 350].map((x) => (
+        <path d={`M${x} 0 C ${x} 24, 200 24, 200 48`} vector-effect="non-scaling-stroke" />
+      ))}
+    </svg>
 
-  <svg class="wires out" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 8H94" vector-effect="non-scaling-stroke"></path>
-    <path d="M89 3l6 5-6 5" vector-effect="non-scaling-stroke"></path>
-  </svg>
+    <div class="hub" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="3.2"></circle>
+        <circle cx="18" cy="6" r="3.2"></circle>
+        <circle cx="6" cy="18" r="3.2"></circle>
+        <circle cx="18" cy="18" r="3.2"></circle>
+      </svg>
+      <p class="h">GOD</p>
+      <p class="s">One profile per member, behind their avatar</p>
+    </div>
 
-  <div class="you" aria-hidden="true">
-    <p class="h">Your campaign</p>
-    <p class="s">Reaches the avatar. Results come back in groups</p>
-    <svg class="dots" viewBox="0 0 112 12">
-      {
-        Array.from({ length: 8 }, (_, i) =>
+    <svg class="wires out" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8H94" vector-effect="non-scaling-stroke"></path>
+      <path d="M89 3l6 5-6 5" vector-effect="non-scaling-stroke"></path>
+    </svg>
+
+    <div class="you" aria-hidden="true">
+      <p class="h">Your campaign</p>
+      <p class="s">Reaches the avatar. Results come back in groups</p>
+      <svg class="dots" viewBox="0 0 112 12">
+        {Array.from({ length: 8 }, (_, i) =>
           i === 6 ? (
             <circle class="ring" cx={6 + i * 14} cy="6" r="4" />
           ) : (
             <circle class:list={[i < 4 ? "hot" : "dim"]} cx={6 + i * 14} cy="6" r="4.5" />
           ),
-        )
-      }
-    </svg>
-  </div>
+        )}
+      </svg>
+    </div>
   </div>
 </figure>
 
@@ -88,7 +80,10 @@ const adds: Record<string, string> = {
   }
   .gd-in {
     display: grid;
-    grid-template-columns: minmax(0, 15fr) minmax(32px, 3fr) minmax(0, 9fr) minmax(24px, 2fr) minmax(0, 9fr);
+    grid-template-columns: minmax(0, 15fr) minmax(32px, 3fr) minmax(0, 9fr) minmax(
+        24px,
+        2fr
+      ) minmax(0, 9fr);
     align-items: center;
   }
   .apps {

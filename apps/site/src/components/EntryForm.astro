@@ -12,28 +12,34 @@ const fields = [
 ---
 
 <figure class="ef" data-brand="yourtal">
-  <div class="card-ui" role="img" aria-label="Example screen: a competition entry for a year of coffee, with name, email, mobile and postal address already filled in from the avatar Quick Loris, and one Enter button.">
+  <div
+    class="card-ui"
+    role="img"
+    aria-label="Example screen: a competition entry for a year of coffee, with name, email, mobile and postal address already filled in from the avatar Quick Loris, and one Enter button."
+  >
     <div class="prize" aria-hidden="true">
       <p class="lbl">Competition · closes Sunday</p>
       <p class="t">Win a year of coffee from Harbour &amp; Bean</p>
     </div>
     <div class="form" aria-hidden="true">
       <p class="filled">
-        <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"></path></svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12.5 10 17 19 7"></path>
+        </svg>
         Filled in from your avatar
       </p>
-      {
-        fields.map((f) => (
-          <div class="field">
-            <span class="k">{f.k}</span>
-            <span class:list={["v", { mono: f.mono }]}>{f.v}</span>
-          </div>
-        ))
-      }
+      {fields.map((f) => (
+        <div class="field">
+          <span class="k">{f.k}</span>
+          <span class:list={["v", { mono: f.mono }]}>{f.v}</span>
+        </div>
+      ))}
       <span class="enter">Enter</span>
     </div>
   </div>
-  <figcaption class="fig-cap">Example screen. The prize, the café and Quick Loris are made up.</figcaption>
+  <figcaption class="fig-cap">
+    Example screen. The prize, the café and Quick Loris are made up.
+  </figcaption>
 </figure>
 
 <style>

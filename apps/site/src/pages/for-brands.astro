@@ -52,7 +52,11 @@ const industries = [
     name: "Grocery and fresh food",
     q: "Which suburbs shop with us, and where does the rest of the weekly shop go?",
     shot: "Hands choosing produce at a suburban greengrocer or market stall, morning light, handwritten price cards in dollars. Landscape 4:3.",
-    views: ["Home catchments by suburb", "Share of the basket by category", "Switching between grocers"],
+    views: [
+      "Home catchments by suburb",
+      "Share of the basket by category",
+      "Switching between grocers",
+    ],
   },
   {
     name: "Cafés and hospitality",
@@ -120,7 +124,9 @@ const rules = [
       Ask us something
       <Icon name="arrow" />
     </a>
-    <a class="btn btn-line" href="#sample">See a market report</a>
+    <a class="btn btn-line" href="#sample">
+      See a market report
+    </a>
     <CampaignFunnel slot="visual" />
   </PageHero>
 
@@ -132,19 +138,17 @@ const rules = [
           <h2>Your market, from what people did</h2>
         </div>
         <p class="lede">
-          Surveys ask people what they remember. This comes from the receipts they snapped, the videos
-          they chose and the job they named at tax time.
+          Surveys ask people what they remember. This comes from the receipts they snapped, the
+          videos they chose and the job they named at tax time.
         </p>
       </div>
       <dl class="areas">
-        {
-          areas.map((a) => (
-            <div>
-              <dt>{a.h}</dt>
-              <dd>{a.p}</dd>
-            </div>
-          ))
-        }
+        {areas.map((a) => (
+          <div>
+            <dt>{a.h}</dt>
+            <dd>{a.p}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -174,25 +178,25 @@ const rules = [
         <h2>The questions people bring us</h2>
       </div>
       <div class="inds">
-        {
-          industries.map((x, i) => (
-            <article class="ind" data-reveal={String(i + 1)}>
-              <PhotoSlot line={x.name} shot={x.shot} />
-              <p class="q">{x.q}</p>
-              <ul class="ticks">
-                {x.views.map((v) => (
-                  <li>{v}</li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
+        {industries.map((x, i) => (
+          <article class="ind" data-reveal={String(i + 1)}>
+            <PhotoSlot line={x.name} shot={x.shot} />
+            <p class="q">{x.q}</p>
+            <ul class="ticks">
+              {x.views.map((v) => (
+                <li>{v}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
 
       <article class="youth" data-reveal>
         <div>
           <h3>Kids' and youth brands</h3>
-          <p class="q">How big is the teen market in our suburbs, and what do teens there spend on?</p>
+          <p class="q">
+            How big is the teen market in our suburbs, and what do teens there spend on?
+          </p>
           <p>
             We answer in groups of at least 20 teens aged 13 to 17. Alcohol, vapes, gambling and
             other sensitive categories never show up, no profile of a single teen exists, and nobody
@@ -226,14 +230,12 @@ const rules = [
         </p>
       </div>
       <ol class="steps">
-        {
-          engage.map((s) => (
-            <li>
-              <h3>{s.h}</h3>
-              <p>{s.p}</p>
-            </li>
-          ))
-        }
+        {engage.map((s) => (
+          <li>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -245,14 +247,12 @@ const rules = [
         <h2>What every business signs up to</h2>
       </div>
       <ul class="ledger">
-        {
-          rules.map((r) => (
-            <li>
-              <span>{r.b}</span>
-              <span>{r.s}</span>
-            </li>
-          ))
-        }
+        {rules.map((r) => (
+          <li>
+            <span>{r.b}</span>
+            <span>{r.s}</span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

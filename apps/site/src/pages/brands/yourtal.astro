@@ -121,24 +121,24 @@ const run = [
         <div>
           <h3 class="sub">Where it runs</h3>
           <ul class="chan">
-            {
-              channels.map((c) => (
-                <li>
-                  <span class="dot" aria-hidden="true" />
-                  {c}
-                </li>
-              ))
-            }
+            {channels.map((c) => (
+              <li>
+                <span class="dot" aria-hidden="true" />
+                {c}
+              </li>
+            ))}
           </ul>
         </div>
         <div>
           <h3 class="sub">What goes in the basket</h3>
           <ul class="basket">
-            {basket.map((b) => <li>{b}</li>)}
+            {basket.map((b) => (
+              <li>{b}</li>
+            ))}
           </ul>
           <p class="small">
-            Mix them however you like. Points-only loyalty had a good run; people want something they
-            can spend.
+            Mix them however you like. Points-only loyalty had a good run; people want something
+            they can spend.
           </p>
         </div>
       </div>
@@ -175,8 +175,8 @@ const run = [
         </p>
         <p>
           You get complete entries and a winner you can actually reach. Your customers don't have to
-          type their life story into a form for the twentieth time this year, or hand over their real
-          address to win a hamper.
+          type their life story into a form for the twentieth time this year, or hand over their
+          real address to win a hamper.
         </p>
       </div>
       <EntryForm />
@@ -193,14 +193,12 @@ const run = [
         </p>
       </div>
       <ul class="ledger night-ledger">
-        {
-          members.map((m) => (
-            <li>
-              <span>{m.k}</span>
-              <span>{m.v}</span>
-            </li>
-          ))
-        }
+        {members.map((m) => (
+          <li>
+            <span>{m.k}</span>
+            <span>{m.v}</span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -212,14 +210,12 @@ const run = [
         <h2 id="run-h">The fine print, minus the fine print</h2>
       </div>
       <dl class="run">
-        {
-          run.map((x) => (
-            <div>
-              <dt>{x.k}</dt>
-              <dd>{x.v}</dd>
-            </div>
-          ))
-        }
+        {run.map((x) => (
+          <div>
+            <dt>{x.k}</dt>
+            <dd>{x.v}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -250,8 +246,8 @@ const run = [
         <p class="kicker">Inside the group</p>
         <h2 id="gives-h">What YourTal passes to GOD, and what it keeps</h2>
         <p class="lede">
-          Members accept the group privacy notice when they sign up. Until they do, nothing moves, and
-          even then you only see counts.
+          Members accept the group privacy notice when they sign up. Until they do, nothing moves,
+          and even then you only see counts.
         </p>
       </div>
       <AddsStays
