@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import AustraliaMap from "../components/AustraliaMap.astro";
 import AvatarCard from "../components/AvatarCard.astro";
 import CampaignFunnel from "../components/CampaignFunnel.astro";
 import BrandMark from "../components/BrandMark.astro";
@@ -75,30 +74,23 @@ const faq = [
   title="GOD (Global Omni Data): pay for people who actually take part"
   description="GOD runs Free Tax Returns, SnapApps, SpamBank and YourTal. Australian businesses use us to pay for real participation from people they pick, on every channel."
 >
-  <section class="hero night" aria-labelledby="h1">
-    <div class="wrap hero-in">
-      <div class="hero-text">
-        <p class="kicker">Global Omni Data</p>
-        <h1 id="h1">Pay for people who actually take part</h1>
-        <p class="lede">
-          We run four Australian brands that people use for their tax, their receipts, their inbox
-          and their rewards. They take part in your campaigns under an avatar, and you pay when they
-          do. Scrolling past doesn't count.
-        </p>
-        <div class="row">
-          <a class="btn btn-primary" href="/contact/">
-            Tell us who you're after
-            <Icon name="arrow" />
-          </a>
-          <a class="btn btn-line" href="#seven">The seven points</a>
-        </div>
-      </div>
-      <figure class="map">
-        <AustraliaMap />
-        <figcaption class="meta">
-          Each dot is a patch of land, not a person. The thick bits are where Australians live.
-        </figcaption>
-      </figure>
+  <section class="film" aria-labelledby="h1">
+    <h1 id="h1" class="visually-hidden">
+      Global Omni Data: pay for people who actually take part
+    </h1>
+    <div class="film-stage">
+      <video
+        id="god-film"
+        class="film-video"
+        controls
+        muted
+        playsinline
+        preload="metadata"
+        poster="/video/god-motion-poster.jpg"
+        aria-label="Global Omni Data, the film (26 seconds, with sound)"
+      >
+        <source src="/video/god-motion.mp4" type="video/mp4" />
+      </video>
     </div>
   </section>
 
@@ -333,35 +325,23 @@ const faq = [
 </Base>
 
 <style>
-  /* Hero: the night band with the dotted map. */
-  .hero {
-    padding: 96px 0 88px;
-    overflow: hidden;
-    --map-dot: #e8eaff;
-    --map-dim: #4b54ad;
-    --map-city: #e0a14a;
-    --map-label: #9ba1cf;
+  /* Hero: the brand film on a white stage, then straight into the points. */
+  .film {
+    background: #fff;
+    padding: 0;
+    border-bottom: 1px solid var(--line, #e3e5f0);
   }
-  .hero-in {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 48px;
-    align-items: center;
+  .film-stage {
+    max-width: 1280px;
+    margin: 0 auto;
   }
-  .hero h1 {
-    max-width: 13ch;
-    font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5rem);
-    line-height: 1;
-  }
-  .hero .lede {
-    margin: 28px 0 36px;
-    max-width: 34rem;
-  }
-  .map {
-    margin: 0;
-  }
-  .map .meta {
-    margin-top: 12px;
+  .film-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 78vh;
+    background: #fff;
+    object-fit: contain;
   }
 
   /* The seven. Rows 1 to 4 are a ruled ledger; 5 to 7 sit under one YourTal header. */
@@ -742,13 +722,11 @@ const faq = [
     max-width: 38rem;
   }
 
-  @media (max-width: 960px) {
-    .hero {
-      padding: 56px 0 48px;
-    }
-    .hero-in {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-    }
-  }
 </style>
+
+<script>
+  const v = document.getElementById("god-film") as HTMLVideoElement | null;
+  if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.play().catch(() => {});
+  }
+</script>
