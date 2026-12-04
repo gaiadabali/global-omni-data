@@ -1,5 +1,4 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
 import AddsStays from "../../components/AddsStays.astro";
@@ -8,26 +7,26 @@ import Browser from "../../components/Browser.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { brand, sitesFor } from "../../lib/brands";
-import saHome from "../../assets/screens/snapapp-home-desktop.webp";
 import saHow from "../../assets/screens/snapapp-how.webp";
 import saFeatures from "../../assets/screens/snapapp-features.webp";
 import saPricing from "../../assets/screens/snapapp-pricing.webp";
-import terminal from "../../assets/photos/receipt-terminal.jpg";
+import saDashboard from "../../assets/screens/snapapp-dashboard.webp";
+import Docket from "../../components/Docket.astro";
 
 const snapapp = brand("snapapp");
 const [site] = sitesFor(snapapp);
 const steps = [
   {
     h: "Snap it",
-    p: "The camera frames the paper. The original is kept exactly as taken, and the photo waits in a queue if you are offline.",
+    p: "The camera finds the edges of the paper. The photo is kept exactly as taken, and waits in a queue if there's no signal.",
   },
   {
-    h: "It reads every line",
-    p: "SnapApps reads the item, the price and the GST flag on each line, and splits GST-free from taxable to the cent.",
+    h: "Every line read",
+    p: "Item, price and GST flag on each line, with GST-free split from taxable to the cent.",
   },
   {
-    h: "It's sorted",
-    p: "The receipt is filed under a category, counted against your budget and made searchable. Export it all as CSV when you need to.",
+    h: "Filed",
+    p: "Into a category, against the budget, searchable for later. Out as a CSV whenever the accountant asks.",
   },
 ];
 
@@ -42,55 +41,57 @@ const checks = [
 const after = [
   {
     h: "Categories",
-    p: "Every receipt is filed under a category, so a month of spending sorts itself.",
+    p: "A month of spending sorts itself.",
   },
-  { h: "Search", p: "Find a receipt by merchant, category or amount." },
-  { h: "Budgets", p: "See what is left to spend, and what is safe to spend today." },
-  { h: "Savings goals", p: "Set a goal and watch it move as you spend." },
+  { h: "Search", p: "By shop, category or amount. Goodbye, shoebox." },
+  { h: "Budgets", p: "What's left this month, and what's safe to spend today." },
+  { h: "Savings goals", p: "A goal that moves every time they spend." },
   {
     h: "Subscriptions",
-    p: "Recurring charges are found in your receipts, so you can see what keeps coming.",
+    p: "Recurring charges get spotted, including the streaming service nobody watches.",
   },
-  { h: "Household sharing", p: "Share a space with the people you live with." },
-  { h: "CSV export", p: "Take your data out whenever you want it." },
+  { h: "Household sharing", p: "One space for everyone under the roof." },
+  { h: "CSV export", p: "Their data, out whenever they want it." },
   {
     h: "Works offline",
-    p: "Snap without a signal. Uploads queue and send when you are back online.",
+    p: "Snap in a dead spot. It uploads when the bars come back.",
   },
 ];
 
 const price = [
-  { k: "To start", v: "10 free scans at sign-up. No card needed." },
-  { k: "After that", v: "10 cents a scan, which is one credit. GST is included." },
+  { k: "To start", v: "10 free scans. No card." },
+  { k: "After that", v: "10 cents a scan, GST included." },
   { k: "Packs", v: "50 credits for $5, 100 for $10, 250 for $25." },
-  { k: "Credits", v: "They never expire, and there is no subscription." },
-  { k: "If a read fails", v: "The credit comes back." },
+  { k: "Credits", v: "Never expire. No subscription." },
+  { k: "A bad read", v: "Costs nothing. The credit comes back." },
 ];
 
 const deductions = [
-  "A receipt filed in a work category counts toward your deductions.",
-  "On a mixed docket, tick just the one line that was for work.",
-  "Send the file to Free Tax Returns through your YourTal sign-in. The file has no merchant names and no images.",
-  "In Free Tax Returns you review each line and press “Add to worksheet”. Nothing is added until you do.",
+  "A receipt filed in a work category counts toward deductions.",
+  "On a mixed docket, people tick just the line that was for work.",
+  "The file goes to Free Tax Returns through the YourTal sign-in, with no shop names and no images.",
+  "In Free Tax Returns each line is checked and added by hand. Nothing goes in on its own.",
 ];
 ---
 
 <Base
   brand="snapapp"
-  title="SnapApps: the receipt app that reads every line | GOD (Global Omni Data)"
-  description="SnapApps reads every line of a receipt, splits GST-free from taxable, checks it is a valid tax invoice and keeps the original for five years. On Android and the web now, iPhone coming."
+  title="SnapApps: receipts read line by line | GOD (Global Omni Data)"
+  description="SnapApps reads every line of a receipt, tracks spending and keeps a true copy for five years. For you, it shows which suburbs your customers shop in and what they buy, in groups."
   ogImage="/og/snapapp.png"
 >
   <BrandHero
     brand="snapapp"
-    title="The receipt app that reads every line"
-    lede="Photograph a docket. SnapApps reads each line, splits GST-free from taxable, checks it is a valid tax invoice and keeps a true copy for five years. Then it shows you where the money went."
+    title="Receipts, read line by line"
+    lede="People photograph a docket and SnapApps reads every line, tracks their spending and keeps a true copy for five years. They get a tidy budget and an easy tax time. You see which suburbs your customers shop in and what they buy, counted in groups."
   >
     <Browser
       slot="visual"
-      src={saHome}
-      alt="The SnapApps home page: “The receipt app that reads every line”, beside a phone showing a receipt split into GST-free and taxable lines"
-      url="snapapps.gaiada.com"
+      src={saDashboard}
+      alt="The SnapApps web app overview for November 2026: $1,842.60 spent across 38 receipts, $757.40 left in the budget, spending bars by category and the top shops"
+      url="app.snapapps.gaiada.com"
+      caption="Sample screen"
+      natural
       eager
     />
   </BrandHero>
@@ -108,7 +109,7 @@ const deductions = [
         <p class="kicker" data-reveal>
           How it works
         </p>
-        <h2 data-reveal>Snap. Read. Sorted.</h2>
+        <h2 data-reveal>From docket to budget in one photo</h2>
         <ol class="steps" data-reveal="2">
           {steps.map((s) => (
             <li>
@@ -125,10 +126,10 @@ const deductions = [
     <div class="wrap split">
       <div data-reveal>
         <p class="kicker">What it checks</p>
-        <h2>Five checks on every tax invoice</h2>
+        <h2>Five checks before a receipt counts as a tax invoice</h2>
         <p class="lede">
-          When one fails, SnapApps suggests a fix. When it cannot read a figure, it leaves a blank
-          rather than guessing. A confident wrong number is worse than a blank one.
+          When a check fails, SnapApps suggests a fix. When it can't read a figure it leaves a blank,
+          because a confident wrong number is worse.
         </p>
       </div>
       <ul class="ticks" data-reveal="2">
@@ -144,11 +145,11 @@ const deductions = [
       <div class="sec-head split">
         <div data-reveal>
           <p class="kicker">After the snap</p>
-          <h2>Everything that happens once the receipt is read</h2>
+          <h2>Where the money went, without the spreadsheet</h2>
         </div>
         <p class="lede" data-reveal="2">
-          A receipt is only useful if you can find it and use it. These are the parts of SnapApps
-          that do that work.
+          A receipt in a drawer is useless. These are the bits that make it worth snapping, and the
+          reason people keep the app.
         </p>
       </div>
       <div class="split after">
@@ -173,34 +174,24 @@ const deductions = [
 
   <section class="sec tint" id="copy">
     <div class="wrap split">
-      <figure data-reveal>
-        <div class="photo shot">
-          <Picture
-            src={terminal}
-            alt="A hand holding a card payment terminal as it prints a receipt"
-            widths={[480, 720, 960, 1200]}
-            sizes="(max-width: 960px) 100vw, 45vw"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-          />
-        </div>
-      </figure>
+      <div class="vis docket-vis" data-reveal>
+        <Docket />
+      </div>
       <div>
         <p class="kicker" data-reveal>
-          Your record, kept honestly
+          The record
         </p>
         <h2 data-reveal>The original stays the original</h2>
         <ul class="ledger tight" data-reveal="2">
           <li>
             <span>Kept for five years</span>
             <span>
-              The photo is stored byte for byte. Corrections sit beside the original and never
-              replace it.
+              Stored byte for byte. Corrections sit beside the original and never overwrite it.
             </span>
           </li>
           <li>
             <span>Location removed</span>
-            <span>GPS data is stripped from the photo and never indexed.</span>
+            <span>GPS is stripped from the photo. The shop's suburb comes off the receipt itself.</span>
           </li>
           <li>
             <span>Card numbers shortened</span>
@@ -208,7 +199,7 @@ const deductions = [
           </li>
           <li>
             <span>Not for sale</span>
-            <span>Your data is not sold and is not used for advertising.</span>
+            <span>Receipts aren't sold, and SnapApps doesn't use them for advertising.</span>
           </li>
         </ul>
       </div>
@@ -228,7 +219,7 @@ const deductions = [
         <p class="kicker" data-reveal>
           Pricing
         </p>
-        <h2 data-reveal>Pay for scans, not subscriptions</h2>
+        <h2 data-reveal>Ten cents a scan, and that's the whole price list</h2>
         <ul class="ledger tight" data-reveal="2">
           {price.map((x) => (
             <li>
@@ -245,10 +236,10 @@ const deductions = [
     <div class="wrap split">
       <div data-reveal>
         <p class="kicker">Work expenses</p>
-        <h2>Send deductions to Free Tax Returns</h2>
+        <h2>Tax time, already half done</h2>
         <p class="lede">
-          Free Tax Returns is another GOD brand. This works in Australia only, in your personal
-          space only, and not for teen accounts.
+          Work receipts go across to Free Tax Returns, our sister brand. Australia only, personal
+          spaces only, and never from a teen account.
         </p>
         <p class="stack">
           <a class="go" href="/brands/free-tax-returns/">
@@ -269,11 +260,11 @@ const deductions = [
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <p class="kicker">Inside the group</p>
-        <h2>What SnapApps gives GOD, and what it keeps</h2>
+        <h2>What SnapApps passes to GOD, and what it keeps</h2>
         <p class="lede">
-          People accept the group privacy notice first. After that, only counts reach brands. Teens
-          aged 13 to 17 can use SnapApps only when a parent invites them; the parent can view the
-          teen space, and the teen is told.
+          People accept the group privacy notice first, and after that you only ever see counts. Teens
+          aged 13 to 17 get in only when a parent invites them; the parent can see the teen's space,
+          and the teen is told.
         </p>
       </div>
       <AddsStays
@@ -290,9 +281,9 @@ const deductions = [
         ]}
       />
       <p class="small note" data-reveal>
-        SnapApps runs on Android and the web. An iPhone app is coming.
+        SnapApps runs on Android and the web, and the iPhone app is on its way.
         <a class="go" href="/privacy/">
-          Our privacy standard
+          How we handle data
           <Icon name="arrow" />
         </a>
       </p>
@@ -300,14 +291,12 @@ const deductions = [
   </section>
 
   <Cta
-    title="Try SnapApps on Android"
-    lede="SnapApps runs on Android and the web, with 10 free scans and no card needed. Brands that want to understand where people shop can talk to GOD."
+    title="Want to know where your customers really shop?"
+    lede="SnapApps reads the suburb off every receipt. Tell us your category and your area, and we'll show you what that picture looks like."
     primary={
-      site
-        ? { href: site.href, label: `Visit ${site.host}`, external: true }
-        : { href: "/contact/", label: "Talk to GOD" }
+      { href: "/contact/", label: "Talk to us" }
     }
-    secondary={{ href: "/contact/", label: "Talk to GOD" }}
+    secondary={site ? { href: site.href, label: `See ${site.host}` } : undefined}
   />
 </Base>
 
@@ -323,13 +312,6 @@ const deductions = [
   .after {
     align-items: start;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-  .shot {
-    aspect-ratio: 1 / 1;
-  }
-  /* Crop to the hand and terminal; the printed header of the receipt carries a payment brand. */
-  .shot :global(img) {
-    object-position: center 85%;
   }
   .tight {
     margin-top: 24px;
@@ -353,9 +335,6 @@ const deductions = [
     }
     .after {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .shot {
-      aspect-ratio: 4 / 3;
     }
   }
 </style>

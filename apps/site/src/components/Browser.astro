@@ -10,13 +10,15 @@ interface Props {
   url: string;
   caption?: string;
   eager?: boolean;
+  /** Show the whole screen at its own proportions instead of a 16:10 crop. */
+  natural?: boolean;
 }
 
-const { src, alt, url, caption, eager = false } = Astro.props;
+const { src, alt, url, caption, eager = false, natural = false } = Astro.props;
 ---
 
 <figure class="device">
-  <div class="browser">
+  <div class:list={["browser", { natural }]}>
     <div class="bar" aria-hidden="true">
       <span class="url">
         <Icon name="lock" />

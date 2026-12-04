@@ -4,20 +4,20 @@
  * (src/scripts/site.ts); without JS or with reduced motion they simply show their final value.
  */
 const items = [
-  { fig: "4", count: 4, pre: "", unit: "brands", text: "in one group, with one privacy standard" },
+  { fig: "4", count: 4, pre: "", unit: "brands", text: "under one set of privacy rules" },
   {
     fig: "<10",
     count: 0,
     pre: "",
     unit: "",
-    text: "is how any group under ten people appears to a brand",
+    text: "is all you see of any group smaller than ten",
   },
-  { fig: "20", count: 20, pre: "", unit: "teens", text: "is the smallest teen group ever counted" },
-  { fig: "Suburb", count: 0, pre: "", unit: "", text: "is as close as a map gets. Never a street" },
+  { fig: "20", count: 20, pre: "", unit: "teens", text: "is the smallest group of teens we will ever show you" },
+  { fig: "Suburb", count: 0, pre: "", unit: "", text: "is as close as our maps zoom. Streets are off limits" },
 ];
 ---
 
-<section class="standards" aria-label="The GOD standard in four facts">
+<section class="standards" aria-label="Four numbers we stick to">
   <div class="wrap">
     <ul>
       {items.map((it, i) => (

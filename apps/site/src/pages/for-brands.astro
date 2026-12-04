@@ -1,114 +1,102 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import SampleReport from "../components/SampleReport.astro";
+import CampaignFunnel from "../components/CampaignFunnel.astro";
+import PhotoSlot from "../components/PhotoSlot.astro";
 import DotField from "../components/DotField.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import suburb from "../assets/photos/suburb-sydney-aerial.jpg";
-import cafe from "../assets/photos/cafe-espresso-melbourne.jpg";
-import fuel from "../assets/photos/fuel-longreach-dusk.jpg";
-import produce from "../assets/photos/produce-queen-victoria-market.jpg";
 
-// The insight areas, from PLAN.md §5 and §6.1 ("Brand insight"). What each is built from is stated plainly.
+// What a business can find out, from PLAN.md §5 and §6.1 ("Brand insight"). What each is built from is stated plainly.
 const areas = [
   {
     h: "Catchments",
-    p: "Where your customers live, and the everyday areas where they actually spend, suburb by suburb. Built from the postcodes people give and the shop addresses printed on their receipts.",
+    p: "Where your customers live and where they actually spend, suburb by suburb. Built from the postcodes people give us and the shop addresses printed on their receipts.",
   },
   {
-    h: "Audience",
-    p: "Age band, occupation and income bracket. The demographics brands ask for first, from YourTal sign-ups and the occupations people choose in Free Tax Returns.",
+    h: "Who they are",
+    p: "Age band, occupation and income bracket, from YourTal sign-ups and the jobs people pick in Free Tax Returns.",
   },
   {
-    h: "Segments and affinity",
-    p: "Groups such as daily coffee buyers or twice-a-week commuters, each scored by how much more likely they are to buy from you than the area's average.",
+    h: "Segments",
+    p: "Daily coffee buyers, twice-a-week commuters, school-holiday spenders. Each group is scored by how much likelier it is to buy from you than the area's average.",
   },
   {
-    h: "Also shops at",
-    p: "The other merchants and categories your customers spend with, how loyal they are, and who they switch to.",
+    h: "Where else they shop",
+    p: "The other shops and categories your customers spend with, how loyal they are, and who they drift to.",
   },
   {
     h: "Visits and spend",
-    p: "How often customers come back, how that differs between your locations, and what they spend, in bands rather than exact amounts.",
+    p: "How often they come back, how that changes between your sites, and what they spend, in bands.",
   },
   {
-    h: "Teen market reports",
-    p: "For kids' and youth brands: the same catchment, interest and spending views, built from real activity. Every figure covers 20 or more teens, and no teen profile exists.",
+    h: "Teen markets",
+    p: "For kids' and youth brands, the same views built from real activity. Every figure covers at least 20 teens, and no profile of a single teen exists.",
   },
 ];
 
+// Commissioned photographs go in these slots (see PhotoSlot and the shot list in god-claims.md).
 const industries = [
   {
-    key: "fuel",
     name: "Fuel and convenience",
-    img: fuel,
-    alt: "A country service station in Longreach, Queensland, at dusk",
     q: "Who fills up with us twice a week, and what else do they buy at the counter?",
+    shot: "A country servo forecourt at dusk, one ute at the bowser, the shop lit up; no fuel-brand logos readable. Landscape 4:3.",
     views: [
-      "Activity areas along commuting routes",
-      "Visit frequency by site",
+      "Activity along commuting routes",
+      "Visits per site",
       "Food and coffee bought on the same docket",
     ],
   },
   {
-    key: "grocery",
     name: "Grocery and fresh food",
-    img: produce,
-    alt: "Fresh produce in crates at Queen Victoria Market, Melbourne",
     q: "Which suburbs shop with us, and where does the rest of the weekly shop go?",
-    views: [
-      "Home catchments by suburb",
-      "Share of the basket by category",
-      "Switching between grocers",
-    ],
+    shot: "Hands choosing produce at a suburban greengrocer or market stall, morning light, handwritten price cards in dollars. Landscape 4:3.",
+    views: ["Home catchments by suburb", "Share of the basket by category", "Switching between grocers"],
   },
   {
-    key: "cafes",
     name: "Cafés and hospitality",
-    img: cafe,
-    alt: "An espresso pouring at a Melbourne café",
     q: "How far do our regulars travel, and what else do they do nearby?",
+    shot: "A barista handing a takeaway cup across a busy suburban café counter, the customer's face out of frame. Landscape 4:3.",
     views: [
       "Catchments around each shop",
       "Weekly, fortnightly and monthly regulars",
-      "Bakeries, gyms and bookshops they also visit",
+      "The bakeries, gyms and bookshops they also visit",
     ],
   },
 ];
 
 const engage = [
   {
-    h: "Tell us your question",
-    p: "Who you sell to, where, and what you want to know. A sentence is enough to start.",
+    h: "Send us the question",
+    p: "Who you sell to, where, and what you want to know or have people do. A sentence will do.",
   },
   {
     h: "We scope it",
-    p: "Within two business days we reply with what a report would cover, what it would cost and how long it would take.",
+    p: "Within two business days: what it would cover, what it costs and how long it takes.",
   },
   {
-    h: "You get the report",
-    p: "Counts and shares for your market, by area, age band, occupation and segment. Every group under 10 shows as “⁠<10”.",
+    h: "You get the answer",
+    p: "Counts and shares by area, age band, occupation and segment, or a campaign result question by question. Anything under 10 reads “⁠<10”.",
   },
   {
-    h: "Ask the next question",
-    p: "The first answer usually raises the next one: a new suburb, a competitor, a season.",
+    h: "Then the next question",
+    p: "There always is one. A new suburb, a competitor, Christmas.",
   },
 ];
 
 const rules = [
   {
-    b: "Aggregates only",
-    s: "Reports show counts and shares for groups of people. A report never describes one person.",
+    b: "Groups, not people",
+    s: "Reports show counts and shares for groups. A report never describes one person.",
   },
   {
     b: "“⁠<10” for small groups",
-    s: "Any group under 10 people shows as “⁠<10”. Teen and sensitive categories use 20.",
+    s: "Any group under 10 shows as “⁠<10”. Teens and sensitive categories need 20.",
   },
   {
-    b: "No person-level data",
-    s: "No names, emails, phone numbers, device IDs or addresses leave GOD.",
+    b: "No real contact details",
+    s: "No member's real name, email, phone number, device ID or home address leaves GOD. You deal with their avatar.",
   },
   {
     b: "No lists",
@@ -118,60 +106,46 @@ const rules = [
 ---
 
 <Base
-  title="For brands: see your market, never the people in it | GOD (Global Omni Data)"
-  description="GOD reports what Australians do in the real world: where they live and shop, who they are and what else they buy. Catchments, audiences, segments and teen reports, all in aggregate."
+  title="For brands: paid participation and a clear view of your market | GOD (Global Omni Data)"
+  description="Pick who takes part, pay for the ones who do, and see your market in groups: catchments, occupations, spending and question-by-question campaign results."
   ogImage="/og/for-brands.png"
 >
   <PageHero
-    title="See your market. Never the people in it."
-    lede="GOD reports what Australians do in the real world: where they live, where they shop, what else they buy and who they are. Every figure is an aggregate, and every small group stays hidden."
+    title="The longer version, for whoever signs off the budget"
+    lede="You pick who takes part and pay for the ones who actually do. Then you get two kinds of answer: how the campaign went, question by question, and what your market looks like, suburb by suburb. Always in groups."
     kicker="For brands"
     crumbs={[{ href: "/", label: "Home" }, { label: "For brands" }]}
   >
     <a class="btn btn-primary" href="/contact/">
-      Ask a question
+      Ask us something
       <Icon name="arrow" />
     </a>
-    <a class="btn btn-line" href="#sample">
-      See a sample report
-    </a>
-    <figure slot="visual" class="hero-photo">
-      <div class="photo">
-        <Picture
-          src={suburb}
-          alt="A Sydney suburb seen from directly above: rooftops, solar panels and curving streets"
-          widths={[480, 720, 960, 1280]}
-          sizes="(max-width: 960px) 100vw, 44vw"
-          formats={["avif", "webp"]}
-          fallbackFormat="webp"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <figcaption class="meta">Suburb level is as close as GOD's maps get.</figcaption>
-    </figure>
+    <a class="btn btn-line" href="#sample">See a market report</a>
+    <CampaignFunnel slot="visual" />
   </PageHero>
 
   <section class="sec" id="what">
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">What you can ask for</p>
-          <h2>Six views of a real market</h2>
+          <p class="kicker">What you can find out</p>
+          <h2>Your market, from what people did</h2>
         </div>
         <p class="lede">
-          Each one is built from what people did, not what they remembered in a survey: the receipts
-          they snapped, the videos they chose to watch and the work they claim at tax time.
+          Surveys ask people what they remember. This comes from the receipts they snapped, the videos
+          they chose and the job they named at tax time.
         </p>
       </div>
-      <ul class="feats">
-        {areas.map((a, i) => (
-          <li data-reveal={String((i % 3) + 1)}>
-            <h3>{a.h}</h3>
-            <p>{a.p}</p>
-          </li>
-        ))}
-      </ul>
+      <dl class="areas">
+        {
+          areas.map((a) => (
+            <div>
+              <dt>{a.h}</dt>
+              <dd>{a.p}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
@@ -183,8 +157,8 @@ const rules = [
           <h2>What a catchment report looks like</h2>
         </div>
         <p class="lede">
-          Harbour &amp; Bean is a fictional café group with two shops in inner Sydney. The figures
-          are made up to show the layout. A real report has the same shape, for your brand.
+          Harbour &amp; Bean is a made-up café group with two shops in inner Sydney, and the figures
+          are made up too. Yours has the same shape, with your name on it.
         </p>
       </div>
       <div data-reveal>
@@ -197,45 +171,35 @@ const rules = [
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">By industry</p>
-        <h2>The questions each industry brings us</h2>
+        <h2>The questions people bring us</h2>
       </div>
       <div class="inds">
-        {industries.map((x, i) => (
-          <article class="ind" data-reveal={String(i + 1)}>
-            <div class="photo">
-              <Picture
-                src={x.img}
-                alt={x.alt}
-                widths={[400, 640, 960]}
-                sizes="(max-width: 960px) 100vw, 33vw"
-                formats={["avif", "webp"]}
-                fallbackFormat="webp"
-              />
-            </div>
-            <h3>{x.name}</h3>
-            <p class="q">{x.q}</p>
-            <ul class="ticks">
-              {x.views.map((v) => (
-                <li>{v}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {
+          industries.map((x, i) => (
+            <article class="ind" data-reveal={String(i + 1)}>
+              <PhotoSlot line={x.name} shot={x.shot} />
+              <p class="q">{x.q}</p>
+              <ul class="ticks">
+                {x.views.map((v) => (
+                  <li>{v}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
       </div>
 
       <article class="youth" data-reveal>
         <div>
           <h3>Kids' and youth brands</h3>
-          <p class="q">
-            How big is the teen market in our suburbs, and what do teens there spend on?
-          </p>
+          <p class="q">How big is the teen market in our suburbs, and what do teens there spend on?</p>
           <p>
-            Teen reports answer with groups, never individuals. Every figure covers 20 or more teens
-            aged 13 to 17. Alcohol, vape, gambling and sensitive categories never appear, no profile
-            of a single teen exists, and nobody uses GOD data to choose the ads a teen sees.
+            We answer in groups of at least 20 teens aged 13 to 17. Alcohol, vapes, gambling and
+            other sensitive categories never show up, no profile of a single teen exists, and nobody
+            uses GOD data to pick the ads a teen sees.
           </p>
           <a class="go" href="/privacy/#teens">
-            Read the teen standard
+            The teen rules in full
             <Icon name="arrow" />
           </a>
         </div>
@@ -245,29 +209,31 @@ const rules = [
             rows={6}
             label="A grid of dots, each a group of at least twenty teens, with one hollow ring for a group too small to show"
           />
-          <p class="meta">Each dot is a group of 20 or more. The ring shows as "&#8288;&lt;20".</p>
+          <p class="meta">Each dot is a group of 20 or more. The ring reads “&#8288;&lt;20”.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="sec" id="engage">
-    <div class="wrap split">
+  <section class="sec tint" id="engage">
+    <div class="wrap split top">
       <div>
-        <p class="kicker">How to engage</p>
+        <p class="kicker">Working with us</p>
         <h2>Start with one question</h2>
         <p class="lede">
-          There is no platform to learn and no data to load. You ask, we scope, and you get an
-          answer you can act on.
+          No platform to learn and no data to upload. You ask, we scope, you get something you can
+          act on.
         </p>
       </div>
       <ol class="steps">
-        {engage.map((s) => (
-          <li>
-            <h3>{s.h}</h3>
-            <p>{s.p}</p>
-          </li>
-        ))}
+        {
+          engage.map((s) => (
+            <li>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </li>
+          ))
+        }
       </ol>
     </div>
   </section>
@@ -276,32 +242,60 @@ const rules = [
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">The terms</p>
-        <h2>What every brand agrees to</h2>
+        <h2>What every business signs up to</h2>
       </div>
       <ul class="ledger">
-        {rules.map((r) => (
-          <li>
-            <span>{r.b}</span>
-            <span>{r.s}</span>
-          </li>
-        ))}
+        {
+          rules.map((r) => (
+            <li>
+              <span>{r.b}</span>
+              <span>{r.s}</span>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
 
   <Cta
     title="Ask for a sample in your category"
-    lede="Tell us who you sell to and what you want to know. We reply within two business days with what a report would cover, what it would cost and how long it would take."
-    secondary={{ href: "/how-it-works/", label: "How the data is made" }}
+    lede="Tell us who you sell to and what you'd like to know. We'll reply within two business days with what it would cover, what it costs and how long it takes."
+    secondary={{ href: "/how-it-works/", label: "Where the numbers come from" }}
   />
 </Base>
 
 <style>
-  .hero-photo .photo {
-    aspect-ratio: 4 / 3;
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 48px;
+    margin: 0;
+    counter-reset: area;
   }
-  .hero-photo .meta {
-    margin-top: 12px;
+  .areas > div {
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--line);
+    counter-increment: area;
+  }
+  .areas dt {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-family: var(--f-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .areas dt::before {
+    content: counter(area, decimal-leading-zero);
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--indigo-ink);
+  }
+  .areas dd {
+    margin: 0;
+    color: var(--ink-2);
   }
 
   .inds {
@@ -309,12 +303,8 @@ const rules = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
   }
-  .ind .photo {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 24px;
-  }
-  .ind h3 {
-    margin-bottom: 8px;
+  .ind .q {
+    margin-top: 24px;
   }
   .q {
     font-family: var(--f-display);
@@ -348,18 +338,26 @@ const rules = [
   .youth-viz .meta {
     margin-top: 12px;
   }
+  .top {
+    align-items: start;
+  }
 
   @media (max-width: 960px) {
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .inds {
       grid-template-columns: minmax(0, 1fr);
       gap: 48px;
     }
-    .ind .photo {
-      aspect-ratio: 16 / 9;
-    }
     .youth {
       grid-template-columns: minmax(0, 1fr);
       padding: 28px 24px;
+    }
+  }
+  @media (max-width: 600px) {
+    .areas {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

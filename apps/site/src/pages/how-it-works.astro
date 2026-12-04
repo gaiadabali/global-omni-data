@@ -1,44 +1,43 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import DotField from "../components/DotField.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
 import { NOTICE } from "../lib/notice";
-import receipt from "../assets/photos/receipt-terminal.jpg";
+import GroupDiagram from "../components/GroupDiagram.astro";
 
 const stages = [
   {
-    h: "A person uses an app",
-    p: "Someone watches a video in YourTal, scans a receipt in SnapApps or works through a deduction worksheet in Free Tax Returns. Each app does its own job. GOD does not run campaigns, lodge returns or read receipts. The brands do.",
+    h: "Someone uses one of the apps",
+    p: "They watch a video in YourTal, snap a receipt in SnapApps or work through their deductions in Free Tax Returns. The app does its job. GOD doesn't lodge returns or read receipts; the brands do.",
     stop: "Nothing has reached GOD yet.",
   },
   {
-    h: "They accept the group notice",
-    p: "All three apps show the same GOD Group Privacy Notice, with a required tick box at registration. People who already have an account accept it the next time they sign in. A guardian accepts for a teen.",
-    stop: "A person’s data flows to GOD only after they accept.",
+    h: "They say yes to the group notice",
+    p: "All three apps show the same GOD Group Privacy Notice, with a tick box at sign-up. Older accounts see it at their next sign-in. A guardian says yes for a teen.",
+    stop: "No yes, no data.",
   },
   {
-    h: "Their activity joins into one profile",
-    p: "“Sign in with YourTal” works in all three apps. People who registered separately are matched on a verified email, and only an exact match counts. There is no fuzzy matching and no matching on names. Every merge is logged with its reason, and a merge can be undone.",
-    stop: "Using one more GOD app completes the profile. It never counts a person twice.",
+    h: "Their apps join into one profile",
+    p: "“Sign in with YourTal” works in all three. Separate accounts are matched only on a verified email that matches exactly, never on a name or a guess. Every merge is logged with its reason and can be undone.",
+    stop: "A second app fills in the profile. It never counts anyone twice.",
   },
   {
-    h: "We count, through one threshold",
-    p: "Every count that can reach a brand passes through the same threshold function. Groups are cut by suburb, age band, occupation and income bracket. Maps run from Australia to state to region to suburb-sized areas, and stop there.",
+    h: "We count, through one gate",
+    p: "Any number that can reach you goes through the same threshold check. Groups are cut by suburb, age band, occupation and income bracket. Maps go from Australia to state to region to suburb-sized areas, and stop.",
     stop: "A group under 10 shows as “&#8288;&lt;10”. Teen and sensitive figures need 20.",
   },
   {
-    h: "A brand gets a report",
-    p: "Totals and shares for groups: where customers live and shop, who they are and what else they buy. Reports and PDFs print “⁠<10” for any small group, whoever asks.",
-    stop: "No names, emails, phone numbers, device IDs or lists.",
+    h: "You get the result",
+    p: "Totals and shares for groups: where your customers live and shop, who they are, what else they buy and how they did on your campaign. Reports and PDFs print “⁠<10” for any small group, whoever asks.",
+    stop: "No real names, emails, phone numbers, device IDs or lists.",
   },
 ];
 
 const copied = [
-  "Only the fields GOD needs, chosen per app",
-  "Only for people who accepted the notice",
+  "Only the fields GOD needs, chosen app by app",
+  "Only for people who said yes to the notice",
   "Rows of data, never files",
 ];
 
@@ -53,65 +52,51 @@ const never = [
 
 const deleting = [
   {
-    h: "Delete in any app",
-    p: "YourTal, SnapApps and Free Tax Returns all already have export and delete. Your customers use the one they have.",
+    h: "They delete in any app",
+    p: "YourTal, SnapApps and Free Tax Returns all have export and delete built in.",
   },
   {
     h: `GOD follows within ${NOTICE.deletionWindow}`,
-    p: `The deletion flows through. GOD removes the person from the shared profile within ${NOTICE.deletionWindow}.`,
+    p: `The deletion flows through, and GOD drops them from the shared profile within ${NOTICE.deletionWindow}.`,
   },
   {
-    h: "The counts carry on without them",
-    p: "Because a brand only ever sees groups, nothing you hold points back to the person.",
+    h: "Your numbers carry on without them",
+    p: "You only ever had groups, so nothing you hold points back to them.",
   },
 ];
 ---
 
 <Base
-  title="How it works: from a receipt to a report | GOD (Global Omni Data)"
-  description="How data moves through GOD in five stages, from someone using an app to a brand reading a report, and what stops at each step."
+  title="How it works: from a receipt to your result | GOD (Global Omni Data)"
+  description="How data moves through GOD in five steps, from someone using one of the apps to you reading a result, and what gets stopped at each one."
   ogImage="/og/how-it-works.png"
 >
   <PageHero
     kicker="How it works"
-    title="How a receipt becomes a report"
-    lede="What happens to data on its way through GOD, step by step, and what stops at each step."
+    title="From a receipt to your result"
+    lede="What happens to someone's data on its way through GOD, and what gets stopped along the way. Five steps, and a rule at every one."
     crumbs={[{ href: "/", label: "Home" }, { label: "How it works" }]}
   >
     <a class="btn btn-primary" href="#journey">
-      Follow the journey
+      The five steps
       <Icon name="arrow" />
     </a>
     <a class="btn btn-line" href="/privacy/">
-      Trust and privacy
+      Our privacy rules
     </a>
-    <figure slot="visual" class="hero-photo">
-      <div class="photo">
-        <Picture
-          src={receipt}
-          alt="A hand holding a card payment terminal as it prints a receipt"
-          widths={[480, 720, 960, 1200]}
-          sizes="(max-width: 960px) 100vw, 42vw"
-          formats={["avif", "webp"]}
-          fallbackFormat="webp"
-        />
-      </div>
-      <figcaption class="meta">
-        Every GOD figure starts with something ordinary, like this receipt.
-      </figcaption>
-    </figure>
+    <GroupDiagram slot="visual" />
   </PageHero>
 
   <section class="sec tint" id="journey">
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">The journey</p>
-          <h2>Five stages, and a rule at each one</h2>
+          <p class="kicker">The five steps</p>
+          <h2>It gets narrower at every step</h2>
         </div>
         <p class="lede">
-          Data moves in one direction and gets narrower at every step. By the time a brand reads a
-          report, it holds a pattern and not a person.
+          Data only moves one way, and each step lets less through. By the time it reaches you it's
+          a pattern, not a person.
         </p>
       </div>
       <ol class="stages">
@@ -141,7 +126,7 @@ const deleting = [
         <h2>Counted in groups, never listed</h2>
         <p class="lede">
           Each dot is a group of people counted together. The ring is a group too small to show, so
-          it appears as “&#8288;&lt;10”.
+          you see “&#8288;&lt;10”.
         </p>
         <ul class="ticks">
           <li>Under 10 people shows as “&#8288;&lt;10”.</li>
@@ -168,11 +153,11 @@ const deleting = [
       <div class="sec-head split">
         <div>
           <p class="kicker">At the source</p>
-          <h2>What stops at the source</h2>
+          <h2>Some of it never leaves the app</h2>
         </div>
         <p class="lede">
-          GOD does not take a copy of an app and sort it out later. Each app hands over only the
-          fields GOD needs, and the sensitive ones are never handed over at all.
+          GOD doesn't copy an app wholesale and tidy up later. Each app hands over the few fields GOD
+          needs, and the sensitive ones stay put.
         </p>
       </div>
       <div class="two-col">
@@ -209,10 +194,10 @@ const deleting = [
     <div class="wrap split">
       <div>
         <p class="kicker">Deletion</p>
-        <h2>Deleting flows through</h2>
+        <h2>Delete once, gone everywhere</h2>
         <p class="lede">
-          When your customers delete their account in any of the three apps, GOD removes them within{" "}
-          {NOTICE.deletionWindow}. They do not have to ask GOD separately.
+          When someone deletes their account in any of the three apps, GOD drops them within{" "}
+          {NOTICE.deletionWindow}. They don't have to ask us separately.
         </p>
       </div>
       <ol class="steps">
@@ -230,10 +215,10 @@ const deleting = [
     <div class="wrap split flip">
       <div class="stack">
         <p class="kicker">This website</p>
-        <h2>The public site holds nothing</h2>
+        <h2>This website knows nothing about you</h2>
         <p class="lede">
-          god.gaiada.com is a static site with no access to data. It cannot read a profile, because
-          nothing on it is connected to one.
+          god.gaiada.com is a static site with no line to any data. It couldn't read a profile if it
+          tried.
         </p>
       </div>
       <ul class="ticks rings facts">
@@ -246,19 +231,13 @@ const deleting = [
   </section>
 
   <Cta
-    title="Ask how it would work for your question"
-    lede="Tell us who you sell to and what you want to know. We reply within two business days with what a report would cover, what it would cost and how long it would take."
-    secondary={{ href: "/privacy/", label: "Read the privacy standard" }}
+    title="Ask how it would work for you"
+    lede="Tell us who you sell to and what you'd like to know or have people do. We'll reply within two business days."
+    secondary={{ href: "/privacy/", label: "Our privacy rules" }}
   />
 </Base>
 
 <style>
-  .hero-photo .photo {
-    aspect-ratio: 4 / 3;
-  }
-  .hero-photo .meta {
-    margin-top: 12px;
-  }
 
   .stages {
     list-style: none;

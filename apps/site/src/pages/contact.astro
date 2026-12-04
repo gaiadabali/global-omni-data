@@ -11,31 +11,31 @@ const endpoint = (import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "").trim();
 const next = [
   {
     h: "You send your question",
-    p: "Tell us who you sell to and what you want to know. A rough idea is enough.",
+    p: "Who you sell to and what you're after. A rough idea is plenty.",
   },
   {
     h: "We reply within two business days",
-    p: "We tell you what a report would cover, what it would cost and how long it takes.",
+    p: "With who could take part, what it would cost and how long it takes.",
   },
 ];
 
 const audience = [
-  "Where your customers live and shop",
-  "Who they are: age band, occupation and income bracket",
-  "What else they buy",
-  "How big a market is for young people, in groups of 20 or more",
+  "Getting a few thousand locals to watch your ad and answer three questions about it",
+  "A competition or freebie that people actually finish entering",
+  "Where your customers live, shop and work, in groups",
+  "Your coupon in the discount library, or a bid on a member's tender",
 ];
 ---
 
 <Base
-  title="Contact: tell us what you want to know | GOD (Global Omni Data)"
-  description="For brands and partners. Describe your customers or your question, and we reply with what we can answer."
+  title="Talk to us | GOD (Global Omni Data)"
+  description="Tell us who you sell to and what you want them to do. We reply within two business days."
   ogImage="/og/contact.png"
 >
   <PageHero
     kicker="Contact"
-    title="Tell us what you want to know"
-    lede="For brands and partners. Describe your customers or your question, and we reply with what we can answer."
+    title="Tell us who you're after"
+    lede="For businesses and partners. A few lines about your customers and what you want them to do, and we'll come back with what we can do about it."
     crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]}
   />
 
@@ -89,7 +89,7 @@ const audience = [
             <p class="field-err" id="c-email-err" hidden></p>
           </div>
           <div class="field">
-            <label for="c-want">What do you want to know?</label>
+            <label for="c-want">Who are you after, and what should they do?</label>
             <textarea
               id="c-want"
               name="want"
@@ -147,11 +147,8 @@ const audience = [
         </div>
 
         <div class="who">
-          <h2>Who it is for</h2>
-          <p class="small">
-            Brands and partners who want to understand a market by what Australians actually do. For
-            example:
-          </p>
+          <h2>The sort of thing people ask</h2>
+          <p class="small">From owners, marketers and media buyers:</p>
           <ul class="ticks">
             {audience.map((a) => (
               <li>{a}</li>
@@ -164,7 +161,7 @@ const audience = [
           <a class="mail" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
-          <p class="small">We read every message and reply within two business days.</p>
+          <p class="small">A person reads every message. We reply within two business days.</p>
         </div>
       </aside>
     </div>

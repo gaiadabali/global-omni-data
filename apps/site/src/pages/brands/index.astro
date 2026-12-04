@@ -4,15 +4,15 @@ import PageHero from "../../components/PageHero.astro";
 import GroupDiagram from "../../components/GroupDiagram.astro";
 import BrandLockup from "../../components/BrandLockup.astro";
 import BrandLinks from "../../components/BrandLinks.astro";
-import AvatarCard from "../../components/AvatarCard.astro";
+import EntryForm from "../../components/EntryForm.astro";
 import Phone from "../../components/Phone.astro";
 import Browser from "../../components/Browser.astro";
-import MailMock from "../../components/MailMock.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { BRANDS, brand } from "../../lib/brands";
 import { NOTICE } from "../../lib/notice";
-import saHome from "../../assets/screens/snapapp-home-desktop.webp";
+import saDashboard from "../../assets/screens/snapapp-dashboard.webp";
+import ytMailPhone from "../../assets/screens/yourtal-mail-phone.webp";
 import ftrWorksheet from "../../assets/screens/ftr-worksheet.webp";
 
 const yourtal = brand("yourtal");
@@ -23,38 +23,38 @@ const spambank = brand("spambank");
 const connect = [
   {
     k: "One sign-in",
-    v: "“Sign in with YourTal” works across the three apps, so nobody keeps three sets of details.",
+    v: "“Sign in with YourTal” works in all three apps, so nobody juggles three passwords.",
   },
   {
     k: "One notice",
-    v: "Each app shows the same group privacy notice at sign-up. Existing users see it at their next sign-in. Nothing flows to GOD until it is accepted.",
+    v: "The same group privacy notice in each app, at sign-up or at the next sign-in for older accounts. Until someone accepts it, nothing of theirs reaches GOD.",
   },
   {
     k: "One profile",
-    v: "GOD holds one profile per person. Using another app completes it and never counts the person twice.",
+    v: "One per member. Using a second app fills it out; it never counts them twice.",
   },
   {
     k: "One way out",
-    v: `Delete your account in any app and GOD removes you within ${NOTICE.deletionWindow}.`,
+    v: `Delete the account in any app and GOD drops them within ${NOTICE.deletionWindow}.`,
   },
 ];
 
 const stays = [
-  "Tax file numbers, bank details, identity documents and the lines of a return never leave Free Tax Returns",
-  "Receipt images are never copied to GOD",
-  "Passwords are never copied to GOD",
-  "The contents of your email are never read or used by GOD",
+  "Tax file numbers, bank details, ID documents and the lines of a return never leave Free Tax Returns",
+  "Receipt photos stay in SnapApps",
+  "Passwords stay where they were made",
+  "Nobody at GOD reads or uses anyone's email",
 ];
 ---
 
 <Base
-  title="Our brands: YourTal, SnapApps, Free Tax Returns and SpamBank | GOD (Global Omni Data)"
-  description="GOD is the group behind four brands: YourTal for rewards from local businesses, SnapApps for receipts that file themselves, Free Tax Returns for a deduction worksheet, and SpamBank for an email address that keeps your real inbox clean. One sign-in, one privacy notice, one standard."
+  title="Our brands: Free Tax Returns, SnapApps, SpamBank and YourTal | GOD (Global Omni Data)"
+  description="Four brands people use for their tax, their receipts, their inbox and their rewards. Each tells you something different about your customers, and they share one sign-in and one set of privacy rules."
   ogImage="/og/brands.png"
 >
   <PageHero
-    title="Four brands, each with its own job"
-    lede="Each one solves a real problem: rewards from local businesses, receipts that file themselves, a tax return with no deduction left behind, and an inbox that stays clean. GOD connects them with one sign-in, one privacy notice and one standard."
+    title="Four brands people actually use"
+    lede="Nobody downloads a tax app or a receipt scanner to do you a favour. They use ours because each one saves them money or hassle. That's how they end up in your campaign, and why they turn up."
     kicker="Our brands"
     crumbs={[{ href: "/", label: "Home" }, { label: "Our brands" }]}
   >
@@ -84,7 +84,7 @@ const stays = [
           <div class="panel-visual">
             <Phone
               src={ftrWorksheet}
-              alt="Free Tax Returns, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
+              alt="Free Tax Returns on a phone, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
               caption="freetaxreturns.com.au/worksheet"
             />
           </div>
@@ -108,9 +108,11 @@ const stays = [
           </div>
           <div class="panel-visual">
             <Browser
-              src={saHome}
-              alt="The SnapApps home page: “The receipt app that reads every line”, beside a phone showing a receipt split into GST-free and taxable lines"
-              url="snapapps.gaiada.com"
+              src={saDashboard}
+              alt="The SnapApps web app overview: spending this month, what's left in the budget, bars by category and the top shops"
+              url="app.snapapps.gaiada.com"
+              caption="Sample screen"
+              natural
             />
           </div>
         </article>
@@ -132,7 +134,11 @@ const stays = [
             <BrandLinks brand="spambank" />
           </div>
           <div class="panel-visual">
-            <MailMock view="inbox" />
+            <Phone
+              src={ytMailPhone}
+              alt="SpamBank's mailbox inside YourTal on a phone: the address geewizduck@yourtal.gaiada.com at the top and the Spam folder holding mail kept out of the inbox"
+              caption="Sample screen"
+            />
           </div>
         </article>
 
@@ -153,7 +159,7 @@ const stays = [
             <BrandLinks brand="yourtal" />
           </div>
           <div class="panel-visual">
-            <AvatarCard />
+            <EntryForm />
           </div>
         </article>
       </div>
@@ -164,13 +170,13 @@ const stays = [
     <div class="wrap">
       <div class="sec-head split">
         <div data-reveal>
-          <p class="kicker">How they connect</p>
-          <h2>One sign-in, one notice, one profile</h2>
+          <p class="kicker">How they join up</p>
+          <h2>Separate apps, one member</h2>
         </div>
         <p class="lede" data-reveal="2">
-          The apps stay separate for the people who use them. What joins them is a shared way to
-          sign in and a shared standard for what GOD may count. SpamBank uses the same sign-in and
-          adds nothing to the count.
+          To the person using them they're four different things. Behind the scenes they share a
+          sign-in and one rulebook for what GOD may count. SpamBank shares the sign-in and adds
+          nothing to the count.
         </p>
       </div>
       <ul class="ledger" data-reveal>
@@ -188,11 +194,10 @@ const stays = [
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <p class="kicker">What each adds</p>
-        <h2>What each brand adds to the picture</h2>
+        <h2>Four angles on the same customer</h2>
         <p class="lede">
-          Each app contributes a different part of the picture, and SpamBank contributes nothing
-          from your mail. GOD joins what the apps add and counts the result in groups, never as a
-          list of people.
+          A job from one, a shopping habit from another, interests from a third. GOD joins them up and
+          you see the result in groups, never as a list of names.
         </p>
       </div>
       <ul class="feats" data-reveal="1">
@@ -215,11 +220,11 @@ const stays = [
   <section class="sec tint" id="stays">
     <div class="wrap split">
       <div data-reveal>
-        <p class="kicker">What stays inside each app</p>
-        <h2>Some things never reach GOD</h2>
+        <p class="kicker">What stays put</p>
+        <h2>Some things never leave the app they were typed into</h2>
         <p class="lede">
-          GOD copies only the fields it needs, at the source. A filled dot is something that is
-          counted. A ring is something that stays put.
+          GOD takes only the fields it needs, at the source. A dot means counted; a ring means it
+          stays where it is.
         </p>
       </div>
       <ul class="ticks rings" data-reveal="2">
@@ -231,8 +236,8 @@ const stays = [
   </section>
 
   <Cta
-    title="Ask a question about your market"
-    lede="Tell us who you sell to and what you want to know. We reply within two business days with what a report would cover, what it would cost and how long it would take."
+    title="Tell us who you're after"
+    lede="Who you sell to, where, and what you'd like them to do. We'll come back within two business days with who could take part and roughly what it costs."
   />
 </Base>
 

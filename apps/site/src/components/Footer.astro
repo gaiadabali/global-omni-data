@@ -11,8 +11,8 @@ import { CONTACT_EMAIL } from "../lib/site";
       <div>
         <Logo height={48} />
         <p>
-          The Australian group behind YourTal, SnapApps, Free Tax Returns and SpamBank. We turn what
-          people do, with their consent, into insight for brands. Brands never see a person.
+          The Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. We put
+          businesses in front of people who take part, and keep who they are to ourselves.
         </p>
       </div>
       <div>
@@ -22,10 +22,10 @@ import { CONTACT_EMAIL } from "../lib/site";
             <li>
               <a href={b.page}>{b.name}</a>
               {b.href ? (
-                <a class="ext" href={b.href} target="_blank" rel="noopener">
+                <a class="ext" href={b.href} rel="noopener">
                   <span class="visually-hidden">Visit </span>
                   {b.host}
-                  <span class="visually-hidden"> (opens {b.name}'s own site in a new tab)</span>
+                  <span class="visually-hidden"> ({b.name}'s own site)</span>
                   <Icon name="external" />
                 </a>
               ) : (

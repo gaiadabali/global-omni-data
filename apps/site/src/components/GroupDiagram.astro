@@ -3,144 +3,237 @@ import BrandMark from "./BrandMark.astro";
 import { BRANDS } from "../lib/brands";
 
 /**
- * How the group fits together, as a static flow: the four brands (SpamBank lives inside the three apps and adds nothing from anyone's mail), each adding one part of the picture, into one
- * profile held by GOD, out to brands as counts for groups. The last row repeats the dot-and-ring signature.
+ * How the group fits together. Four brands on the left, each with the one thing it adds; lines run into GOD, where a
+ * member's profile is held behind their avatar; one line runs out to your campaign, which sees groups and avatars,
+ * never the person. The lines are SVG drawn at one stroke weight and stretch with the layout (non-scaling stroke);
+ * on a phone the flow turns vertical.
  */
-const adds: Partial<Record<string, string>> = {
-  yourtal: "Interests, area and age band",
-  snapapp: "Where people shop and what they buy",
-  ftr: "Occupation and income bracket",
-  spambank: "Nothing from your mail",
+const adds: Record<string, string> = {
+  ftr: "Their job and income bracket",
+  snapapp: "Where they shop, what they buy",
+  spambank: "A clean inbox. Nothing from their mail",
+  yourtal: "Their interests, area and age band",
 };
 ---
 
 <figure
   class="gd"
-  aria-label="Four brands, YourTal, SnapApps, Free Tax Returns and SpamBank (which adds nothing from mail), feed one profile held by GOD, which brands see only as counts for groups"
+  aria-label="How GOD fits together: Free Tax Returns adds a member's job and income bracket, SnapApps where they shop and what they buy, SpamBank a clean inbox and nothing from their mail, YourTal their interests, area and age band. All four feed one profile held by GOD behind the member's avatar. Your campaign reaches the avatar and sees results in groups, never the person."
 >
-  <ul class="gd-apps">
-    {BRANDS.map((b) => (
-      <li>
-        <BrandMark brand={b.key} name={b.name} />
-        <span class="meta">{adds[b.key]}</span>
-      </li>
-    ))}
-  </ul>
-  <div class="gd-line" aria-hidden="true"></div>
-  <div class="gd-node">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <div class="gd-in">
+  <ol class="apps" aria-hidden="true">
+    {
+      BRANDS.map((b) => (
+        <li data-brand={b.key}>
+          <BrandMark brand={b.key} name={b.name} />
+          <span>{adds[b.key]}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <svg class="wires in" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+    {
+      [50, 150, 250, 350].map((y) => (
+        <path d={`M0 ${y} C 50 ${y}, 50 200, 100 200`} vector-effect="non-scaling-stroke" />
+      ))
+    }
+  </svg>
+  <svg class="wires down" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
+    {
+      [50, 150, 250, 350].map((x) => (
+        <path d={`M${x} 0 C ${x} 24, 200 24, 200 48`} vector-effect="non-scaling-stroke" />
+      ))
+    }
+  </svg>
+
+  <div class="hub" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
       <circle cx="6" cy="6" r="3.2"></circle>
       <circle cx="18" cy="6" r="3.2"></circle>
       <circle cx="6" cy="18" r="3.2"></circle>
       <circle cx="18" cy="18" r="3.2"></circle>
     </svg>
-    <div>
-      <p class="gd-t">GOD</p>
-      <p class="meta">One profile per person, after they accept the notice</p>
-    </div>
+    <p class="h">GOD</p>
+    <p class="s">One profile per member, behind their avatar</p>
   </div>
-  <div class="gd-line" aria-hidden="true"></div>
-  <div class="gd-out">
-    <p class="gd-t">Brands</p>
-    <p class="meta">Counts and shares for groups. Small groups show as "&#8288;&lt;10"</p>
-    <svg class="gd-dots" viewBox="0 0 168 12" aria-hidden="true" focusable="false">
-      {Array.from({ length: 12 }, (_, i) =>
-        i === 9 ? (
-          <circle class="ring" cx={6 + i * 14} cy="6" r="4" />
-        ) : (
-          <circle class:list={[i < 5 ? "hot" : "dim"]} cx={6 + i * 14} cy="6" r="4.5" />
-        ),
-      )}
+
+  <svg class="wires out" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8H94" vector-effect="non-scaling-stroke"></path>
+    <path d="M89 3l6 5-6 5" vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="you" aria-hidden="true">
+    <p class="h">Your campaign</p>
+    <p class="s">Reaches the avatar. Results come back in groups</p>
+    <svg class="dots" viewBox="0 0 112 12">
+      {
+        Array.from({ length: 8 }, (_, i) =>
+          i === 6 ? (
+            <circle class="ring" cx={6 + i * 14} cy="6" r="4" />
+          ) : (
+            <circle class:list={[i < 4 ? "hot" : "dim"]} cx={6 + i * 14} cy="6" r="4.5" />
+          ),
+        )
+      }
     </svg>
+  </div>
   </div>
 </figure>
 
 <style>
   .gd {
     margin: 0;
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--card);
-    box-shadow: var(--shadow-lg);
+    container-type: inline-size;
   }
-  .gd-apps {
+  .gd-in {
+    display: grid;
+    grid-template-columns: minmax(0, 15fr) minmax(32px, 3fr) minmax(0, 9fr) minmax(24px, 2fr) minmax(0, 9fr);
+    align-items: center;
+  }
+  .apps {
     display: grid;
     gap: 12px;
     list-style: none;
   }
-  .gd-apps li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
+  .apps li {
+    display: grid;
+    gap: 6px;
     padding: 12px 16px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--paper);
+    border-left: 3px solid var(--b-text);
+    border-radius: 10px;
+    background: var(--card);
   }
-  .gd-apps .meta {
-    font-size: 0.75rem;
+  .apps li > span:last-child {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-2);
   }
-  .gd-line {
-    width: 1px;
+  .apps :global(.mark) {
+    font-size: 0.9375rem;
+  }
+  .apps :global(.mark .tile) {
+    width: 28px;
     height: 28px;
-    margin: 0 auto;
-    background: var(--line-2);
+    border-radius: 7px;
   }
-  .gd-node {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
+  .apps :global(.mark .tile img) {
+    width: 20px;
+  }
+  .apps :global(.mark[data-brand="snapapp"] .tile img),
+  .apps :global(.mark[data-brand="spambank"] .tile img) {
+    width: 28px;
+    border-radius: 7px;
+  }
+  .wires {
+    width: 100%;
+    fill: none;
+    stroke: var(--line-2);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wires.in {
+    align-self: stretch;
+    height: 100%;
+  }
+  .wires.down {
+    display: none;
+  }
+  .wires.out {
+    height: 16px;
+    stroke: var(--indigo-ink);
+  }
+  .hub {
+    padding: 20px;
     border-radius: 14px;
     background: var(--night);
     color: var(--night-ink);
   }
-  .gd-node svg {
-    width: 36px;
-    height: 36px;
-    flex: none;
+  .hub svg {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
     fill: var(--night-ink);
   }
-  .gd-node .meta {
-    color: var(--night-ink-3);
+  .h {
+    margin: 0 0 4px;
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
   }
-  .gd-t {
-    margin: 0 0 2px;
-    font-weight: 600;
-  }
-  .gd-node .gd-t {
+  .hub .h {
     color: var(--night-ink);
   }
-  .gd-out {
-    padding: 16px 20px;
-    border: 1px dashed var(--line-2);
+  .s {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .hub .s {
+    color: var(--night-ink-2);
+  }
+  .you {
+    padding: 20px;
+    border: 1px solid var(--indigo-ink);
     border-radius: 14px;
+    background: var(--card);
   }
-  .gd-out .meta {
-    margin: 0 0 12px;
+  .you .h {
+    color: var(--ink);
   }
-  .gd-dots {
+  .you .s {
+    color: var(--ink-2);
+  }
+  .dots {
     width: 100%;
-    max-width: 240px;
+    max-width: 112px;
     height: auto;
+    margin-top: 14px;
   }
-  .gd-dots .hot {
+  .dots .hot {
     fill: var(--indigo-ink);
   }
-  .gd-dots .dim {
+  .dots .dim {
     fill: var(--dot-dim);
   }
-  .gd-dots .ring {
+  .dots .ring {
     fill: none;
     stroke: var(--ring);
     stroke-width: 1.4;
   }
-  @media (max-width: 480px) {
-    .gd {
-      padding: 20px;
+
+  @container (max-width: 680px) {
+    .gd-in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .apps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wires.in {
+      display: none;
+    }
+    .wires.down {
+      display: block;
+      height: 40px;
+    }
+    .wires.out {
+      display: none;
+    }
+    .you {
+      position: relative;
+      margin-top: 32px;
+    }
+    .you::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -33px;
+      width: 1.5px;
+      height: 32px;
+      background: var(--indigo-ink);
     }
   }
 </style>

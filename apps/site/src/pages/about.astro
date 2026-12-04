@@ -8,63 +8,63 @@ import Icon from "../components/Icon.astro";
 import { BRANDS } from "../lib/brands";
 
 const does = [
-  "Holds the shared profile that joins a person across the apps",
-  "Keeps the privacy rules in one place",
-  "Turns the combined data into aggregate insight for brands",
+  "Holds the one profile that joins a member up across the apps, behind their avatar",
+  "Writes the privacy rules once, for all four brands",
+  "Sells businesses participation across the brands, and reports the results in groups",
 ];
 
 const doesNot = [
-  "Run campaigns, lodge returns or read receipts. The brands do that",
-  "Show a brand a person, a name, an email, a phone number or a list",
-  "Sell, rent or hand over audience lists",
-  "Feed ad targeting back into the apps. GOD feeds insight to brands, not the other way round",
+  "Lodge returns or read receipts. The brands do that",
+  "Show a business a member's real name, email, phone number or address",
+  "Sell, rent or hand over lists of people",
+  "Use anything about a teen to choose the ads that teen sees",
 ];
 
 const why = [
   {
     h: "One sign-in",
-    p: "“Sign in with YourTal” works in all three apps, so a person has one way in.",
+    p: "“Sign in with YourTal” works in all three apps. One way in.",
   },
   {
-    h: "One standard",
-    p: "One Group Privacy Notice, one threshold for every count and one rule for teens, whichever app the data came from.",
+    h: "One rulebook",
+    p: "One privacy notice, one threshold on every count and one rule for teens, whichever app the data came from.",
   },
   {
-    h: "One place for the rules",
-    p: "Each app stays simple for the people who use it. The hard rules live in GOD, once, instead of three times.",
+    h: "Simple apps",
+    p: "The hard rules live in GOD once, so each app can just get on with its job.",
   },
 ];
 
 const habits = [
   {
-    b: "People first",
-    s: "A feature that a user would not accept if they saw it does not ship.",
+    b: "The look-over-the-shoulder test",
+    s: "If a member wouldn't be happy watching a feature work, it doesn't ship.",
   },
   {
-    b: "Aggregate by default",
-    s: "The product shows groups. Individual records stay with a small, named team.",
+    b: "Groups by default",
+    s: "The product shows groups. Single records stay with a small, named team.",
   },
   {
     b: "Say what we do",
-    s: "The privacy notice describes real processing in plain language.",
+    s: "The privacy notice describes what actually happens, in plain English.",
   },
   {
     b: "Check before we claim",
-    s: "We state what we have checked, and say so when we have not.",
+    s: "If we haven't checked it, we say so.",
   },
-  { b: "Keep it local", s: "We build for Australian people, places and rules." },
+  { b: "Stay local", s: "Australian people, Australian postcodes, Australian tax law." },
 ];
 ---
 
 <Base
-  title="About: the holding company behind four brands | GOD (Global Omni Data)"
-  description="Global Omni Data is the group behind YourTal, SnapApps, Free Tax Returns and SpamBank. It joins up what the apps learn, so each can stay simple for the people who use it."
+  title="About GOD: the group behind four Australian brands | GOD (Global Omni Data)"
+  description="Global Omni Data owns Free Tax Returns, SnapApps, SpamBank and YourTal, and sells businesses one thing: people who actually take part."
   ogImage="/og/about.png"
 >
   <PageHero
     kicker="About GOD"
-    title="The company behind four useful brands"
-    lede="Global Omni Data is the group behind YourTal, SnapApps, Free Tax Returns and SpamBank. It holds and joins up what the apps learn, so each can stay simple for the people who use it."
+    title="The group behind the four brands"
+    lede="Global Omni Data owns Free Tax Returns, SnapApps, SpamBank and YourTal. The apps look after members. We look after the businesses that want to reach them, and keep the rules in one place."
     crumbs={[{ href: "/", label: "Home" }, { label: "About" }]}
   >
     <a class="btn btn-primary" href="/brands/">
@@ -81,11 +81,11 @@ const habits = [
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">What GOD does</p>
-        <h2>Apps for people, insight for brands</h2>
+        <h2>The apps serve members. We serve you</h2>
       </div>
       <div class="cols">
         <div class="card" data-reveal="1">
-          <h3>GOD does</h3>
+          <h3>We do</h3>
           <ul class="ticks">
             {does.map((x) => (
               <li>{x}</li>
@@ -93,7 +93,7 @@ const habits = [
           </ul>
         </div>
         <div class="card" data-reveal="2">
-          <h3>GOD does not</h3>
+          <h3>We don't</h3>
           <ul class="ticks rings">
             {doesNot.map((x) => (
               <li>{x}</li>
@@ -107,12 +107,11 @@ const habits = [
   <section class="sec tint" id="why">
     <div class="wrap split">
       <div>
-        <p class="kicker">Why a holding company</p>
-        <h2>One standard across the apps</h2>
+        <p class="kicker">Why a group</p>
+        <h2>Rules written once, not four times</h2>
         <p class="lede">
-          Separate apps could each write their own privacy rules and each do it a little
-          differently. A holding company means the rules are written once and every app follows
-          them.
+          Four separate apps would write four slightly different privacy policies, and somebody would
+          get it wrong. As a group, we write them once and all four follow them.
         </p>
       </div>
       <ul class="ledger">
@@ -141,10 +140,9 @@ const habits = [
     <div class="wrap split">
       <div>
         <p class="kicker">How we work</p>
-        <h2>Five habits</h2>
+        <h2>Habits you can hold us to</h2>
         <p class="lede">
-          The ways of working we hold ourselves to, and the ones a brand or a user can check us
-          against.
+          Short list. If you catch us breaking one, tell us.
         </p>
       </div>
       <ol class="steps">
@@ -161,11 +159,11 @@ const habits = [
   <section class="sec tint" id="australia">
     <div class="wrap split flip">
       <div class="stack">
-        <p class="kicker">Made in Australia, for Australia</p>
-        <h2>We focus on Australia</h2>
+        <p class="kicker">Australia</p>
+        <h2>Built for here, and only here</h2>
         <p class="lede">
-          That is where the apps are used and where the data means something: Australian postcodes,
-          Australian occupations and Australian tax.
+          The apps are used here and the data only makes sense here: our postcodes, our occupations,
+          our tax system.
         </p>
       </div>
       <ul class="chips big">
@@ -178,8 +176,8 @@ const habits = [
   </section>
 
   <Cta
-    title="Want to know more about GOD?"
-    lede="Ask us anything about the group, the brands or how a report works. We reply within two business days."
+    title="Got a question about us?"
+    lede="The group, the brands, how a campaign works. Ask away; we reply within two business days."
     secondary={{ href: "/privacy/", label: "Trust and privacy" }}
   />
 </Base>

@@ -4,27 +4,27 @@
  */
 export const PROMISES = [
   {
-    h: "Brands get aggregates only",
-    p: "Totals and shares for groups of people. Never a name, an email, a phone number or a list.",
+    h: "Businesses see groups",
+    p: "Totals and shares. Never a member's real name, email, phone number, or a list.",
   },
   {
     h: "Small groups stay hidden",
-    p: "Any group under 10 people shows as “⁠<10”. Sensitive categories use a higher threshold.",
+    p: "Fewer than 10 people reads “⁠<10”. Sensitive categories need more.",
   },
   {
-    h: "Teens only in groups of 20 or more",
-    p: "No profile of a single teen and no ad targeting. Alcohol, vape, gambling and sensitive categories never appear in teen figures.",
+    h: "Teens only in twenties",
+    p: "Groups of 20 or more, no profile of a single teen and no ad targeting. Alcohol, vapes, gambling and sensitive categories never appear.",
   },
   {
     h: "Tax and bank details stay in Free Tax Returns",
-    p: "Tax file numbers, bank details, identity documents and the lines of a return never leave FTR.",
+    p: "Tax file numbers, bank details, ID documents and the lines of a return never leave it.",
   },
   {
-    h: "Staff access is narrow and recorded",
-    p: "Invitation only, signed in with a passkey, and every look at a record is logged.",
+    h: "Staff access is narrow and logged",
+    p: "Invitation only, a passkey to sign in, and every look at a record written down.",
   },
   {
     h: "Maps stop at the suburb",
-    p: "The finest view is a suburb-sized area, never a street. A shop's location comes from its receipt, never from a phone.",
+    p: "Never a street. A shop's location comes off its receipt, never from anyone's phone.",
   },
 ] as const;

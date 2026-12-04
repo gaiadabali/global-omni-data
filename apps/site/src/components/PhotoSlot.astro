@@ -1,0 +1,63 @@
+---
+/**
+ * The place a commissioned photograph goes. Until the shot exists it shows a typographic panel (a line of copy set
+ * large on the brand ground), so the page still reads as finished. The art direction travels with the slot in
+ * `data-shot` and is listed in the shot list (god-claims.md, "Photography to commission"). We do not use stock or
+ * generated pictures here. To fill it, drop the photo into src/assets/photos/ and swap this for a <Picture>.
+ */
+interface Props {
+  /** What the panel says while the slot is empty. Shown large. */
+  line: string;
+  /** Who or what the shot is of, for the photographer. Not shown. */
+  shot: string;
+  ratio?: string;
+  tone?: "paper" | "night";
+}
+const { line, shot, ratio = "4 / 3", tone = "paper" } = Astro.props;
+---
+
+<div class:list={["slot", tone]} style={`aspect-ratio:${ratio}`} data-shot={shot}>
+  <p>{line}</p>
+</div>
+
+<style>
+  .slot {
+    position: relative;
+    display: grid;
+    align-items: end;
+    padding: 28px;
+    border-radius: var(--r-lg);
+    background: var(--indigo-soft);
+    overflow: hidden;
+  }
+  .slot::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--indigo-ink);
+  }
+  .slot p {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--f-display);
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .night {
+    background: var(--night);
+  }
+  .night::before {
+    background: var(--ochre);
+  }
+  .night p {
+    color: var(--night-ink);
+  }
+</style>

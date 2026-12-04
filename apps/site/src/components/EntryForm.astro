@@ -1,0 +1,128 @@
+---
+/**
+ * A competition entry that has filled itself in from the member's avatar, drawn in code. Sample: the prize, the café
+ * and the avatar are made up, and the feature is not built in YourTal yet (see god-claims.md).
+ */
+const fields = [
+  { k: "Name", v: "Quick Loris" },
+  { k: "Email", v: "quickloris@​yourtal.gaiada.com", mono: true },
+  { k: "Mobile", v: "0491 570 156", mono: true },
+  { k: "Postal address", v: "PO Box 570, Haymarket NSW 1240" },
+];
+---
+
+<figure class="ef" data-brand="yourtal">
+  <div class="card-ui" role="img" aria-label="Sample screen: a competition entry for a year of coffee, with name, email, mobile and postal address already filled in from the avatar Quick Loris, and one Enter button.">
+    <div class="prize" aria-hidden="true">
+      <p class="lbl">Competition · closes Sunday</p>
+      <p class="t">Win a year of coffee from Harbour &amp; Bean</p>
+    </div>
+    <div class="form" aria-hidden="true">
+      <p class="filled">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"></path></svg>
+        Filled in from your avatar
+      </p>
+      {
+        fields.map((f) => (
+          <div class="field">
+            <span class="k">{f.k}</span>
+            <span class:list={["v", { mono: f.mono }]}>{f.v}</span>
+          </div>
+        ))
+      }
+      <span class="enter">Enter</span>
+    </div>
+  </div>
+  <figcaption class="fig-cap">Sample screen. The prize, the café and Quick Loris are made up.</figcaption>
+</figure>
+
+<style>
+  .ef {
+    margin: 0;
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+  .card-ui {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: var(--shadow-lg);
+  }
+  .prize {
+    padding: 20px 20px 18px;
+    background: var(--b-charcoal);
+  }
+  .lbl {
+    margin: 0 0 6px;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: #c9c8c0;
+  }
+  .t {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #f6f5f0;
+  }
+  .form {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+  }
+  .filled {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    margin: 0 0 4px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    background: var(--yourtal-soft);
+    font-size: 0.8125rem;
+    font-weight: 560;
+    color: var(--yourtal-text);
+  }
+  .filled svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .field {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--yourtal-soft);
+  }
+  .k {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .v {
+    font-size: 0.9375rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .v.mono {
+    font-family: var(--f-mono);
+    font-size: 0.875rem;
+  }
+  .enter {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    border-radius: 10px;
+    background: var(--yourtal-fill);
+    color: var(--yourtal-on-fill);
+    font-weight: 600;
+  }
+</style>

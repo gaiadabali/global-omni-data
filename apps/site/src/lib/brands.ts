@@ -46,7 +46,7 @@ export const BRANDS: Brand[] = [
     host: "freetaxreturns.com.au",
     tagline: "A bigger refund, guaranteed.",
     summary:
-      "A free deduction worksheet for Australian workers. Pick your occupation, itemise what you spent and copy the exact totals into your own return on myGov.",
+      "A free deduction worksheet for Australian workers. They pick their occupation, list what they spent and copy the exact totals into their own return on myGov.",
     serves: "Australian workers at tax time",
     facts: ["No fees and no sign-up to start", "Never lodges or sends anything to the ATO"],
     status: { kind: "live", label: "Live at freetaxreturns.com.au" },
@@ -62,7 +62,7 @@ export const BRANDS: Brand[] = [
     webApp: { href: "https://app.snapapps.gaiada.com", host: "app.snapapps.gaiada.com" },
     tagline: "The receipt app that reads every line.",
     summary:
-      "Photograph a docket and SnapApps reads each line, splits GST-free from taxable, checks it is a valid tax invoice and keeps a true copy for five years.",
+      "People photograph a docket and SnapApps reads each line, splits GST-free from taxable, checks it's a valid tax invoice and keeps a true copy for five years.",
     serves: "People and households",
     facts: [
       "10 free scans, then 10 cents a scan",
@@ -82,11 +82,11 @@ export const BRANDS: Brand[] = [
     availableIn: ["snapapp", "yourtal", "ftr"],
     tagline: "Your real inbox, kept clean.",
     summary:
-      "One free email address per person, shared across SnapApps, YourTal and Free Tax Returns. Use it for sign-ups and newsletters, and spam and bulk mail goes to Junk on its own.",
+      "One free email address per member, shared across SnapApps, YourTal and Free Tax Returns. They sign up for things with it, and spam and bulk mail get filed in Junk before they land.",
     serves: "Adults who sign up for things online",
     facts: ["One address, the same mail in all three apps", "Adults only"],
     status: { kind: "live", label: "Free address inside the apps" },
-    adds: "Nothing from your mail. SpamBank keeps your real inbox clean; GOD never reads email contents",
+    adds: "Nothing from anyone's mail. SpamBank keeps the real inbox clean, and GOD never reads what's in it",
   },
   {
     key: "yourtal",
@@ -97,7 +97,7 @@ export const BRANDS: Brand[] = [
     host: "yourtal.gaiada.com",
     tagline: "Get paid for taking part.",
     summary:
-      "Businesses pay people to take part: watch a video, answer a question, enter a competition. Members are rewarded in cash, points, coupons, freebies, prizes and instant gifts, behind an anonymous avatar.",
+      "Businesses pay people to take part: watch a video, answer a question, enter a competition. Members are paid in cash, points, coupons, freebies, prizes and instant gifts, and they do it all under an anonymous avatar.",
     serves: "Members and the businesses that want them",
     facts: [
       "Teens join from 13 with a guardian's approval",

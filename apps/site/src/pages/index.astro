@@ -2,521 +2,360 @@
 import Base from "../layouts/Base.astro";
 import AustraliaMap from "../components/AustraliaMap.astro";
 import AvatarCard from "../components/AvatarCard.astro";
-import Standards from "../components/Standards.astro";
+import CampaignFunnel from "../components/CampaignFunnel.astro";
 import BrandMark from "../components/BrandMark.astro";
-import Promises from "../components/Promises.astro";
+import BrandLockup from "../components/BrandLockup.astro";
+import BrandCard from "../components/BrandCard.astro";
+import Standards from "../components/Standards.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import { brand, type BrandKey } from "../lib/brands";
+import { BRANDS, brand } from "../lib/brands";
+import { AVATAR, SOLO, YOURTAL } from "../lib/offers";
 
 /**
- * The six ways, in the order Ben set on 2026-12-03, each written as what the business gets. Every row links to
- * the brand's own site, taken from lib/brands.ts so the address is written in one place. Items 4 to 6 are three
- * faces of YourTal. The audience is the business: you, with consumers as "your customers" or "people".
+ * The home page, for businesses: owners, marketing managers and the people who buy their media. "You" is the
+ * business; the public are "people" or "your customers".
+ *
+ * The list is Ben's (3 Dec 2026) with the owner's change of 4 Dec: seven points across four brands. Points 1 to 3
+ * are one brand each, point 4 (the avatar) belongs to every member whichever brand they joined through, and points 5
+ * to 7 are all YourTal, so they sit together under one YourTal header. Each point's card links to its page on this
+ * site; the small web address inside it goes to the brand's real site. Data: lib/offers.ts (offers.test.ts).
  */
-interface Offer {
-  key: BrandKey;
-  title: string;
-  text: string;
-}
+const yt = brand("yourtal");
 
-const offers: Offer[] = [
+const steps = [
   {
-    key: "ftr",
-    title: "Know their job, and their income bracket",
-    text: "People choose Free Tax Returns to get a bigger refund, guaranteed, with no fees. To do it they tell it their occupation. You get occupation and income-bracket profiles of your customers, counted in groups.",
+    h: "Brief us",
+    p: "Who you sell to, where, and what you want them to do. A paragraph is plenty.",
   },
-  {
-    key: "snapapp",
-    title: "See where your customers spend",
-    text: "People snap receipts in SnapApps to track and protect their expenses. You see where your customers shop, by suburb, and what they buy by category, counted in groups.",
-  },
-  {
-    key: "spambank",
-    title: "Reach people who are glad to hear from you",
-    text: "Every member takes part under an anonymous avatar: a name that isn't theirs and an email address SpamBank issues (a phone number and P.O. Box are coming). Spam is filtered at the door, so people stay willing to take part.",
-  },
-  {
-    key: "yourtal",
-    title: "Pay for participation, on every channel",
-    text: "You pay for people who take part, not for impressions. Online, TV, radio, print, direct mail, text, sampling and events. Guaranteed participation or you don't pay.",
-  },
-  {
-    key: "yourtal",
-    title: "Be there when they're about to buy",
-    text: "Put your coupons in the discount library, found by people searching for what you sell. Or answer a customer's tender and compete for the purchase.",
-  },
-  {
-    key: "yourtal",
-    title: "Run freebies and competitions people finish",
-    text: "Entries arrive filled in with the member's avatar name and contacts, so people finish them. You get complete entries and never see a member's real details.",
-  },
-];
-
-const why = [
-  {
-    h: "Hand-picked participants",
-    p: "You choose who takes part. Target by interest and by district, from suburb to postcode, and add occupation and spending as profiles deepen.",
-  },
-  {
-    h: "You pay for participation",
-    p: "You pay for people who take part. Guaranteed participation or you don't pay, and guaranteed attention for your brand.",
-  },
-  {
-    h: "Every channel",
-    p: "Online, TV, radio, print, direct mail, text, sampling and events. Video runs on YourTal now, and the other channels are being added.",
-  },
-  {
-    h: "Rewards that are real",
-    p: "Your customers are rewarded in vouchers, coupons, freebies, prizes, cash and points. You deposit the cash part, unspent cash is refunded, and the rest keeps people taking part after it runs out.",
-  },
-  {
-    h: "An avatar people trust",
-    p: "Each member takes part under an anonymous avatar, so they engage more freely. You get the participation without their real details.",
-  },
-  {
-    h: "Deep profiles",
-    p: "Occupation questionnaires from Free Tax Returns, receipts from SnapApps, declared interests from YourTal. Each brand a member uses deepens the picture.",
-  },
-  {
-    h: "Privacy-safe, aggregated results",
-    p: "Reports describe groups, never a person. Any group under 10 shows as “⁠<10”.",
-  },
-];
-
-const roles = [
-  {
-    who: "Owner",
-    cares: "Whether the money works",
-    p: "You pay for people who take part, not for impressions. Guaranteed participation or you don't pay, and unspent cash comes back.",
-  },
-  {
-    who: "Marketing manager",
-    cares: "Choosing the right people",
-    p: "You pick who takes part by interest and district, set the reward and see results by campaign and by brand.",
-  },
-  {
-    who: "Ads and media manager",
-    cares: "Reach and proof",
-    p: "You buy participation across the channels you already plan, and read completion, accuracy, recall and redemptions for each campaign.",
-  },
-];
-
-const flow = [
-  { h: "Tell us who", p: "Who you sell to, where, and what you want them to do." },
   {
     h: "Pick the people",
-    p: "Choose participants by interest and district. Profiles from the sister brands sharpen the pick.",
+    p: "By interest and by district, down to the postcode. Occupation and spending sharpen the pick as profiles fill out.",
   },
   {
-    h: "Set the reward",
-    p: "Choose the mix: vouchers, coupons, freebies, prizes, cash, points. Set a total and a daily budget.",
+    h: "Fill the basket",
+    p: "Cash, GOD points, your own loyalty points, coupons, freebies, prizes, competition entries and instant gifts. You put in the cash part; whatever isn't spent comes back.",
   },
-  { h: "We review it", p: "Every campaign is checked before it goes live." },
-  { h: "They take part", p: "You pay for participation, and only when people take part." },
-  { h: "You read the results", p: "Grouped results for the campaign and the brand." },
+  { h: "We check it", p: "A person reviews every campaign before it goes live." },
+  { h: "They take part", p: "You pay for the ones who did it. Nobody else." },
+];
+
+const reports = [
+  { k: "Per campaign", v: "Completion, accuracy, recall and redemptions." },
+  { k: "Per brand", v: "The same numbers across all your campaigns." },
+  { k: "Per question", v: "Who reached it, who tried it, who got it right." },
+  { k: "Per person", v: "Never. Groups only, and anything under 10 reads “⁠<10”." },
 ];
 
 const faq = [
   {
-    q: "What do I pay for?",
-    a: "Participation: people who actually take part. Guaranteed participation or you don't pay. You deposit the cash part of the reward and unspent cash is refunded.",
+    q: "I own the business. What am I actually paying for?",
+    a: "People taking part. Guaranteed participation or you don't pay. You put the cash part of the reward in up front, and any of it left unspent comes back to you.",
   },
   {
-    q: "How do I choose who sees it?",
-    a: "By interest and by district, from suburb to postcode. As the profiles deepen you can add occupation and spending.",
+    q: "I run marketing. How do I choose who sees it?",
+    a: "By interest and by district, anywhere from a region down to a single postcode. As members fill in their profiles through Free Tax Returns and SnapApps, you can add occupation and spending.",
   },
   {
-    q: "Where does it run?",
-    a: "Video runs on YourTal today. Online, TV, radio, print, direct mail, text, sampling and events are the channels we are adding.",
+    q: "I buy the media. Where does it run?",
+    a: "Video runs on YourTal today. TV, radio, print, online, direct mail, text, sampling and events are being added, and you'll buy participation in them the same way.",
   },
   {
-    q: "How are results reported?",
-    a: "By campaign and by brand: completion, accuracy, recall and redemptions. Always grouped, never one person, and any group under 10 shows as “⁠<10”.",
+    q: "Will I ever see a customer's real name or number?",
+    a: "No. You deal with their avatar: its name, email address, phone number and P.O. Box. The person behind it stays private, which is a big reason they're happy to take part.",
   },
   {
-    q: "What do people receive?",
-    a: "Vouchers, coupons, freebies, prizes, cash and points, depending on what you set. They take part under an anonymous avatar, so you never see their real name or contacts.",
+    q: "What do people get for taking part?",
+    a: "Whatever you put in the basket: cash, GOD points, your own loyalty points, discount coupons, freebies, prizes, competition entries and instant gifts.",
   },
 ];
 ---
 
 <Base
-  title="GOD (Global Omni Data): six ways we put your brand in front of people who chose to be there"
-  description="GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. You pay for participation, pick who takes part, reach them on every channel and read privacy-safe results."
+  title="GOD (Global Omni Data): pay for people who actually take part"
+  description="GOD runs Free Tax Returns, SnapApps, SpamBank and YourTal. Australian businesses use us to pay for real participation from people they pick, on every channel."
 >
-  <div class="index">
-    <section class="intro night" aria-labelledby="h1">
-      <div class="intro-in">
-        <p class="kicker">Global Omni Data · Australia</p>
-        <h1 id="h1">Six ways we put your brand in front of people who chose to be there</h1>
+  <section class="hero night" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="kicker">Global Omni Data</p>
+        <h1 id="h1">Pay for people who actually take part</h1>
         <p class="lede">
-          GOD is the Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. Each
-          one gives you something different: reach, attention, data or results. Start at the top.
+          We run four Australian brands that people use for their tax, their receipts, their inbox
+          and their rewards. They take part in your campaigns under an avatar, and you pay when they
+          do. Scrolling past doesn't count.
         </p>
-        <a class="go" href="/contact/">
-          Talk to us
+        <div class="row">
+          <a class="btn btn-primary" href="/contact/">
+            Tell us who you're after
+            <Icon name="arrow" />
+          </a>
+          <a class="btn btn-line" href="#seven">The seven points</a>
+        </div>
+      </div>
+      <figure class="map">
+        <AustraliaMap />
+        <figcaption class="meta">
+          Each dot is a patch of land, not a person. The thick bits are where Australians live.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec seven" id="seven" aria-labelledby="seven-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="kicker">What we do</p>
+          <h2 id="seven-h">Seven points, four brands</h2>
+        </div>
+        <p class="lede">
+          Start at one. Each point opens its page here, and the web address underneath takes you to
+          the real thing.
+        </p>
+      </div>
+
+      <ol class="pts">
+        {
+          SOLO.map((p, i) => {
+            const b = brand(p.key);
+            return (
+              <li class="pt stretch" data-brand={p.key}>
+                <span class="no" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div class="who">
+                  <BrandMark brand={p.key} name={b.name} />
+                  {b.href && (
+                    <a class="host raise" href={b.href} rel="noopener">
+                      {b.host}
+                      <span class="visually-hidden"> ({b.name}'s own site)</span>
+                      <Icon name="external" />
+                    </a>
+                  )}
+                </div>
+                <div class="what">
+                  <h3>
+                    <a class="stretch-link" href={p.href}>
+                      <span class="visually-hidden">{i + 1}. {b.name}: </span>
+                      {p.title}
+                    </a>
+                  </h3>
+                  <p>{p.text}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+        <li class="pt av stretch">
+          <span class="no" aria-hidden="true">04</span>
+          <div class="who">
+            <p class="all">All four brands</p>
+            <ul class="marks" aria-hidden="true">
+              {
+                BRANDS.map((b) => (
+                  <li>
+                    <BrandMark brand={b.key} />
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="what">
+            <h3>
+              <a class="stretch-link" href={AVATAR.href}>
+                <span class="visually-hidden">4. All four brands: </span>
+                {AVATAR.title}
+              </a>
+            </h3>
+            <p>{AVATAR.text}</p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="ytg" data-brand="yourtal" aria-labelledby="ytg-h">
+        <div class="ytg-head">
+          <BrandLockup brand="yourtal" name={yt.name} />
+          <h3 id="ytg-h" class="ytg-t">
+            <span class="visually-hidden">YourTal: </span>Points five to seven are all YourTal, the
+            members' portal
+          </h3>
+          {
+            yt.href && (
+              <a class="host" href={yt.href} rel="noopener">
+                {yt.host}
+                <span class="visually-hidden"> (YourTal's own site)</span>
+                <Icon name="external" />
+              </a>
+            )
+          }
+        </div>
+        <ol class="ytg-pts" start="5">
+          {
+            YOURTAL.map((p, i) => (
+              <li class="stretch">
+                <span class="no" aria-hidden="true">
+                  {String(i + 5).padStart(2, "0")}
+                </span>
+                <h4>
+                  <a class="stretch-link" href={p.href}>
+                    <span class="visually-hidden">{i + 5}. YourTal: </span>
+                    {p.title}
+                  </a>
+                </h4>
+                <p>{p.text}</p>
+                <span class="more" aria-hidden="true">
+                  Read more <Icon name="arrow" />
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  <section class="sec night avatar" id="avatar" aria-labelledby="avatar-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Point 4, up close</p>
+        <h2 id="avatar-h">Your customer, minus the personal details</h2>
+        <p class="lede">
+          Every member is given their own anonymous avatar: a name that isn't theirs, their own email
+          address, their own phone number and a real P.O. Box, all in the avatar's name. So their
+          real contact details never leave them.
+        </p>
+        <p>
+          People are a lot more relaxed about filling in a form when it can't follow them home. You
+          get the entry, the answers and a way to reach the winner. They keep their name, their
+          number and their street.
+        </p>
+      </div>
+      <AvatarCard night />
+    </div>
+  </section>
+
+  <section class="sec behind" id="brands" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="kicker">Behind the seven</p>
+          <h2 id="brands-h">Four brands, each with a day job</h2>
+        </div>
+        <p class="lede">
+          People use them for their own reasons: a refund, a tidy shoebox of receipts, a quieter
+          inbox, a reward. Each one tells you something different about them.
+        </p>
+      </div>
+      <div class="cards">
+          <BrandCard brand="ftr" title="Free Tax Returns" text="What people do for work, and roughly what it pays." />
+          <BrandCard brand="snapapp" title="SnapApps" text="Where they shop and what ends up in the bag." />
+          <BrandCard brand="spambank" title="SpamBank" text="Nothing from their mail. It keeps the inbox clean, and that's it." />
+          <BrandCard brand="yourtal" title="YourTal" text="What they're into, their area and age band, and whether they finish what they start." />
+      </div>
+      <p class="behind-more">
+        <a class="go" href="/brands/">
+          How the four join up
           <Icon name="arrow" />
         </a>
-      </div>
-    </section>
-
-    <section class="list" aria-label="The six ways, in order">
-      <ol class="offers">
-        {offers.map((o, i) => {
-          const b = brand(o.key);
-          return (
-            <li data-brand={o.key}>
-              <span class="no num" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div class="body">
-                <BrandMark brand={o.key} name={b.name} />
-                <h2>
-                  <a href={b.href ?? undefined} target="_blank" rel="noopener">
-                    {o.title}
-                    <span class="visually-hidden"> (opens {b.host} in a new tab)</span>
-                  </a>
-                </h2>
-                <p>{o.text}</p>
-                <p class="meta host">
-                  {b.host}
-                  <Icon name="external" />
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  </div>
-
-  <section class="night brands" id="why">
-    <div class="wrap">
-      <div class="bhead">
-        <div>
-          <p class="kicker">Why GOD</p>
-          <h2>You pay for the people who take part, and you choose who they are</h2>
-          <p class="lede">
-            Most media sells you a chance of being seen. GOD sells you participation from people you
-            picked.
-          </p>
-          <div class="row">
-            <a class="btn btn-primary" href="/for-brands/">
-              What brands get
-              <Icon name="arrow" />
-            </a>
-            <a class="btn btn-line" href="/how-it-works/">
-              How it works
-            </a>
-          </div>
-        </div>
-        <figure class="map">
-          <AustraliaMap />
-          <figcaption class="meta">
-            Each dot is a patch of land, not a person. Density follows where Australians live.
-          </figcaption>
-        </figure>
-      </div>
-      <ol class="gets">
-        {why.map((g, i) => (
-          <li>
-            <span class="num">{i + 1}</span>
-            <h3>{g.h}</h3>
-            <p>{g.p}</p>
-          </li>
-        ))}
-      </ol>
+      </p>
     </div>
   </section>
 
-  <section class="sec" id="who">
+  <section class="sec tint campaign" id="campaign" aria-labelledby="campaign-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Who it is for</p>
-        <h2>Built for the people who answer for the budget</h2>
-      </div>
-      <ul class="roles">
-        {roles.map((r) => (
-          <li>
-            <p class="meta">{r.who}</p>
-            <h3>{r.cares}</h3>
-            <p>{r.p}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec tint" id="campaign">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">How a campaign runs with us</p>
-        <h2>From a brief to a result in six steps</h2>
+        <p class="kicker">How a campaign runs</p>
+        <h2 id="campaign-h">From a paragraph to a result</h2>
       </div>
       <ol class="flow">
-        {flow.map((f, i) => (
-          <li>
-            <span class="num">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{f.h}</h3>
-            <p>{f.p}</p>
-          </li>
-        ))}
+        {
+          steps.map((s, i) => (
+            <li>
+              <span class="num">{i + 1}</span>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </li>
+          ))
+        }
       </ol>
-    </div>
-  </section>
 
-  <section class="sec" id="results">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">What you will see</p>
-        <h2>Results for each campaign and each brand</h2>
-        <p class="lede">
-          Every report is grouped. You see how many people took part, never who they are, and any
-          group under 10 shows as &ldquo;&#8288;&lt;10&rdquo;.
-        </p>
+      <div class="results">
+        <div class="results-text">
+          <h3 class="display">What comes back</h3>
+          <p>
+            Every question gets its own line, so you can see exactly where people lost interest, or
+            where your ad lost them.
+          </p>
+          <ul class="ledger small-ledger">
+            {
+              reports.map((r) => (
+                <li>
+                  <span>{r.k}</span>
+                  <span>{r.v}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <CampaignFunnel />
       </div>
-      <ul class="ledger">
-        <li>
-          <span>Per campaign</span>
-          <span>Completion, accuracy, recall and redemptions.</span>
-        </li>
-        <li>
-          <span>Per brand</span>
-          <span>The same measures rolled up across all your campaigns.</span>
-        </li>
-        <li>
-          <span>
-            Per question <em class="soon">Coming</em>
-          </span>
-          <span>
-            A funnel for each question: how many people reached question 1, how many reached
-            question 4, how many attempted each one and how many got it right.
-          </span>
-        </li>
-        <li>
-          <span>Per person</span>
-          <span>Not shown. Results stay aggregate and privacy-safe.</span>
-        </li>
-      </ul>
     </div>
   </section>
 
-  <section class="sec tint" id="avatar">
-    <div class="wrap split">
+  <section class="sec faq-sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap split top">
       <div>
-        <p class="kicker">Why people engage</p>
-        <h2>Your customers take part as an avatar</h2>
-        <p class="lede">
-          Each member deals with you through an anonymous avatar: a name that isn't theirs and an
-          email address SpamBank issues. A phone number and P.O. Box are coming. People are more
-          willing to take part when their real details stay theirs, and you get the participation
-          without them.
-        </p>
-      </div>
-      <AvatarCard />
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">Questions from buyers</p>
-        <h2>What you will want to know first</h2>
+        <p class="kicker">Fair questions</p>
+        <h2 id="faq-h">What the owner, the marketer and the media buyer ask first</h2>
       </div>
       <div class="faq">
-        {faq.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <Standards />
 
-  <section class="sec" id="rules">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="kicker">Trust</p>
-          <h2>The rules come first</h2>
-        </div>
-        <div class="stack">
-          <p class="lede">
-            Every count that can reach you passes through one threshold. The rules are written into
-            the software, not left to good intentions.
-          </p>
-          <a class="go" href="/privacy/">
-            Read our privacy standard
-            <Icon name="arrow" />
-          </a>
-        </div>
-      </div>
-      <Promises />
-    </div>
-  </section>
-
   <Cta
-    title="Tell us who you want to reach"
-    lede="Tell us who you sell to and what you want them to do. We reply within two business days with who could take part, what it would cost and how long it would take."
+    title="Tell us who you're after"
+    lede="Who you sell to, where, and what you'd like them to do. We'll come back within two business days with who could take part, roughly what it costs and how long it takes."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/for-brands/", label: "What brands get" }}
+    secondary={{ href: "/for-brands/", label: "The longer version" }}
   />
 </Base>
 
 <style>
-  /* The first screen is a ledger. A fixed night panel on the left, the six offers scrolling on the right. */
-  .index {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
-  .intro {
-    position: sticky;
-    top: 72px;
-    min-height: calc(100vh - 72px);
-    display: flex;
-    align-items: center;
-    padding: 64px 48px 64px max(24px, calc((100vw - 1200px) / 2 + 24px));
-  }
-  .intro-in {
-    display: grid;
-    gap: 20px;
-    justify-items: start;
-    max-width: 30rem;
-  }
-  .intro h1 {
-    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
-    line-height: 1.04;
-  }
-  .intro .lede {
-    margin: 4px 0 8px;
-  }
-  .list {
-    padding: 0 max(24px, calc((100vw - 1200px) / 2 + 24px)) 0 0;
-  }
-  .offers {
-    list-style: none;
-  }
-  .offers > li {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 8px;
-    padding: 40px 0 40px 48px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
-  .offers > li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 40px;
-    bottom: 40px;
-    width: 4px;
-    border-radius: 2px;
-    background: var(--b-fill, var(--indigo));
-  }
-  .no {
-    font-family: var(--f-display);
-    font-size: 3.5rem;
-    line-height: 1;
-    font-weight: 300;
-    color: var(--ink-3);
-    font-variant-numeric: tabular-nums;
-  }
-  .body {
-    display: grid;
-    gap: 12px;
-    justify-items: start;
-    min-width: 0;
-  }
-  .body h2 {
-    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  .body h2 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .body h2 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .body h2 a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-  }
-  .body p:not(.meta) {
-    color: var(--ink-2);
-    max-width: 36rem;
-  }
-  .host {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .host :global(svg) {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-  }
-  .offers > li:hover {
-    background: var(--card);
-  }
-  @media (max-width: 960px) {
-    .index {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .intro {
-      position: relative;
-      top: auto;
-      min-height: 0;
-      padding: 48px 16px 56px;
-    }
-    .list {
-      padding: 0 16px;
-    }
-    .offers > li {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 32px 0 32px 24px;
-    }
-    .offers > li::before {
-      top: 32px;
-      bottom: 32px;
-    }
-    .no {
-      font-size: 2.5rem;
-    }
-  }
-
-  .brands {
-    padding: 112px 0 120px;
+  /* Hero: the night band with the dotted map. */
+  .hero {
+    padding: 96px 0 88px;
     overflow: hidden;
     --map-dot: #e8eaff;
     --map-dim: #4b54ad;
     --map-city: #e0a14a;
     --map-label: #9ba1cf;
   }
-  .bhead {
+  .hero-in {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
     align-items: center;
-    margin-bottom: 72px;
   }
-  .bhead h2 {
-    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
-    max-width: 16ch;
+  .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5rem);
+    line-height: 1;
   }
-  .bhead .lede {
-    margin: 20px 0 32px;
+  .hero .lede {
+    margin: 28px 0 36px;
+    max-width: 34rem;
   }
   .map {
     margin: 0;
@@ -524,136 +363,325 @@ const faq = [
   .map .meta {
     margin-top: 12px;
   }
-  .gets {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  /* The seven. Rows 1 to 4 are a ruled ledger; 5 to 7 sit under one YourTal header. */
+  .pts {
     list-style: none;
-    border-top: 1px solid var(--night-line);
+    border-top: 1px solid var(--line-2);
   }
-  .gets li {
-    padding: 28px 24px 24px 0;
-    border-bottom: 1px solid var(--night-line);
+  .pt {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 3fr) minmax(0, 8fr);
+    gap: 16px 40px;
+    padding: 40px 24px 40px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background-color var(--t-fast) var(--ease);
   }
-  .gets li:not(:nth-child(4n + 1)) {
+  .pt:hover {
+    background: var(--card);
+  }
+  .no {
+    font-family: var(--f-display);
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+  .pt[data-brand] .no {
+    color: var(--b-text);
+  }
+  .who {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    justify-items: start;
+  }
+  .what h3 {
+    font-family: var(--f-display);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+  .what p {
+    margin-top: 12px;
+    max-width: 38rem;
+    color: var(--ink-2);
+  }
+  .av {
+    margin-top: 24px;
+    padding: 40px 24px 40px 0;
+    border: 0;
+    border-radius: 20px;
+    background: var(--night);
+    color: var(--night-ink);
+  }
+  .av:hover {
+    background: var(--night-2);
+  }
+  .av .no {
     padding-left: 24px;
-    border-left: 1px solid var(--night-line);
+    color: var(--ochre);
   }
-  .gets .num {
-    display: block;
-    margin-bottom: 20px;
-    font-size: 0.875rem;
+  .av h3 {
+    color: var(--night-ink);
+  }
+  .av p {
+    color: var(--night-ink-2);
+  }
+  .av .all {
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: 0.8125rem;
     color: var(--night-ink-3);
   }
-  .gets h3 {
-    margin-bottom: 10px;
+  .marks {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  .av .stretch-link:focus-visible::after {
+    outline-color: #fff;
+  }
+
+  .ytg {
+    margin-top: 24px;
+    border: 1px solid var(--yourtal-edge);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .ytg-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px 32px;
+    align-items: center;
+    padding: 20px 28px 20px 20px;
+    background: var(--yourtal-plate);
+    color: var(--yourtal-on-stage);
+  }
+  .ytg-head :global(.lockup) {
+    padding: 8px 12px;
+    border: 0;
+    --w: 168px;
+  }
+  .ytg-t {
     font-family: var(--f-display);
     font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.2;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--yourtal-on-stage);
   }
-  .gets p {
+  .ytg-head .host {
+    color: var(--yourtal-on-stage);
+    text-decoration-color: rgb(246 245 240 / 0.4);
+  }
+  .ytg-head .host:hover {
+    color: #fff;
+  }
+  .ytg-head .host:focus-visible {
+    outline-color: var(--yourtal-fill);
+  }
+  .ytg-pts {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 4fr);
+    list-style: none;
+  }
+  .ytg-pts > li {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 32px 28px 28px;
+    transition: background-color var(--t-fast) var(--ease);
+  }
+  .ytg-pts > li + li {
+    border-left: 1px solid var(--line);
+  }
+  .ytg-pts > li:hover {
+    background: var(--yourtal-soft);
+  }
+  .ytg-pts .no {
+    font-size: 3rem;
+    color: var(--ink-3);
+  }
+  .ytg-pts .no::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 6px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: var(--yourtal-fill);
+  }
+  .ytg-pts h4 {
+    font-family: var(--f-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .ytg-pts p {
+    color: var(--ink-2);
+    font-size: 0.9875rem;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 560;
     font-size: 0.9375rem;
-    line-height: 1.55;
+    color: var(--b-text);
+  }
+  .more :global(svg) {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
   }
   @media (max-width: 1100px) {
-    .gets {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .pt {
+      grid-template-columns: 96px minmax(0, 1fr);
     }
-    .gets li,
-    .gets li:not(:nth-child(4n + 1)) {
-      padding: 24px 16px 24px 0;
+    .what {
+      grid-column: 2;
+    }
+    .no {
+      grid-row: span 2;
+      font-size: 3.25rem;
+    }
+    .who {
+      grid-auto-flow: column;
+      align-items: center;
+      justify-content: start;
+      gap: 20px;
+    }
+  }
+  @media (max-width: 900px) {
+    .ytg-pts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ytg-pts > li + li {
       border-left: 0;
+      border-top: 1px solid var(--line);
     }
-    .gets li:nth-child(even) {
-      padding-left: 16px;
-      border-left: 1px solid var(--night-line);
+    .ytg-head {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
     }
   }
-  @media (max-width: 960px) {
-    .brands {
-      padding: 72px 0;
-    }
-    .bhead {
+  @media (max-width: 640px) {
+    .pt {
       grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
-      margin-bottom: 40px;
+      padding: 32px 0;
     }
-  }
-  @media (max-width: 560px) {
-    .gets {
-      grid-template-columns: minmax(0, 1fr);
+    .no {
+      grid-row: auto;
+      font-size: 2.75rem;
     }
-    .gets li:nth-child(even) {
+    .what {
+      grid-column: 1;
+    }
+    .who {
+      grid-auto-flow: row;
+      gap: 10px;
+    }
+    .av {
+      padding: 28px 20px;
+    }
+    .av .no {
       padding-left: 0;
-      border-left: 0;
+    }
+    .ytg-pts > li {
+      padding: 28px 20px 24px;
     }
   }
 
-  .roles,
+  /* Point 4 up close. */
+  .avatar .lede {
+    margin-bottom: 20px;
+  }
+  .avatar p:not(.lede):not(.kicker) {
+    max-width: 34rem;
+  }
+
+  /* Behind the seven. */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .behind-more {
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Campaign. */
   .flow {
     display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     list-style: none;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
   }
-  .roles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .flow {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .roles li,
   .flow li {
-    padding: 28px 24px 8px 0;
+    padding: 24px 24px 8px 0;
   }
-  .roles li + li,
   .flow li + li {
     padding-left: 24px;
     border-left: 1px solid var(--line);
   }
-  .roles h3 {
-    margin: 8px 0 10px;
-    font-family: var(--f-display);
-    font-size: 1.375rem;
-    font-weight: 500;
-  }
-  .roles p:not(.meta),
-  .flow p {
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-  }
   .flow .num {
-    display: block;
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
     margin-bottom: 16px;
-    color: var(--ink-3);
+    border-radius: 50%;
+    background: var(--indigo);
+    color: var(--on-indigo);
     font-size: 0.875rem;
   }
   .flow h3 {
     margin-bottom: 8px;
   }
-  .soon {
-    margin-left: 8px;
-    padding: 2px 8px;
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    font: 500 0.75rem/1.4 var(--f-mono);
-    font-style: normal;
+  .flow p {
     color: var(--ink-2);
+    font-size: 0.9375rem;
   }
-  .faq details {
-    border-bottom: 1px solid var(--line);
+  .results {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: center;
+    margin-top: 96px;
   }
-  .faq details:first-child {
-    border-top: 1px solid var(--line);
+  .results h3 {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 16px;
   }
-  .faq summary {
-    padding: 20px 0;
-    font-weight: 560;
-    cursor: pointer;
-  }
-  .faq details p {
-    margin: 0 0 20px;
+  .results-text > p {
     color: var(--ink-2);
-    max-width: 38rem;
+    margin-bottom: 28px;
+  }
+  .small-ledger > li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 4px 20px;
+    padding: 14px 0;
+    font-size: 0.9375rem;
   }
   @media (max-width: 1100px) {
     .flow {
@@ -666,19 +694,61 @@ const faq = [
     .flow li:nth-child(n + 4) {
       border-top: 1px solid var(--line);
     }
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 64px;
+    }
   }
-  @media (max-width: 720px) {
-    .roles,
+  @media (max-width: 640px) {
     .flow {
       grid-template-columns: minmax(0, 1fr);
     }
-    .roles li,
-    .roles li + li,
     .flow li,
     .flow li + li {
-      padding: 24px 0;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      padding: 20px 0;
       border-left: 0;
       border-top: 1px solid var(--line);
+    }
+    .flow li:first-child {
+      border-top: 0;
+    }
+    .flow .num {
+      grid-row: span 2;
+      margin: 0;
+    }
+  }
+
+  /* Questions. */
+  .top {
+    align-items: start;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq details:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    padding: 20px 0;
+    font-weight: 560;
+    font-size: 1.0625rem;
+    cursor: pointer;
+  }
+  .faq details p {
+    margin: 0 0 20px;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero {
+      padding: 56px 0 48px;
+    }
+    .hero-in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
     }
   }
 </style>

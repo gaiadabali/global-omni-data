@@ -1,29 +1,28 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Promises from "../components/Promises.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
 import { NOTICE } from "../lib/notice";
-import aerial from "../assets/photos/suburb-sydney-aerial.jpg";
+import HexMap from "../components/HexMap.astro";
 
 const consent = [
   {
     h: "One notice for the whole group",
-    p: "Every GOD brand shows the same Group Privacy Notice, with a required tick box at registration in YourTal, SnapApps and Free Tax Returns.",
+    p: "The same Group Privacy Notice, with a tick box at sign-up, in YourTal, SnapApps and Free Tax Returns.",
   },
   {
-    h: "Existing users accept at their next sign-in",
-    p: "People who signed up before the notice existed see it the next time they sign in.",
+    h: "Older accounts see it next sign-in",
+    p: "Anyone who joined before the notice existed gets it the next time they sign in.",
   },
   {
-    h: "Nothing flows before a yes",
-    p: "A person’s data reaches GOD only after they accept. Guardians accept for teens.",
+    h: "No yes, no data",
+    p: "Nothing of theirs reaches GOD until they accept. Guardians accept for teens.",
   },
   {
-    h: "Joined on a verified email, exactly",
-    p: "“Sign in with YourTal” works in all three apps. Separate accounts are matched only on a verified email that matches exactly. There is no fuzzy or name matching. A merge can be undone, and every merge is logged with its reason.",
+    h: "Matched on a verified email, exactly",
+    p: "Separate accounts are joined only when a verified email matches exactly. No guessing, no matching on names. Every merge is logged with its reason and can be undone.",
   },
 ];
 
@@ -80,14 +79,14 @@ const choices = [
 ---
 
 <Base
-  title="Trust & privacy: how GOD handles data | GOD (Global Omni Data)"
-  description="People choose to take part. Brands get totals. Staff access is narrow and recorded. How GOD keeps its privacy rules, including the standard for teens."
+  title="Trust & privacy: the rules we run on | GOD (Global Omni Data)"
+  description="Members say yes first, take part under an avatar, and businesses only see groups. Staff access is narrow and logged. The rules, including the stricter ones for teens."
   ogImage="/og/privacy.png"
 >
   <PageHero
     kicker="Trust and privacy"
-    title="Trust is a rule, not a promise"
-    lede="People choose to take part. Brands get totals. Staff access is narrow and recorded. The rules are written into the software, not left to good intentions."
+    title="The rules, written into the software"
+    lede="Members say yes before anything moves. Businesses see groups and avatars, never the person. The few staff who can look are logged every time they do."
     crumbs={[{ href: "/", label: "Home" }, { label: "Trust and privacy" }]}
   >
     <a class="btn btn-primary" href="#teens">
@@ -103,12 +102,12 @@ const choices = [
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <p class="kicker">Our principles</p>
-          <h2>Six rules we keep</h2>
+          <p class="kicker">The short version</p>
+          <h2>What we won't do with anyone's data</h2>
         </div>
         <p class="lede">
-          A hollow ring marks every place a threshold applies. These are the rules brands, staff and
-          the software all work within.
+          A hollow ring marks every place a threshold kicks in. Businesses, staff and the software all
+          work inside these.
         </p>
       </div>
       <Promises />
@@ -119,10 +118,10 @@ const choices = [
     <div class="wrap split">
       <div>
         <p class="kicker">Consent</p>
-        <h2>A yes comes first</h2>
+        <h2>Yes comes first</h2>
         <p class="lede">
-          GOD does not collect data and ask afterwards. A person’s data flows to GOD only after they
-          accept one notice, written for all three apps.
+          We don't collect first and ask later. Someone's data reaches GOD only after they accept one
+          notice, written for all three apps.
         </p>
       </div>
       <ul class="ledger">
@@ -138,27 +137,15 @@ const choices = [
 
   <section class="sec" id="maps">
     <div class="wrap split flip">
-      <figure class="aerial" data-reveal>
-        <div class="photo">
-          <Picture
-            src={aerial}
-            alt="The rooftops and streets of a Sydney suburb seen from directly above"
-            widths={[480, 720, 960, 1200]}
-            sizes="(max-width: 960px) 100vw, 50vw"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-          />
-        </div>
-        <figcaption class="meta">
-          A suburb from above. This is as close as a GOD map gets.
-        </figcaption>
-      </figure>
+      <div class="card mapcard" data-reveal>
+        <HexMap />
+      </div>
       <div class="stack">
         <p class="kicker">Maps</p>
         <h2>Maps stop at the suburb</h2>
         <p class="lede">
-          Maps go from Australia to state to region to suburb-sized areas, about 2 km across, and
-          stop there. There is no street level.
+          Australia, state, region, then suburb-sized patches about 2 km across. That's as far as
+          they zoom. There's no street level.
         </p>
         <ul class="ticks rings">
           <li>Merchants may appear as dots because they are businesses, not people.</li>
@@ -183,8 +170,7 @@ const choices = [
           <h2>Teens count only in groups of 20 or more</h2>
         </div>
         <p class="lede">
-          Young people deserve a stricter rule than everyone else. This is the standard GOD applies
-          to anyone aged 13 to 17.
+          Anyone aged 13 to 17 gets stricter rules than everyone else. These are them.
         </p>
       </div>
       <div class="teen-grid">
@@ -214,8 +200,7 @@ const choices = [
         </div>
         <div class="stack">
           <p class="lede">
-            Staff access is deliberately small. It exists so the team can check the processing is
-            correct, not to browse people.
+            A handful of people, there to check the numbers are right. Nobody gets to browse members.
           </p>
           <ul class="chips" aria-label="Staff roles">
             {roles.map((r) => (
@@ -239,7 +224,7 @@ const choices = [
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Your choices</p>
-        <h2>You can leave, and you can take your data</h2>
+        <h2>Members can leave, and take their data with them</h2>
       </div>
       <ul class="feats">
         {choices.map((c) => (
@@ -258,26 +243,23 @@ const choices = [
         ))}
       </ul>
       <p class="site-note small">
-        This website holds none of this. god.gaiada.com is static, has no access to data, uses no
+        This website holds none of it. god.gaiada.com is static, can't reach any data, runs no
         analytics, tag managers or third-party scripts, and serves its own fonts.
       </p>
     </div>
   </section>
 
   <Cta
-    title="Ask us about how we handle data"
-    lede="If a question about privacy is stopping you, ask it. We read every message and reply within two business days."
+    title="Privacy question holding you up?"
+    lede="Ask it. A person reads every message, and we reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
     secondary={{ href: "/privacy-notice/", label: "Group Privacy Notice" }}
   />
 </Base>
 
 <style>
-  .aerial .photo {
-    aspect-ratio: 4 / 3;
-  }
-  .aerial .meta {
-    margin-top: 12px;
+  .mapcard {
+    padding: 24px;
   }
   .stack .lede {
     margin-bottom: 8px;

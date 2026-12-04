@@ -52,9 +52,9 @@ const b = brand(key);
       </p>
       <div class="row">
         {b.href ? (
-          <a class="btn btn-primary" href={b.href} target="_blank" rel="noopener">
+          <a class="btn btn-primary" href={b.href} rel="noopener">
             Visit {b.host}
-            <span class="visually-hidden"> (opens {b.name}'s own site in a new tab)</span>
+            <span class="visually-hidden"> ({b.name}'s own site)</span>
             <Icon name="external" />
           </a>
         ) : (
@@ -70,9 +70,9 @@ const b = brand(key);
       {b.webApp && (
         <p class="ext-note">
           The web app:{" "}
-          <a href={b.webApp.href} target="_blank" rel="noopener">
+          <a href={b.webApp.href} rel="noopener">
             {b.webApp.host}
-            <span class="visually-hidden"> (opens the {b.name} web app in a new tab)</span>
+            <span class="visually-hidden"> (the {b.name} web app)</span>
             <Icon name="external" />
           </a>
         </p>

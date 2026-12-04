@@ -9,85 +9,95 @@ import OneMailbox from "../../components/OneMailbox.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { appsFor, brand } from "../../lib/brands";
+import Browser from "../../components/Browser.astro";
+import ytMail from "../../assets/screens/yourtal-mail-spam.webp";
 
 const spambank = brand("spambank");
 const where = appsFor(spambank);
 
 const steps = [
   {
-    h: "Get your address",
-    p: "Create it in SnapApps, YourTal or Free Tax Returns. SpamBank gives you a short generated name, such as quickloris@yourtal.gaiada.com (an example). You get one address, and it is free.",
+    h: "They get an address",
+    p: "Made in SnapApps, YourTal or Free Tax Returns, with a short generated name like quickloris@yourtal.gaiada.com. One each, free.",
   },
   {
-    h: "Use it for sign-ups",
-    p: "Give it to shops, newsletters and anything else that asks for an email. Your own inbox never has to meet them.",
+    h: "They sign up with it",
+    p: "Shops, newsletters, competitions, anything that asks for an email. Their own inbox never has to meet any of them.",
   },
   {
-    h: "Read it in any GOD app",
-    p: "The Mail screen in SnapApps, YourTal and Free Tax Returns shows the same mailbox, so the same mail is waiting wherever you open it.",
+    h: "They read it anywhere",
+    p: "Mail in SnapApps, YourTal and Free Tax Returns opens the same mailbox.",
   },
 ];
 
 const filtered = [
   {
     k: "Spam and bulk mail go to Junk",
-    v: "Spam and bulk mail are filtered out of your inbox into Junk automatically. You can still open Junk and read what is in it.",
+    v: "Filed on arrival. Junk is still there to open if they're curious.",
   },
   {
     k: "One-tap unsubscribe",
-    v: "Press Unsubscribe next to a newsletter and SpamBank asks the sender to stop. No hunting for a tiny link at the bottom of the email.",
+    v: "SpamBank asks the sender to stop. No squinting for the tiny link at the bottom.",
   },
   {
-    k: "Read, write and search",
-    v: "SpamBank is a normal mailbox. Read what arrives, write and reply, and search across everything you keep.",
+    k: "A proper mailbox",
+    v: "Read, write, reply and search, like any other.",
   },
 ];
 
 const more = [
   {
-    h: "One mailbox in three apps",
-    p: "There is one mailbox per person, not one per app. Open Mail in SnapApps, YourTal or Free Tax Returns and the same messages are there.",
+    h: "One mailbox, three doors",
+    p: "One mailbox per person, whichever app they open it from.",
   },
   {
-    h: "Works in your phone's mail app",
-    p: "Add the address to the mail app on your phone over IMAP. YourTal sign-in uses codes, not a mail password, so you make an app password in Settings for each phone or computer.",
+    h: "Works in the phone's own mail app",
+    p: "Over IMAP, with an app password made in Settings for each device, because YourTal sign-in uses codes instead of a mail password.",
   },
   {
-    h: "Statements into SnapApps, if you choose",
-    p: "Mail a bank or card statement to your SpamBank address and SnapApps can import it. It is opt-in and off until you turn it on.",
+    h: "Statements into SnapApps, if they want",
+    p: "A bank or card statement mailed to the address can be imported into SnapApps. Off until they switch it on.",
   },
 ];
 
 const promises = [
-  "GOD never reads or uses the contents of anyone's email",
-  "Delete your YourTal account and your mailbox is erased with it",
-  "Adults only: teen accounts do not get a mailbox",
-  "SpamBank adds nothing from your mail to what GOD counts",
+  "GOD never reads or uses what's in anyone's email",
+  "Delete the YourTal account and the mailbox goes with it",
+  "Adults only. Teen accounts don't get a mailbox",
+  "Nothing from anyone's mail is added to what GOD counts",
 ];
 ---
 
 <Base
   brand="spambank"
   ogImage="/og/spambank.png"
-  title="SpamBank: a free address that keeps your real inbox clean | GOD (Global Omni Data)"
-  description="SpamBank is one free email address per person, shared across SnapApps, YourTal and Free Tax Returns. Use it for sign-ups and newsletters; spam and bulk mail go to Junk on their own. GOD never reads or uses what is in your email."
+  title="SpamBank: spam stopped at the door | GOD (Global Omni Data)"
+  description="SpamBank gives every member a free address for sign-ups, and files spam and bulk mail away before it lands. Their real inbox stays clean, so they can say yes to your campaign. GOD never reads their mail."
 >
   <BrandHero
     brand="spambank"
-    title="A free address for sign-ups, so your real inbox stays clean"
-    lede="SpamBank gives each person one free email address, shared across SnapApps, YourTal and Free Tax Returns. Use it for sign-ups and newsletters. Spam and bulk mail goes to Junk on its own."
+    title="Spam stopped at the door"
+    lede="Every member gets a free SpamBank address to sign up with, and spam and bulk mail get filed away before they land. Their real inbox stays clean, which makes it a lot easier for them to say yes to you."
   >
-    <MailMock slot="visual" view="inbox" />
+    <Browser
+      slot="visual"
+      src={ytMail}
+      alt="The Mail screen in YourTal for the address geewizduck@yourtal.gaiada.com, showing the Spam folder: 4 bulk mails filed in the last 30 days and three obvious spam messages kept out of the inbox"
+      url="member.yourtal.gaiada.com/mail"
+      caption="Sample screen: SpamBank's mailbox inside YourTal"
+      natural
+      eager
+    />
   </BrandHero>
 
   <section class="sec" id="how">
     <div class="wrap split">
       <div data-reveal>
-        <p class="kicker">How it works</p>
-        <h2>Get it, use it, read it anywhere</h2>
+        <p class="kicker">How members use it</p>
+        <h2>One address they can hand out without wincing</h2>
         <p class="lede">
-          SpamBank lives inside the three GOD apps, so there is nothing separate to install. It has
-          its own site as well, at spambank.gaiada.com.
+          SpamBank lives inside the three apps, so there is nothing else to install. It also has its
+          own site, spambank.gaiada.com.
         </p>
         <div class="gap">
           <AddressCard />
@@ -113,7 +123,7 @@ const promises = [
         <p class="kicker" data-reveal>
           Filtered for you
         </p>
-        <h2 data-reveal>Spam goes to Junk. You stay in charge</h2>
+        <h2 data-reveal>The junk goes somewhere they never have to look</h2>
         <ul class="ledger biz" data-reveal="2">
           {filtered.map((x) => (
             <li>
@@ -131,10 +141,10 @@ const promises = [
       <div class="sec-head split">
         <div data-reveal>
           <p class="kicker">One mailbox</p>
-          <h2>The same mail in every GOD app</h2>
+          <h2>Same mail, whichever app they open</h2>
         </div>
         <p class="lede" data-reveal="2">
-          The three apps share one mailbox. Each app shows it in its own colours.
+          Each app dresses it in its own colours. Underneath, it's one mailbox.
         </p>
       </div>
       <div data-reveal>
@@ -154,10 +164,10 @@ const promises = [
   <section class="sec night" id="privacy">
     <div class="wrap split">
       <div data-reveal>
-        <p class="kicker">Privacy and safety</p>
-        <h2>Your mail is yours</h2>
+        <p class="kicker">Privacy</p>
+        <h2>Their mail is their business</h2>
         <p class="lede">
-          SpamBank exists to keep your inbox clean, not to learn from it. These are its rules.
+          SpamBank keeps an inbox clean and stops there. These are the rules it runs on.
         </p>
       </div>
       <ul class="ticks" data-reveal="2">
@@ -172,25 +182,25 @@ const promises = [
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <p class="kicker">Inside the group</p>
-        <h2>What SpamBank gives GOD: nothing from your mail</h2>
+        <h2>What SpamBank passes to GOD: nothing from anyone's mail</h2>
         <p class="lede">
-          SpamBank is a GOD brand, and it is the only one that adds nothing to GOD's picture of a
-          market.
+          It's the one brand that adds nothing to the picture. Its job is to keep members happy to hear
+          from you.
         </p>
       </div>
       <AddsStays
         name="SpamBank"
         adds={["Nothing from your mail"]}
         stays={[
-          "The contents of your email: GOD never reads or uses them",
-          "Your mailbox itself, which is erased when you delete your YourTal account",
+          "What's in their email. GOD never reads or uses it",
+          "The mailbox itself, erased when the YourTal account is deleted",
         ]}
-        addsNote="SpamBank keeps your real inbox clean. That is all it is for."
+        addsNote="It keeps the real inbox clean, and that's all it's for."
         staysNote="A ring marks what never leaves."
       />
       <p class="small note" data-reveal>
         <a class="go" href="/privacy/">
-          Our privacy standard
+          How we handle data
           <Icon name="arrow" />
         </a>
       </p>
@@ -201,11 +211,11 @@ const promises = [
     <div class="wrap">
       <div class="sec-head split">
         <div data-reveal>
-          <p class="kicker">Where to get it</p>
-          <h2>Open it in any of the three apps</h2>
+          <p class="kicker">Where it lives</p>
+          <h2>Inside all three apps</h2>
         </div>
         <p class="lede" data-reveal="2">
-          Pick an app below and look for Mail. They all open the same mailbox.
+          Members open Mail in whichever one they use. Same mailbox, every time.
         </p>
       </div>
       <ul class="where" data-reveal>
@@ -213,9 +223,9 @@ const promises = [
           return (
             <li data-brand={w.key}>
               <BrandMark brand={w.key} name={w.name} />
-              <a class="go" href={w.href} target="_blank" rel="noopener">
+              <a class="go" href={w.href} rel="noopener">
                 {w.host}
-                <span class="visually-hidden"> (opens {w.name}'s own site in a new tab)</span>
+                <span class="visually-hidden"> ({w.name}'s own site)</span>
                 <Icon name="external" />
               </a>
             </li>
@@ -225,16 +235,16 @@ const promises = [
       <div class="status-box" data-reveal>
         <span class={`status ${spambank.status.kind}`}>{spambank.status.label}</span>
         <p>
-          SpamBank works on Android and on the web, and an iPhone version is coming. The screens on
-          this page are drawings with sample mail, not real messages.
+          SpamBank works on Android and on the web, and the iPhone version is on its way. The mail on
+          this page is sample mail.
         </p>
       </div>
     </div>
   </section>
 
   <Cta
-    title="Ask about SpamBank"
-    lede="If you are a brand and want to know how SpamBank fits with the rest of GOD, or you want to be told when it opens, get in touch. We reply within two business days."
+    title="Reach people who aren't drowning in spam"
+    lede="Tell us who you want to reach and what you want them to do. We'll reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
     secondary={{ href: "/brands/", label: "See all our brands" }}
   />

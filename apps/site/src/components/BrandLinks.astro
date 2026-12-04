@@ -4,7 +4,7 @@ import { appsFor, brand, type BrandKey } from "../lib/brands";
 
 /**
  * The links every brand card carries: this site's page about the brand, and the brand's own site. The second opens
- * in a new tab, says so in its accessible name, and uses `rel="noopener"`. A feature with no site of its own
+ * in the same tab (owner, 2026-12-04), names the brand in its accessible name, and uses `rel="noopener"`. A feature with no site of its own
  * (SpamBank) lists the apps it can be used in instead. Addresses come from `lib/brands.ts`.
  */
 interface Props {
@@ -21,9 +21,9 @@ const apps = appsFor(b);
     <Icon name="arrow" />
   </a>
   {b.href && b.host && (
-    <a class="go" href={b.href} target="_blank" rel="noopener">
+    <a class="go" href={b.href} rel="noopener">
       Visit {b.host}
-      <span class="visually-hidden"> (opens {b.name}'s own site in a new tab)</span>
+      <span class="visually-hidden"> ({b.name}'s own site)</span>
       <Icon name="external" />
     </a>
   )}
@@ -32,9 +32,9 @@ const apps = appsFor(b);
   <p class="use-in">
     <span>Use it in</span>
     {apps.map((s) => (
-      <a class="go" href={s.href} target="_blank" rel="noopener">
+      <a class="go" href={s.href} rel="noopener">
         {s.host}
-        <span class="visually-hidden"> (opens {s.name}'s own site in a new tab)</span>
+        <span class="visually-hidden"> ({s.name}'s own site)</span>
         <Icon name="external" />
       </a>
     ))}
