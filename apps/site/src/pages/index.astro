@@ -145,47 +145,12 @@ const habits = [
       <span class="film-sound-off">Sound on</span>
       <span class="film-sound-on">Sound off</span>
     </button>
-    <a class="film-cue" href="#seven">
+    <a class="film-cue" href="#avatar">
       What we do
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
         <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
       </svg>
     </a>
-  </section>
-
-  <section class="sec seven numbered" id="seven" aria-labelledby="seven-h">
-    <SectionNo n={next()} />
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <h2 id="seven-h">Seven points</h2>
-        </div>
-        <p class="lede">What you get, start to finish. Start at the first and read down.</p>
-      </div>
-
-      <ol class="pts">
-        {POINTS.map((p) => (
-          <li class="pt">
-            <span class="no" aria-hidden="true">
-              {String(p.n).padStart(2, "0")}
-            </span>
-            <div class="what">
-              <h3>
-                <span class="visually-hidden">{p.n}. </span>
-                {p.title}
-              </h3>
-              <p>{p.text}</p>
-              {p.n === 4 && (
-                <a class="go" href={AVATAR_HREF}>
-                  More on the avatar
-                  <Icon name="arrow" />
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
   </section>
 
   <section class="sec night avatar numbered" id="avatar" aria-labelledby="avatar-h">
@@ -242,6 +207,41 @@ const habits = [
         </div>
         <CampaignFunnel />
       </div>
+    </div>
+  </section>
+
+  <section class="sec seven numbered" id="seven" aria-labelledby="seven-h">
+    <SectionNo n={next()} />
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2 id="seven-h">Seven points</h2>
+        </div>
+        <p class="lede">What you get, start to finish. Start at the first and read down.</p>
+      </div>
+
+      <ol class="pts">
+        {POINTS.map((p) => (
+          <li class="pt">
+            <span class="no" aria-hidden="true">
+              {String(p.n).padStart(2, "0")}
+            </span>
+            <div class="what">
+              <h3>
+                <span class="visually-hidden">{p.n}. </span>
+                {p.title}
+              </h3>
+              <p>{p.text}</p>
+              {p.n === 4 && (
+                <a class="go" href={AVATAR_HREF}>
+                  More on the avatar
+                  <Icon name="arrow" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 

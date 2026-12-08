@@ -4,8 +4,14 @@ import PageHero from "../components/PageHero.astro";
 import Promises from "../components/Promises.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import { NOTICE } from "../lib/notice";
+import { NOTICE, effectiveLabel, groupLabel, privacyEmail } from "../lib/notice";
 import HexMap from "../components/HexMap.astro";
+
+const email = privacyEmail();
+const effective = effectiveLabel();
+const group = groupLabel();
+// One string, so formatting cannot add spaces inside the brackets.
+const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>)`;
 
 const consent = [
   {
@@ -27,6 +33,17 @@ const consent = [
   {
     h: "Matched on a verified email, exactly",
     p: "Separate accounts are joined only when a verified email matches exactly. No guessing, no matching on names. Every merge is logged with its reason and can be undone.",
+  },
+];
+
+const governance = [
+  {
+    h: "Written agreements for staff",
+    p: "Each person who can open a profile signs a written confidentiality agreement first. The signed copies are kept in the company archive, apart from the apps.",
+  },
+  {
+    h: "A lawyer reads the notice",
+    p: "We commit to having a lawyer read the Group Privacy Notice before any brand sees a report.",
   },
 ];
 
@@ -67,8 +84,8 @@ const choices = [
   {
     h: "Read the notice",
     p: "The Group Privacy Notice is the document you accept at sign-up.",
-    href: "/privacy-notice/",
-    link: "About the Group Privacy Notice",
+    href: "#notice",
+    link: "Read the Group Privacy Notice below",
   },
 ];
 ---
@@ -86,6 +103,9 @@ const choices = [
     <a class="btn btn-primary" href="#security">
       Who can look
       <Icon name="arrow" />
+    </a>
+    <a class="btn btn-line" href="#notice">
+      Group Privacy Notice
     </a>
     <a class="btn btn-line" href="/how-it-works/">
       How data moves
@@ -182,7 +202,24 @@ const choices = [
     </div>
   </section>
 
-  <section class="sec tint" id="choices">
+  <section class="sec tint" id="governance">
+    <div class="wrap split">
+      <div>
+        <h2>Written down, so you can check</h2>
+        <p class="lede">One set of rules for every app, and these are the parts you can hold us to.</p>
+      </div>
+      <ul class="ledger">
+        {governance.map((x) => (
+          <li data-reveal>
+            <span>{x.h}</span>
+            <span>{x.p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="choices">
     <div class="wrap">
       <div class="sec-head">
         <h2>Members can leave, and take their data with them</h2>
@@ -210,11 +247,163 @@ const choices = [
     </div>
   </section>
 
+  <section class="sec tint" id="notice" aria-labelledby="notice-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="notice-h">GOD Group Privacy Notice</h2>
+        <p class="lede">
+          How the GOD group combines what you do in our apps, and what that means for you. This is
+          the notice members accept at sign-up.
+        </p>
+      </div>
+      <article class="notice">
+        <section id="who-we-are">
+          <h2>Who we are</h2>
+          <p>
+            YourTal, SnapApps and Free Tax Returns are brands of {group}. In this notice "we" means
+            the GOD group. You must be 18 or over to use these apps.
+          </p>
+        </section>
+
+        <section id="what-this-covers">
+          <h2>What this notice covers</h2>
+          <p>
+            It explains how the GOD group combines what you do in our apps into one profile, and how
+            we use that profile to give businesses insight about their markets. Each app's own
+            privacy policy still explains how that app runs your account.
+          </p>
+        </section>
+
+        <section id="what-we-combine">
+          <h2>What we combine</h2>
+          <p>
+            If you use more than one of our apps, we connect your accounts into one profile. We
+            combine:
+          </p>
+          <ul>
+            <li>
+              from YourTal: your age group, the area you chose, the interests you chose, the
+              campaigns you watch and save, and the points and vouchers you earn and use;
+            </li>
+            <li>
+              from SnapApps: what you buy and where, read from the receipts you scan (the shop, its
+              address, the date, the amount and the type of purchase);
+            </li>
+            <li>
+              from Free Tax Returns: your postcode, occupation, income range and the status of your
+              return.
+            </li>
+          </ul>
+          <p>
+            We never combine your name, email address, phone number, passwords, tax file number,
+            bank details, identity documents, receipt images or the detail of your tax return into
+            this profile.
+          </p>
+        </section>
+
+        <section id="location">
+          <h2>Where the location comes from</h2>
+          <p>
+            We know where a shop is from the address on your receipt. We do not track your phone's
+            location for this.
+          </p>
+        </section>
+
+        <section id="what-we-work-out">
+          <h2>What we work out</h2>
+          <p>
+            From your combined profile we work out your likely home and activity areas, your
+            interests, your spending pattern by category, and which shops and brands you return to.
+            We use this to describe groups of people. We do not use it to make decisions about you
+            that have legal or similarly significant effects.
+          </p>
+        </section>
+
+        <section id="what-businesses-receive">
+          <h2>What businesses receive</h2>
+          <p>
+            Businesses receive reports about groups of people, for example "38% of this café's
+            customers live within these six suburbs and 61% are aged 25 to 44". A business never
+            receives your profile, your name or any detail that identifies you. Groups smaller than
+            10 people are never shown to a business. We do not sell lists of people.
+          </p>
+        </section>
+
+        <section id="sensitive-purchases">
+          <h2>Health and other sensitive purchases</h2>
+          <p>
+            Purchases that may reveal your health, religion, sexuality or financial difficulty are
+            never used to build a profile of you. They are only counted in large groups.
+          </p>
+        </section>
+
+        <section id="who-can-see">
+          <h2>Who can see your profile</h2>
+          <p>
+            A small number of GOD staff, each of whom has signed a written confidentiality
+            agreement, can open a profile to check that our processing is correct. Profiles carry a
+            code instead of your name. Every time a profile is opened, the reason is recorded.
+          </p>
+        </section>
+
+        <section id="where-kept">
+          <h2>Where your data is kept</h2>
+          <p>
+            On servers in Indonesia, run by our hosting provider, Hostinger. This means your data is
+            sent outside Australia to be stored. We protect it with access controls, encryption in
+            transit, passkey sign-in for staff, and audit logs. If we move it to another country, we
+            will update this notice and ask you to accept it again.
+          </p>
+        </section>
+
+        <section id="how-long">
+          <h2>How long we keep it</h2>
+          <p>
+            Detailed activity is kept for 24 months. Group totals, which do not identify anyone, may
+            be kept longer. If you delete your account in any of our apps, your data is removed from
+            the combined profile within {NOTICE.deletionWindow}.
+          </p>
+        </section>
+
+        <section id="your-choices">
+          <h2>Your choices</h2>
+          <p>
+            You can ask to see the data we hold about you, ask us to correct it, or delete your
+            account in any app. To stop your data being combined without deleting your account, ask
+            us through the app's account deletion or request form, or
+            <a href={`mailto:${email}`}>contact us</a>.
+          </p>
+        </section>
+
+        <section id="complaints">
+          <h2>Complaints</h2>
+          <p>
+            Contact our privacy officer at <a href={`mailto:${email}`}>{email}</a>. We reply within
+            30 days. If you are not satisfied, you can complain to the Office of the Australian
+            Information Commissioner <Fragment set:html={oaic} />.
+          </p>
+        </section>
+
+        <section id="changes">
+          <h2>Changes</h2>
+          <p>
+            If we change this notice in a way that affects you, we will ask you to accept the new
+            version the next time you sign in.
+          </p>
+          <p>
+            Version 1.1 (27 November 2026) corrects where your data is kept: Indonesia, not
+            Australia as version 1.0 said. Nothing else changed.
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+
   <Cta
     title="Privacy question holding you up?"
     lede="Ask it. A person reads every message, and we reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/privacy-notice/", label: "Group Privacy Notice" }}
+    secondary={{ href: "#notice", label: "Group Privacy Notice" }}
   />
 </Base>
 
@@ -234,5 +423,38 @@ const choices = [
     margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
+  }
+
+  .notice {
+    max-width: 44rem;
+    display: grid;
+    gap: 40px;
+  }
+  .notice h2 {
+    margin-bottom: 12px;
+  }
+  .notice p {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .notice p + p,
+  .notice p + ul,
+  .notice ul + p {
+    margin-top: 16px;
+  }
+  .notice ul {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 10px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .notice a {
+    color: var(--indigo-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .notice section[id] {
+    scroll-margin-top: 96px;
   }
 </style>
