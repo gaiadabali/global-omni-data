@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { appsFor, brand, type BrandKey } from "../lib/brands";
+
+/**
+ * The links every brand card carries: this site's page about the brand, and the brand's own site. The second opens
+ * in the same tab (owner, 2026-12-04), names the brand in its accessible name, and uses `rel="noopener"`. A feature with no site of its own
+ * (SpamBank) lists the apps it can be used in instead. Addresses come from `lib/brands.ts`.
+ */
+interface Props {
+  brand: BrandKey;
+}
+
+const b = brand(Astro.props.brand);
+const apps = appsFor(b);
+---
+
+<div class="row brand-links">
+  <a class="go" href={b.page}>
+    About {b.name}
+    <Icon name="arrow" />
+  </a>
+  {b.href && b.host && (
+    <a class="go" href={b.href} rel="noopener">
+      Visit {b.host}
+      <span class="visually-hidden"> ({b.name}'s own site)</span>
+      <Icon name="external" />
+    </a>
+  )}
+</div>
+{apps.length > 0 && (
+  <p class="use-in">
+    <span>Use it in</span>
+    {apps.map((s) => (
+      <a class="go" href={s.href} rel="noopener">
+        {s.host}
+        <span class="visually-hidden"> ({s.name}'s own site)</span>
+        <Icon name="external" />
+      </a>
+    ))}
+  </p>
+)}

@@ -1,0 +1,313 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
+import AddsStays from "../../components/AddsStays.astro";
+import Phone from "../../components/Phone.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+import { brand, sitesFor } from "../../lib/brands";
+import saHow from "../../assets/screens/snapapp-how.webp";
+import saFeatures from "../../assets/screens/snapapp-features.webp";
+import saPricing from "../../assets/screens/snapapp-pricing.webp";
+import Docket from "../../components/Docket.astro";
+
+const snapapp = brand("snapapp");
+const [site] = sitesFor(snapapp);
+const steps = [
+  {
+    h: "Snap it",
+    p: "The camera finds the edges of the paper. The photo is kept exactly as taken, and waits in a queue if there's no signal.",
+  },
+  {
+    h: "Every line read",
+    p: "Item, price and GST flag on each line, with GST-free split from taxable to the cent.",
+  },
+  {
+    h: "Filed",
+    p: "Into a category, against the budget, searchable for later. Out as a CSV whenever the accountant asks.",
+  },
+];
+
+const checks = [
+  "Marked as a tax invoice",
+  "The ABN passes its checksum",
+  "GST equals one eleventh of the taxable lines",
+  "The lines add up to the total",
+  "At $1,000 or more, the buyer is identified",
+];
+
+const after = [
+  {
+    h: "Categories",
+    p: "A month of spending sorts itself.",
+  },
+  { h: "Search", p: "By shop, category or amount. Goodbye, shoebox." },
+  { h: "Budgets", p: "What's left this month, and what's safe to spend today." },
+  { h: "Savings goals", p: "A goal that moves every time they spend." },
+  {
+    h: "Subscriptions",
+    p: "Recurring charges get spotted, including the streaming service nobody watches.",
+  },
+  { h: "Household sharing", p: "One space for everyone under the roof." },
+  { h: "CSV export", p: "Their data, out whenever they want it." },
+  {
+    h: "Works offline",
+    p: "Snap in a dead spot. It uploads when the bars come back.",
+  },
+];
+
+const price = [
+  { k: "To start", v: "10 free scans. No card." },
+  { k: "After that", v: "10 cents a scan, GST included." },
+  { k: "Packs", v: "50 credits for $5, 100 for $10, 250 for $25." },
+  { k: "Credits", v: "Never expire. No subscription." },
+  { k: "A bad read", v: "Costs nothing. The credit comes back." },
+];
+
+const deductions = [
+  "A receipt filed in a work category counts toward deductions.",
+  "On a mixed docket, people tick just the line that was for work.",
+  "The file goes to Free Tax Returns through the YourTal sign-in, with no shop names and no images.",
+  "In Free Tax Returns each line is checked and added by hand. Nothing goes in on its own.",
+];
+---
+
+<Base
+  brand="snapapp"
+  title="SnapApps: receipts read line by line | GOD (Global Omni Data)"
+  description="SnapApps reads every line of a receipt, tracks spending and keeps a true copy for five years. For you, it shows which suburbs your customers shop in and what they buy, in groups."
+  ogImage="/og/snapapp.png"
+>
+  <BrandHero
+    brand="snapapp"
+    title="Receipts, read line by line"
+    lede="People photograph a docket and SnapApps reads every line, tracks their spending and keeps a true copy for five years. They get a tidy budget and an easy tax time. You see which suburbs your customers shop in and what they buy, counted in groups."
+  >
+    <Mockup slot="visual" tool="snapapps" eager />
+  </BrandHero>
+
+  <section class="sec" id="how">
+    <div class="wrap split flip">
+      <div class="vis" data-reveal>
+        <Phone
+          src={saHow}
+          alt="A paper receipt from a roadhouse beside the SnapApps record of it: a $32.20 total marked as a valid tax invoice, $16.80 GST-free and $15.40 taxable, with six lines read"
+        />
+      </div>
+      <div>
+        <h2 data-reveal>From docket to budget in one photo</h2>
+        <ol class="steps" data-reveal="2">
+          {steps.map((s) => (
+            <li>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night" id="checks">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>Five checks before a receipt counts as a tax invoice</h2>
+        <p class="lede">
+          When a check fails, SnapApps suggests a fix. When it can't read a figure it leaves a
+          blank, because a confident wrong number is worse.
+        </p>
+      </div>
+      <ul class="ticks" data-reveal="2">
+        {checks.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="after">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div data-reveal>
+          <h2>Where the money went, without the spreadsheet</h2>
+        </div>
+        <p class="lede" data-reveal="2">
+          A receipt in a drawer is useless. These are the bits that make it worth snapping, and the
+          reason people keep the app.
+        </p>
+      </div>
+      <div class="split after">
+        <ul class="feats two" data-reveal>
+          {after.map((a) => (
+            <li>
+              <h3>{a.h}</h3>
+              <p>{a.p}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="vis" data-reveal="2">
+          <Phone
+            src={saFeatures}
+            alt="The SnapApps features page: “Snap the docket. The paperwork's done.”, with buttons to get the app"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="copy">
+    <div class="wrap split">
+      <div class="vis docket-vis" data-reveal>
+        <Docket />
+      </div>
+      <div>
+        <h2 data-reveal>The original stays the original</h2>
+        <ul class="ledger tight" data-reveal="2">
+          <li>
+            <span>Kept for five years</span>
+            <span>
+              Stored byte for byte. Corrections sit beside the original and never overwrite it.
+            </span>
+          </li>
+          <li>
+            <span>Location removed</span>
+            <span>
+              GPS is stripped from the photo. The shop's suburb comes off the receipt itself.
+            </span>
+          </li>
+          <li>
+            <span>Card numbers shortened</span>
+            <span>Only the last four digits are kept.</span>
+          </li>
+          <li>
+            <span>Not for sale</span>
+            <span>Receipts aren't sold, and SnapApps doesn't use them for advertising.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap split flip">
+      <div class="vis" data-reveal>
+        <Phone
+          src={saPricing}
+          alt="The SnapApps pricing page: “Pay for scans, not subscriptions”, with 10 free scans to start and 10 cents a scan after that"
+        />
+      </div>
+      <div>
+        <h2 data-reveal>Ten cents a scan, and that's the whole price list</h2>
+        <ul class="ledger tight" data-reveal="2">
+          {price.map((x) => (
+            <li>
+              <span>{x.k}</span>
+              <span>{x.v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="deductions">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>Tax time, already half done</h2>
+        <p class="lede">
+          Work receipts go across to Free Tax Returns, our sister brand. Australia only, and
+          personal spaces only.
+        </p>
+        <p class="stack">
+          <a class="go" href="/tools/free-tax-returns/">
+            About Free Tax Returns
+            <Icon name="arrow" />
+          </a>
+        </p>
+      </div>
+      <ul class="ticks" data-reveal="2">
+        {deductions.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="gives">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>What SnapApps passes to GOD, and what it keeps</h2>
+        <p class="lede">
+          People accept the group privacy notice first, and after that you only ever see counts.
+        </p>
+      </div>
+      <AddsStays
+        name="SnapApps"
+        adds={[
+          "Where people shop, by the suburb and postcode printed on the receipt",
+          "What they buy, by category",
+          "Spending, in bands",
+        ]}
+        stays={[
+          "Receipt images, which are never copied to GOD",
+          "Your phone's location. Photo GPS is stripped",
+          "Full card numbers. Only the last four digits are kept",
+        ]}
+      />
+      <p class="small note" data-reveal>
+        SnapApps runs on iPhone, Android and the web.
+        <a class="go" href="/trust-and-privacy/">
+          How we handle data
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="Want to know where your customers really shop?"
+    lede="SnapApps reads the suburb off every receipt. Tell us your category and your area, and we'll show you what that picture looks like."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={site ? { href: site.href, label: `See ${site.host}` } : undefined}
+  />
+</Base>
+
+<style>
+  .vis {
+    display: grid;
+    justify-items: center;
+    padding: 40px 24px;
+    border-radius: 28px;
+    background: var(--raised);
+    min-width: 0;
+  }
+  .after {
+    align-items: start;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .tight {
+    margin-top: 24px;
+  }
+  .tight > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 0;
+  }
+  .note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 40px;
+    max-width: 46rem;
+  }
+  @media (max-width: 960px) {
+    .vis {
+      padding: 32px 16px;
+    }
+    .after {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

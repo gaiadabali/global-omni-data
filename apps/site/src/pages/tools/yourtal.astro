@@ -1,0 +1,415 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
+import AddsStays from "../../components/AddsStays.astro";
+import LibraryTender from "../../components/LibraryTender.astro";
+import EntryForm from "../../components/EntryForm.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+
+/**
+ * YourTal, written for the business. Points 5, 6 and 7 of the home page land on #paid, #library and #freebies here
+ * (lib/offers.ts; offers.test.ts checks the ids exist).
+ */
+const channels = [
+  "Video in YourTal",
+  "Online",
+  "TV",
+  "Radio",
+  "Print",
+  "Direct mail",
+  "Text",
+  "Sampling",
+  "Events",
+];
+
+const basket = [
+  "Cash",
+  "GOD points",
+  "Your own loyalty points",
+  "Discount coupons",
+  "Freebies",
+  "Prizes",
+  "Competition entries",
+  "Instant gifts",
+];
+
+const members = [
+  {
+    k: "Cash they can take out",
+    v: "The cash part of a reward is theirs to cash out. At partner outlets each wallet dollar can stretch to be worth up to $2.",
+  },
+  {
+    k: "A wallet that does things",
+    v: "Prizes sit in a vault. Vouchers can be traded, sold, gifted to another member or put up in a three-day charity auction where the winner pays the charity directly.",
+  },
+  {
+    k: "Terms before they press play",
+    v: "Length, data cost, reward and scoring rule are shown up front and never change once someone starts.",
+  },
+  {
+    k: "Nothing taken back",
+    v: "Points don't expire, and missing a day never costs any. Streak bonuses land on day 3 and day 7, under a daily earning cap.",
+  },
+  {
+    k: "No audience to perform for",
+    v: "No public profiles, comments or follower counts. You can even watch without an account, though that earns nothing.",
+  },
+];
+
+const run = [
+  {
+    k: "Guaranteed participation",
+    v: "Or you don't pay. Guaranteed attention for your brand, too: people have to watch to answer.",
+  },
+  {
+    k: "Rewards that outlast the cash",
+    v: "You deposit the cash part and get back whatever isn't spent. Coupons, freebies and prizes keep going after the cash runs dry, and because the cash is limited, members learn to turn up early.",
+  },
+  {
+    k: "Build it",
+    v: "Upload the video, write the questions, set the reward. Add an accuracy bonus if you like, capped at 40% of the reward.",
+  },
+  {
+    k: "Budget it",
+    v: "A total and a daily limit. Alerts at 50, 80 and 100%, and a proper tax invoice for every bill.",
+  },
+  {
+    k: "Aim it",
+    v: "By interest and by district, from a region down to a postcode.",
+  },
+  {
+    k: "Get checked",
+    v: "We verify the business first and a person reviews every campaign before it goes live.",
+  },
+  {
+    k: "Share the keys",
+    v: "Roles for Owner, Admin, Marketer, Merchandiser, Finance and Analyst, so the intern can't blow the budget.",
+  },
+];
+---
+
+<Base
+  brand="yourtal"
+  title="YourTal: people paid to take part in your campaign | GOD (Global Omni Data)"
+  description="YourTal pays people to watch, answer, try and enter, on every channel, under an anonymous avatar. You pay for participation, guaranteed, and pick who takes part."
+  ogImage="/og/yourtal.png"
+>
+  <BrandHero
+    brand="yourtal"
+    title="People paid to take part in your campaign"
+    lede="YourTal is where members get paid for their attention: cash, points, coupons, freebies, prizes and instant gifts. You pick who takes part, they do it under their avatar, and you pay for the ones who actually did."
+  >
+    <Mockup slot="visual" tool="yourtal" eager />
+  </BrandHero>
+
+  <section class="sec" id="paid" aria-labelledby="paid-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2 id="paid-h">Paid participation, on every channel</h2>
+        </div>
+        <p class="lede">
+          Watching the ad, answering three questions about it, trying the sample, turning up to the
+          event: that's participation, and that's what you pay for. Guaranteed participation or you
+          don't pay.
+        </p>
+      </div>
+      <div class="paid">
+        <div>
+          <h3 class="sub">Where it runs</h3>
+          <ul class="chan">
+            {channels.map((c) => (
+              <li>
+                <span class="dot" aria-hidden="true" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">What goes in the basket</h3>
+          <ul class="basket">
+            {basket.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+          <p class="small">
+            Mix them however you like. Points-only loyalty had a good run; people want something
+            they can spend.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="library" aria-labelledby="library-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="library-h">The discount library and the tender</h2>
+        <p class="lede">
+          Members search the library for coupons on whatever they're about to buy. If you sell it,
+          your coupon is sitting there at exactly the right moment.
+        </p>
+        <p>
+          The tender flips it around. A member posts the big purchase, a fridge, a set of tyres, a
+          holiday, and businesses bid for it. You see what they want and when they want it, and you
+          answer with a price. Nobody has to sit through a sales pitch.
+        </p>
+      </div>
+      <LibraryTender />
+    </div>
+  </section>
+
+  <section class="sec" id="freebies" aria-labelledby="freebies-h">
+    <div class="wrap split flip">
+      <div>
+        <h2 id="freebies-h">Freebies and competitions that fill themselves in</h2>
+        <p class="lede">
+          Every entry form arrives filled in with the avatar's name, email address, phone number and
+          P.O. Box. One tap and they're in.
+        </p>
+        <p>
+          You get complete entries and a winner you can actually reach. Your customers don't have to
+          type their life story into a form for the twentieth time this year, or hand over their
+          real address to win a hamper.
+        </p>
+      </div>
+      <EntryForm />
+    </div>
+  </section>
+
+  <section class="sec night" id="members" aria-labelledby="members-h">
+    <div class="wrap split top">
+      <div>
+        <h2 id="members-h">They come back because it pays, and nobody plays tricks</h2>
+        <p class="lede">
+          A loyal crowd is only worth paying for if they keep turning up. This is what keeps them.
+        </p>
+      </div>
+      <ul class="ledger night-ledger">
+        {members.map((m) => (
+          <li>
+            <span>{m.k}</span>
+            <span>{m.v}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="run-h">The fine print, minus the fine print</h2>
+      </div>
+      <dl class="run">
+        {run.map((x) => (
+          <div>
+            <dt>{x.k}</dt>
+            <dd>{x.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="gives" aria-labelledby="gives-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gives-h">What YourTal passes to GOD, and what it keeps</h2>
+        <p class="lede">
+          Members must be 18 or over, and they accept the group privacy notice when they sign up.
+          Until they do, nothing moves, and even then you only see counts.
+        </p>
+      </div>
+      <AddsStays
+        name="YourTal"
+        adds={[
+          "Declared interests",
+          "Area, by postcode only",
+          "What people choose to watch, and whether they finish it",
+        ]}
+        stays={[
+          "Passwords and sign-in secrets",
+          "Anything finer than a postcode",
+          "Anything that would name a member to a business",
+        ]}
+        addsNote="“My area” and the other optional settings stay optional."
+        staysNote="A ring marks what never leaves."
+      />
+      <p class="small note">
+        <a class="go" href="/trust-and-privacy/">
+          How we handle data
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="Put your brand in front of people who'll finish the job"
+    lede="Tell us who you want and what you want them to do. Guaranteed participation or you don't pay. We'll reply within two business days."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={{ href: "/tools/", label: "All four tools" }}
+  />
+</Base>
+
+<style>
+  .paid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+  }
+  .sub {
+    margin-bottom: 16px;
+    font-family: var(--f-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .chan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .chan li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+    padding: 18px 16px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .chan li {
+    background: var(--yourtal-soft);
+  }
+  .chan .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--b-charcoal);
+    box-shadow: 0 0 0 3px var(--yourtal-fill);
+  }
+  .basket {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    list-style: none;
+  }
+  .basket li {
+    padding: 8px 14px;
+    border: 1px solid var(--b-charcoal);
+    border-radius: 999px;
+    font-weight: 560;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+  .basket li:first-child {
+    background: var(--yourtal-fill);
+    border-color: var(--yourtal-fill);
+    color: var(--yourtal-on-fill);
+  }
+  #library p:not(.lede):not(.kicker),
+  #freebies p:not(.lede):not(.kicker) {
+    max-width: 34rem;
+    color: var(--ink-2);
+  }
+  #library .lede,
+  #freebies .lede {
+    margin-bottom: 16px;
+  }
+  .top {
+    align-items: start;
+  }
+  .night-ledger {
+    border-color: var(--night-line);
+  }
+  .night-ledger > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    border-color: var(--night-line);
+  }
+  .night-ledger > li > :first-child {
+    color: var(--night-ink);
+  }
+  .night-ledger > li > :last-child {
+    color: var(--night-ink-2);
+  }
+  .run {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 48px;
+    margin: 0;
+  }
+  .run > div {
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+  .run > div:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 12px 48px;
+    align-items: baseline;
+    padding: 28px 0 40px;
+    border-top: 2px solid var(--ink);
+  }
+  .run > div:first-child dt {
+    font-family: var(--f-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .run > div:first-child dd {
+    font-size: 1.125rem;
+    max-width: 32rem;
+  }
+  dt {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .note {
+    margin-top: 40px;
+  }
+  @media (max-width: 960px) {
+    .paid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    .run {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .chan {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .chan li {
+      font-size: 1.0625rem;
+      padding: 14px 12px;
+    }
+    .run {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .run > div:first-child {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

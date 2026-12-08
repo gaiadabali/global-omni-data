@@ -1,0 +1,376 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import DotField from "../components/DotField.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.astro";
+import { NOTICE } from "../lib/notice";
+import GroupDiagram from "../components/GroupDiagram.astro";
+
+const stages = [
+  {
+    h: "Someone uses one of the apps",
+    p: "They watch a video in YourTal, snap a receipt in SnapApps or work through their deductions in Free Tax Returns. The app does its job. GOD doesn't lodge returns or read receipts; the brands do.",
+    stop: "Nothing has reached GOD yet.",
+  },
+  {
+    h: "They say yes to the group notice",
+    p: "All three apps show the same GOD Group Privacy Notice, with a tick box at sign-up. Older accounts see it at their next sign-in. Members must be 18 or over.",
+    stop: "No yes, no data.",
+  },
+  {
+    h: "Their apps join into one profile",
+    p: "“Sign in with YourTal” works in all three. Separate accounts are matched only on a verified email that matches exactly, never on a name or a guess. Every merge is logged with its reason and can be undone.",
+    stop: "A second app fills in the profile. It never counts anyone twice.",
+  },
+  {
+    h: "We count, through one gate",
+    p: "Any number that can reach you goes through the same threshold check. Groups are cut by suburb, occupation and income bracket. Maps go from Australia to state to region to suburb-sized areas, and stop.",
+    stop: "A group under 10 shows as “&#8288;&lt;10”. Sensitive-category figures need 20.",
+  },
+  {
+    h: "You get the result",
+    p: "Totals and shares for groups: where your customers live and shop, who they are, what else they buy and how they did on your campaign. Reports and PDFs print “⁠<10” for any small group, whoever asks.",
+    stop: "No real names, emails, phone numbers, device IDs or lists.",
+  },
+];
+
+const copied = [
+  "Only the fields GOD needs, chosen app by app",
+  "Only for people who said yes to the notice",
+  "Rows of data, never files",
+];
+
+const never = [
+  "Passwords and secrets",
+  "Tax file numbers",
+  "Bank details",
+  "Identity documents",
+  "The lines of a tax return",
+  "Receipt images",
+];
+
+const deleting = [
+  {
+    h: "They delete in any app",
+    p: "YourTal, SnapApps and Free Tax Returns all have export and delete built in.",
+  },
+  {
+    h: `GOD follows within ${NOTICE.deletionWindow}`,
+    p: `The deletion flows through, and GOD drops them from the shared profile within ${NOTICE.deletionWindow}.`,
+  },
+  {
+    h: "Your numbers carry on without them",
+    p: "You only ever had groups, so nothing you hold points back to them.",
+  },
+];
+---
+
+<Base
+  title="How it works: access to millions of Australians, anonymously | GOD (Global Omni Data)"
+  description="Reach millions of Australians without ever knowing who they are. Members take part under an avatar, you pay for the ones who do, and results come back in groups. Here is how it works, step by step."
+  ogImage="/og/how-it-works.png"
+>
+  <PageHero
+    title="Access to millions of Australians, anonymously."
+    lede="You reach people through their avatars, not their names. They choose to take part, you pay for the ones who do, and the results come back in groups. Here is what happens to their data on the way, and what gets stopped at each step."
+    crumbs={[{ href: "/", label: "Home" }, { label: "How it works" }]}
+  >
+    <a class="btn btn-primary" href="#journey">
+      The five steps
+      <Icon name="arrow" />
+    </a>
+    <a class="btn btn-line" href="/trust-and-privacy/">
+      Our privacy rules
+    </a>
+  </PageHero>
+
+  <section class="sec" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2 id="fit-h">How the pieces fit</h2>
+        </div>
+        <p class="lede">
+          Four apps each add one thing to a member's profile. GOD holds that profile behind their
+          avatar. Your campaign reaches the avatar, and the results come back in groups.
+        </p>
+      </div>
+      <GroupDiagram />
+    </div>
+  </section>
+
+  <section class="sec tint" id="journey">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2>It gets narrower at every step</h2>
+        </div>
+        <p class="lede">
+          Data only moves one way, and each step lets less through. By the time it reaches you it's
+          a pattern, not a person.
+        </p>
+      </div>
+      <ol class="stages">
+        {stages.map((s) => (
+          <li data-reveal>
+            <span class="node" aria-hidden="true" />
+            <div class="body">
+              <div>
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </div>
+              <p class="stop">
+                <Icon name="ring" />
+                <span set:html={s.stop} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec night counting" id="counting">
+    <div class="wrap split">
+      <div>
+        <h2>Counted in groups, never listed</h2>
+        <p class="lede">
+          Each dot is a group of people counted together. The ring is a group too small to show, so
+          you see “&#8288;&lt;10”.
+        </p>
+        <ul class="ticks">
+          <li>Under 10 people shows as “&#8288;&lt;10”.</li>
+          <li>Sensitive-category figures need 20, otherwise they show as “&#8288;&lt;20”.</li>
+          <li>
+            Pharmacy and medical merchant categories are flagged sensitive and appear only in
+            aggregates, at the higher threshold.
+          </li>
+          <li>Maps stop at suburb-sized areas, about 2 km across. There is no street level.</li>
+          <li>Merchants may appear as dots because they are businesses, not people.</li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal>
+        <DotField />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="source">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2>Some of it never leaves the app</h2>
+        </div>
+        <p class="lede">
+          GOD doesn't copy an app wholesale and tidy up later. Each app hands over the few fields
+          GOD needs, and the sensitive ones stay put.
+        </p>
+      </div>
+      <div class="two-col">
+        <div class="card" data-reveal="1">
+          <h3>What GOD copies</h3>
+          <ul class="ticks">
+            {copied.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+          <p class="small free">
+            From Free Tax Returns, that means occupation, income bracket and return status. The tax
+            file number stays in Free Tax Returns, because the law allows it to be used for tax
+            only.
+          </p>
+        </div>
+        <div class="card" data-reveal="2">
+          <h3>What is never copied</h3>
+          <ul class="ticks rings">
+            {never.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+          <p class="small free">
+            SnapApps reads the receipt and keeps the image. GOD gets the shop’s suburb and what was
+            bought, not the picture.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="deleting">
+    <div class="wrap split">
+      <div>
+        <h2>Delete once, gone everywhere</h2>
+        <p class="lede">
+          When someone deletes their account in any of the three apps, GOD drops them within{" "}
+          {NOTICE.deletionWindow}. They don't have to ask us separately.
+        </p>
+      </div>
+      <ol class="steps">
+        {deleting.map((d, i) => (
+          <li data-reveal={String(i + 1)}>
+            <h3>{d.h}</h3>
+            <p>{d.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="public-site">
+    <div class="wrap split flip">
+      <div class="stack">
+        <h2>This website knows nothing about you</h2>
+        <p class="lede">
+          god.gaiada.com is a static site with no line to any data. It couldn't read a profile if it
+          tried.
+        </p>
+      </div>
+      <ul class="ticks rings facts">
+        <li>No analytics and no tag managers</li>
+        <li>No third-party scripts</li>
+        <li>Fonts served from this site</li>
+        <li>No access to any GOD data</li>
+      </ul>
+    </div>
+  </section>
+
+  <Cta
+    title="Ask how it would work for you"
+    lede="Tell us who you sell to and what you'd like to know or have people do. We'll reply within two business days."
+    secondary={{ href: "/trust-and-privacy/", label: "Our privacy rules" }}
+  />
+</Base>
+
+<style>
+  .stages {
+    list-style: none;
+    display: grid;
+  }
+  .stages > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 0 28px;
+    padding-bottom: 56px;
+    counter-increment: stage;
+  }
+  .stages > li:last-child {
+    padding-bottom: 0;
+  }
+  .stages > li::after {
+    content: "";
+    position: absolute;
+    left: 19.5px;
+    top: 48px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line-2);
+  }
+  .stages > li:last-child::after {
+    display: none;
+  }
+  .node {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: var(--paper);
+    font-family: var(--f-mono);
+    font-size: 0.875rem;
+    color: var(--indigo-ink);
+  }
+  .node::before {
+    content: counter(stage);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 20px 48px;
+    align-items: start;
+  }
+  .body h3 {
+    margin-bottom: 10px;
+    font-family: var(--f-display);
+    font-weight: 420;
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    line-height: 1.15;
+  }
+  .body p {
+    color: var(--ink-2);
+  }
+  .body .stop {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px dashed var(--line-2);
+    border-radius: var(--r-md);
+    background: var(--paper);
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+  .stop :global(.ic) {
+    margin-top: 4px;
+    color: var(--ring);
+  }
+  @media (max-width: 960px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stages > li {
+      gap: 0 16px;
+      padding-bottom: 40px;
+    }
+  }
+
+  .counting .lede {
+    margin: 20px 0 28px;
+  }
+  .panel {
+    padding: 32px;
+    border: 1px solid var(--night-line);
+    border-radius: var(--r-lg);
+    background: var(--card);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .two-col h3 {
+    margin-bottom: 20px;
+  }
+  .free {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .two-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  #deleting .steps {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts {
+    padding: 8px 0;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts li {
+    padding: 18px 0 18px 28px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .facts li::before {
+    top: 1.55em;
+  }
+</style>

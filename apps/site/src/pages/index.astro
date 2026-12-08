@@ -1,0 +1,746 @@
+---
+import Base from "../layouts/Base.astro";
+import AvatarCard from "../components/AvatarCard.astro";
+import CampaignFunnel from "../components/CampaignFunnel.astro";
+import BrandMark from "../components/BrandMark.astro";
+import Standards from "../components/Standards.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.astro";
+import SectionNo from "../components/SectionNo.astro";
+import { BRANDS } from "../lib/brands";
+import { AVATAR_HREF, POINTS } from "../lib/offers";
+
+/**
+ * The home page: what used to be the home page, then the old About page's sections, each kept as its own section.
+ * "You" is the business; the public are "people" or "your customers".
+ *
+ * Every section wears a numbered review badge (lib/flags.ts, SECTION_NUMBERS) so the owner can curate the page by
+ * number. Sections that came from About say "n · from About". The numbers come from one counter, in page order, so
+ * they can never drift when a section moves. HOME-SECTIONS.md lists them.
+ *
+ * The seven points are the points themselves: no tool name, link, colour or hover is attached (lib/offers.ts).
+ */
+let sectionNo = 0;
+const next = () => ++sectionNo;
+
+const steps = [
+  {
+    h: "Brief us",
+    p: "Who you sell to, where, and what you want them to do. A paragraph is plenty.",
+  },
+  {
+    h: "Pick the people",
+    p: "By interest and by district, down to the postcode. Occupation and spending sharpen the pick as profiles fill out.",
+  },
+  {
+    h: "Fill the basket",
+    p: "Cash, GOD points, your own loyalty points, coupons, freebies, prizes, competition entries and instant gifts. You put in the cash part; whatever isn't spent comes back.",
+  },
+  { h: "We check it", p: "A person reviews every campaign before it goes live." },
+  { h: "They take part", p: "You pay for the ones who did it. Nobody else." },
+];
+
+const reports = [
+  { k: "Per campaign", v: "Completion, accuracy, recall and redemptions." },
+  { k: "Per brand", v: "The same numbers across all your campaigns." },
+  { k: "Per question", v: "Who reached it, who tried it, who got it right." },
+  { k: "Per person", v: "Never. Groups only, and anything under 10 reads “⁠<10”." },
+];
+
+const faq = [
+  {
+    q: "I own the business. What am I actually paying for?",
+    a: "People taking part. Guaranteed participation or you don't pay. You put the cash part of the reward in up front, and any of it left unspent comes back to you.",
+  },
+  {
+    q: "I run marketing. How do I choose who sees it?",
+    a: "By interest and by district, anywhere from a region down to a single postcode. As members fill in their profiles through Free Tax Returns and SnapApps, you can add occupation and spending.",
+  },
+  {
+    q: "I buy the media. Where does it run?",
+    a: "Video, TV, radio, print, online, direct mail, text, sampling and events. You buy participation in every channel the same way.",
+  },
+  {
+    q: "Will I ever see a customer's real name or number?",
+    a: "No. You deal with their avatar: its name, email address, phone number and P.O. Box. The person behind it stays private, which is a big reason they're happy to take part.",
+  },
+  {
+    q: "What do people get for taking part?",
+    a: "Whatever you put in the basket: cash, GOD points, your own loyalty points, discount coupons, freebies, prizes, competition entries and instant gifts.",
+  },
+];
+
+// From the old About page.
+const does = [
+  "Holds the one profile that joins a member up across the apps, behind their avatar",
+  "Writes the privacy rules once, for all four tools",
+  "Sells businesses participation across the tools, and reports the results in groups",
+];
+
+const doesNot = [
+  "Lodge returns or read receipts. The tools do that",
+  "Show a business a member's real name, email, phone number or address",
+  "Sell, rent or hand over lists of people",
+];
+
+const why = [
+  {
+    h: "One sign-in",
+    p: "“Sign in with YourTal” works in all three apps. One way in.",
+  },
+  {
+    h: "One rulebook",
+    p: "One privacy notice, one threshold on every count, whichever app the data came from.",
+  },
+  {
+    h: "Simple apps",
+    p: "The hard rules live in GOD once, so each app can just get on with its job.",
+  },
+];
+
+const habits = [
+  {
+    b: "The look-over-the-shoulder test",
+    s: "If a member wouldn't be happy watching a feature work, it doesn't ship.",
+  },
+  {
+    b: "Groups by default",
+    s: "The product shows groups. Single records stay with a small, named team.",
+  },
+  {
+    b: "Say what we do",
+    s: "The privacy notice describes what actually happens, in plain English.",
+  },
+  {
+    b: "Check before we claim",
+    s: "If we haven't checked it, we say so.",
+  },
+  { b: "Stay local", s: "Australian people, Australian postcodes, Australian tax law." },
+];
+---
+
+<Base
+  title="GOD (Global Omni Data): pay for people who actually take part"
+  description="GOD runs Free Tax Returns, SnapApps, SpamBank and YourTal. Australian businesses use us to pay for real participation from people they pick, on every channel."
+>
+  <section class="film" aria-labelledby="h1">
+    <SectionNo n={next()} />
+    <h1 id="h1" class="visually-hidden">
+      Global Omni Data: pay for people who actually take part
+    </h1>
+    <video
+      id="god-film"
+      class="film-video"
+      muted
+      playsinline
+      autoplay
+      preload="auto"
+      poster="/video/god-motion-poster.jpg"
+      aria-label="Global Omni Data. The World of Data, in the smartest hands."
+    >
+      <source src="/video/god-motion.mp4" type="video/mp4" />
+    </video>
+    <div class="film-fade" aria-hidden="true"></div>
+    <button type="button" class="film-sound" id="film-sound" aria-pressed="false">
+      <span class="film-sound-off">Sound on</span>
+      <span class="film-sound-on">Sound off</span>
+    </button>
+    <a class="film-cue" href="#seven">
+      What we do
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </a>
+  </section>
+
+  <section class="sec seven numbered" id="seven" aria-labelledby="seven-h">
+    <SectionNo n={next()} />
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2 id="seven-h">Seven points</h2>
+        </div>
+        <p class="lede">What you get, start to finish. Start at the first and read down.</p>
+      </div>
+
+      <ol class="pts">
+        {POINTS.map((p) => (
+          <li class="pt">
+            <span class="no" aria-hidden="true">
+              {String(p.n).padStart(2, "0")}
+            </span>
+            <div class="what">
+              <h3>
+                <span class="visually-hidden">{p.n}. </span>
+                {p.title}
+              </h3>
+              <p>{p.text}</p>
+              {p.n === 4 && (
+                <a class="go" href={AVATAR_HREF}>
+                  More on the avatar
+                  <Icon name="arrow" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec night avatar numbered" id="avatar" aria-labelledby="avatar-h">
+    <SectionNo n={next()} />
+    <div class="wrap split">
+      <div>
+        <h2 id="avatar-h">Your customer, minus the personal details</h2>
+        <p class="lede">
+          Every member is given their own anonymous avatar: a name that isn't theirs, their own
+          email address, their own phone number and a real P.O. Box, all in the avatar's name. So
+          their real contact details never leave them.
+        </p>
+        <p>
+          People are a lot more relaxed about filling in a form when it can't follow them home. You
+          get the entry, the answers and a way to reach the winner. They keep their name, their
+          number and their street.
+        </p>
+      </div>
+      <AvatarCard night />
+    </div>
+  </section>
+
+  <section class="sec tint campaign numbered" id="campaign" aria-labelledby="campaign-h">
+    <SectionNo n={next()} />
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="campaign-h">From a paragraph to a result</h2>
+      </div>
+      <ol class="flow">
+        {steps.map((s, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="results">
+        <div class="results-text">
+          <h3 class="display">What comes back</h3>
+          <p>
+            Every question gets its own line, so you can see exactly where people lost interest, or
+            where your ad lost them.
+          </p>
+          <ul class="ledger small-ledger">
+            {reports.map((r) => (
+              <li>
+                <span>{r.k}</span>
+                <span>{r.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <CampaignFunnel />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq-sec numbered" id="faq" aria-labelledby="faq-h">
+    <SectionNo n={next()} />
+    <div class="wrap split top">
+      <div>
+        <h2 id="faq-h">What the owner, the marketer and the media buyer ask first</h2>
+      </div>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint numbered" id="group" aria-labelledby="group-h">
+    <SectionNo n={next()} from="About" />
+    <div class="wrap">
+      <h2 id="group-h">The group behind the four tools</h2>
+      <p class="lede about-lede">
+        Global Omni Data owns Free Tax Returns, SnapApps, SpamBank and YourTal. The apps look after
+        members. We look after the businesses that want to reach them, and keep the rules in one
+        place.
+      </p>
+      <div class="about-btns">
+        <a class="btn btn-primary" href="/tools/">
+          Meet the tools
+          <Icon name="arrow" />
+        </a>
+        <a class="btn btn-line" href="/how-it-works/">
+          {" "}
+          How it works{" "}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec numbered" id="role" aria-labelledby="role-h">
+    <SectionNo n={next()} from="About" />
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="role-h">The apps serve members. We serve you</h2>
+      </div>
+      <div class="cols">
+        <div class="card" data-reveal="1">
+          <h3>We do</h3>
+          <ul class="ticks">
+            {does.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="card" data-reveal="2">
+          <h3>We don't</h3>
+          <ul class="ticks rings">
+            {doesNot.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint numbered" id="why" aria-labelledby="why-h">
+    <SectionNo n={next()} from="About" />
+    <div class="wrap split">
+      <div>
+        <h2 id="why-h">Rules written once, not four times</h2>
+        <p class="lede">
+          Four separate apps would write four slightly different privacy policies, and somebody
+          would get it wrong. As a group, we write them once and all four follow them.
+        </p>
+      </div>
+      <ul class="ledger">
+        {why.map((w) => (
+          <li data-reveal>
+            <span>{w.h}</span>
+            <span>{w.p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="wrap family">
+      <ul class="family-marks" aria-label="The GOD tools">
+        {BRANDS.map((b) => (
+          <li>
+            <a href={b.page}>
+              <BrandMark brand={b.key} name={b.name} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec numbered" id="habits" aria-labelledby="habits-h">
+    <SectionNo n={next()} from="About" />
+    <div class="wrap split">
+      <div>
+        <h2 id="habits-h">Habits you can hold us to</h2>
+        <p class="lede">Short list. If you catch us breaking one, tell us.</p>
+      </div>
+      <ol class="steps">
+        {habits.map((h, i) => (
+          <li data-reveal={String((i % 6) + 1)}>
+            <h3>{h.b}</h3>
+            <p>{h.s}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec tint numbered" id="australia" aria-labelledby="australia-h">
+    <SectionNo n={next()} from="About" />
+    <div class="wrap split flip">
+      <div class="stack">
+        <h2 id="australia-h">Built for here, and only here</h2>
+        <p class="lede">
+          The apps are used here and the data only makes sense here: our postcodes, our occupations,
+          our tax system.
+        </p>
+      </div>
+      <ul class="chips big">
+        <li class="chip">Australian postcodes</li>
+        <li class="chip">Australian occupations</li>
+        <li class="chip">Australian tax</li>
+        <li class="chip">Suburb-sized areas, never streets</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="numbered">
+    <SectionNo n={next()} />
+    <Standards />
+  </div>
+
+  <div class="numbered">
+    <SectionNo n={next()} />
+    <Cta
+      title="Tell us who you're after"
+      lede="Who you sell to, where, and what you'd like them to do. We'll come back within two business days with who could take part, roughly what it costs and how long it takes."
+      primary={{ href: "/contact/", label: "Talk to us" }}
+      secondary={{ href: "/brand-marketing/", label: "The longer version" }}
+    />
+  </div>
+</Base>
+
+<style>
+  /* Hero: the brand film runs edge to edge, then melts into the page. */
+  .film {
+    position: relative;
+    background: #fff;
+    height: clamp(420px, calc(100svh - 72px), 880px);
+    overflow: hidden;
+  }
+  .film-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 50%;
+    background: #fff;
+  }
+  .film-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--paper));
+    pointer-events: none;
+  }
+  .film-sound {
+    position: absolute;
+    right: clamp(16px, 3vw, 40px);
+    bottom: 28px;
+    padding: 8px 14px;
+    border: 1px solid rgb(12 21 142 / 0.25);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.85);
+    color: #0c158e;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    cursor: pointer;
+  }
+  .film-sound .film-sound-on,
+  .film-sound[aria-pressed="true"] .film-sound-off {
+    display: none;
+  }
+  .film-sound[aria-pressed="true"] .film-sound-on {
+    display: inline;
+  }
+  .film-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0c158e;
+    font-size: 0.8125rem;
+    font-weight: 560;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 700px) {
+    .film {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .film-video {
+      object-fit: contain;
+    }
+    .film-sound {
+      bottom: 12px;
+    }
+    .film-cue {
+      display: none;
+    }
+  }
+
+  /* The seven points: a plain ruled list. Hover and focus take GOD navy, never a tool's colour. */
+  .pts {
+    list-style: none;
+    border-top: 1px solid var(--line-2);
+  }
+  .pt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px 40px;
+    padding: 40px 24px 40px 0;
+    border-bottom: 1px solid var(--line);
+    transition:
+      background-color var(--t-fast) var(--ease),
+      box-shadow var(--t-fast) var(--ease);
+  }
+  .pt:hover,
+  .pt:focus-within {
+    background: var(--card);
+    box-shadow: inset 6px 0 0 0 #0c158e;
+  }
+  .pt:hover h3,
+  .pt:focus-within h3 {
+    color: #0c158e;
+  }
+  .no {
+    font-family: var(--f-display);
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+  .pt:hover .no,
+  .pt:focus-within .no {
+    color: #0c158e;
+  }
+  .what h3 {
+    font-family: var(--f-display);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 26ch;
+  }
+  .what p {
+    margin-top: 12px;
+    max-width: 38rem;
+    color: var(--ink-2);
+  }
+  .what .go {
+    display: inline-flex;
+    margin-top: 12px;
+  }
+  @media (max-width: 1100px) {
+    .pt {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px 28px;
+    }
+    .no {
+      font-size: 3.25rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .pt {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 28px 0;
+    }
+    .no {
+      font-size: 2.75rem;
+    }
+  }
+
+  /* Point 4 up close. */
+  .avatar .lede {
+    margin-bottom: 20px;
+  }
+  .avatar p:not(.lede):not(.kicker) {
+    max-width: 34rem;
+  }
+
+  /* Campaign. */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .flow li {
+    padding: 24px 24px 8px 0;
+  }
+  .flow li + li {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .flow .num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--indigo);
+    color: var(--on-indigo);
+    font-size: 0.875rem;
+  }
+  .flow h3 {
+    margin-bottom: 8px;
+  }
+  .flow p {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: center;
+    margin-top: 96px;
+  }
+  .results h3 {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .results-text > p {
+    color: var(--ink-2);
+    margin-bottom: 28px;
+  }
+  .small-ledger > li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 4px 20px;
+    padding: 14px 0;
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 1100px) {
+    .flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .flow li:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .flow li:nth-child(n + 4) {
+      border-top: 1px solid var(--line);
+    }
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 64px;
+    }
+  }
+  @media (max-width: 640px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .flow li,
+    .flow li + li {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      padding: 20px 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .flow li:first-child {
+      border-top: 0;
+    }
+    .flow .num {
+      grid-row: span 2;
+      margin: 0;
+    }
+  }
+
+  /* Questions. */
+  .top {
+    align-items: start;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq details:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    padding: 20px 0;
+    font-weight: 560;
+    font-size: 1.0625rem;
+    cursor: pointer;
+  }
+  .faq details p {
+    margin: 0 0 20px;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+  /* Review badges sit in the corner of a section. */
+  .numbered {
+    position: relative;
+  }
+
+  /* From the old About page. */
+  .about-lede {
+    max-width: 44rem;
+  }
+  .about-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .cols h3 {
+    margin-bottom: 20px;
+    font-family: var(--f-display);
+    font-weight: 420;
+    font-size: 1.625rem;
+  }
+  @media (max-width: 720px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .family {
+    margin-top: 64px;
+  }
+  .family-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    list-style: none;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .family-marks a {
+    text-decoration: none;
+  }
+  .big {
+    gap: 12px;
+  }
+  .big .chip {
+    min-height: 48px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  const v = document.getElementById("god-film") as HTMLVideoElement | null;
+  const btn = document.getElementById("film-sound") as HTMLButtonElement | null;
+  if (v) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    } else {
+      v.play().catch(() => {});
+    }
+  }
+  if (v && btn) {
+    btn.addEventListener("click", () => {
+      v.muted = !v.muted;
+      btn.setAttribute("aria-pressed", String(!v.muted));
+      if (!v.muted && v.ended) v.currentTime = 0;
+      if (!v.muted) v.play().catch(() => {});
+    });
+  }
+</script>

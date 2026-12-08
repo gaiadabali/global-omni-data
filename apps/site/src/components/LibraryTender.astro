@@ -1,0 +1,206 @@
+---
+/**
+ * YourTal's discount library and tender, drawn in code as two screens. Every business, price and suburb here
+ * is invented (see god-claims.md).
+ */
+const coupons = [
+  {
+    biz: "Stride Running Co.",
+    where: "Newtown",
+    off: "$30 off",
+    what: "Runners over $150",
+    ends: "Ends 31 Dec",
+  },
+  {
+    biz: "Footrest Shoes",
+    where: "Marrickville",
+    off: "15% off",
+    what: "Any trail shoe",
+    ends: "Ends 14 Jan",
+  },
+  {
+    biz: "Lap Sports",
+    where: "Enmore",
+    off: "Free socks",
+    what: "With any pair of runners",
+    ends: "Ends 31 Jan",
+  },
+];
+const bids = [
+  { biz: "Coolroom Appliances", price: "$1,289", extra: "Delivered Thursday", best: true },
+  { biz: "Inner West Whitegoods", price: "$1,315", extra: "Old fridge taken away" },
+  { biz: "Fridge & Co.", price: "$1,349", extra: "Five-year warranty" },
+];
+---
+
+<figure class="lt" data-brand="yourtal">
+  <div class="screens">
+    <section class="scr lib" aria-label="The discount library">
+      <p class="lbl">Discount library</p>
+      <p class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m20 20-4.5-4.5"></path>
+        </svg>{" "}
+        running shoes
+      </p>
+      <ul>
+        {coupons.map((c) => (
+          <li>
+            <span class="off">{c.off}</span>
+            <span class="what">{c.what}</span>
+            <span class="biz">
+              {c.biz}, {c.where} · {c.ends}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="scr tender" aria-label="A tender">
+      <p class="lbl">Your tender</p>
+      <p class="want">Two-door fridge, 400 litres or more, delivered to 2042 by Friday</p>
+      <p class="budget">Up to $1,400 · 3 offers so far</p>
+      <ol>
+        {bids.map((b) => (
+          <li class:list={{ best: b.best }}>
+            <span class="price">{b.price}</span>
+            <span class="biz">
+              {b.biz}
+              <span>{b.extra}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</figure>
+
+<style>
+  .lt {
+    margin: 0;
+  }
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .scr {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow-lg);
+  }
+  .tender {
+    margin-top: 40px;
+  }
+  .lbl {
+    margin: 0 0 12px;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .search {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--b-charcoal);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+  .search svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  ul,
+  ol {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+  }
+  .lib li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    padding: 12px;
+    border: 1px dashed var(--line-2);
+    border-radius: 10px;
+  }
+  .off {
+    grid-row: span 2;
+    align-self: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--yourtal-fill);
+    color: var(--yourtal-on-fill);
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .what {
+    font-weight: 560;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+  .biz {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .want {
+    margin: 0 0 6px;
+    font-family: var(--f-display);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .budget {
+    margin: 0 0 14px;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+  .tender li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .tender li.best {
+    border: 2px solid var(--b-charcoal);
+  }
+  .price {
+    font-family: var(--f-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .tender .biz {
+    display: grid;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .tender .biz span {
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  @media (max-width: 640px) {
+    .screens {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tender {
+      margin-top: 0;
+    }
+  }
+</style>

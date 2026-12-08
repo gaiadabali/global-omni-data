@@ -1,0 +1,250 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import BrandLockup from "../../components/BrandLockup.astro";
+import BrandLinks from "../../components/BrandLinks.astro";
+import Mockup from "../../components/Mockup.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+import { BRANDS, brand } from "../../lib/brands";
+import { NOTICE } from "../../lib/notice";
+
+const yourtal = brand("yourtal");
+const snapapp = brand("snapapp");
+const ftr = brand("ftr");
+const spambank = brand("spambank");
+
+const connect = [
+  {
+    k: "One sign-in",
+    v: "“Sign in with YourTal” works in all three apps, so nobody juggles three passwords.",
+  },
+  {
+    k: "One notice",
+    v: "The same group privacy notice in each app, at sign-up or at the next sign-in for older accounts. Until someone accepts it, nothing of theirs reaches GOD.",
+  },
+  {
+    k: "One profile",
+    v: "One per member. Using a second app fills it out; it never counts them twice.",
+  },
+  {
+    k: "One way out",
+    v: `Delete the account in any app and GOD drops them within ${NOTICE.deletionWindow}.`,
+  },
+];
+
+const stays = [
+  "Tax file numbers, bank details, ID documents and the lines of a return never leave Free Tax Returns",
+  "Receipt photos stay in SnapApps",
+  "Passwords stay where they were made",
+  "Nobody at GOD reads or uses anyone's email",
+];
+---
+
+<Base
+  title="Our tools: Free Tax Returns, SnapApps, SpamBank and YourTal | GOD (Global Omni Data)"
+  description="Four tools people use for their tax, their receipts, their inbox and their rewards. Each tells you something different about your customers, and they share one sign-in and one set of privacy rules."
+  ogImage="/og/tools.png"
+>
+  <PageHero
+    title="Four tools people actually use"
+    lede="Nobody downloads a tax app or a receipt scanner to do you a favour. They use our tools because each one saves them money or hassle. That's how they end up in your campaign, and why they turn up."
+    crumbs={[{ href: "/", label: "Home" }, { label: "Our tools" }]}
+  />
+
+  <section class="sec" id="brands">
+    <div class="wrap">
+      <h2 class="visually-hidden">The four tools</h2>
+      <div class="panels">
+        <article data-brand="ftr" class="panel split" data-reveal>
+          <div class="panel-text">
+            <BrandLockup brand="ftr" name={ftr.name} />
+            <p class="said">{ftr.tagline}</p>
+            <p>{ftr.summary}</p>
+            <p class="small">
+              <b>For:</b> {ftr.serves}
+            </p>
+            <ul class="chips">
+              {ftr.facts.map((f) => (
+                <li class="chip">{f}</li>
+              ))}
+            </ul>
+            <span class={`status ${ftr.status.kind}`}>{ftr.status.label}</span>
+            <BrandLinks brand="ftr" />
+          </div>
+          <div class="panel-visual">
+            <Mockup tool="ftr" />
+          </div>
+        </article>
+
+        <article data-brand="snapapp" class="panel split flip" data-reveal>
+          <div class="panel-text">
+            <BrandLockup brand="snapapp" name={snapapp.name} />
+            <p class="said">{snapapp.tagline}</p>
+            <p>{snapapp.summary}</p>
+            <p class="small">
+              <b>For:</b> {snapapp.serves}
+            </p>
+            <ul class="chips">
+              {snapapp.facts.map((f) => (
+                <li class="chip">{f}</li>
+              ))}
+            </ul>
+            <span class={`status ${snapapp.status.kind}`}>{snapapp.status.label}</span>
+            <BrandLinks brand="snapapp" />
+          </div>
+          <div class="panel-visual">
+            <Mockup tool="snapapps" />
+          </div>
+        </article>
+
+        <article data-brand="spambank" class="panel split" data-reveal>
+          <div class="panel-text">
+            <BrandLockup brand="spambank" name={spambank.name} />
+            <p class="said">{spambank.tagline}</p>
+            <p>{spambank.summary}</p>
+            <p class="small">
+              <b>For:</b> {spambank.serves}
+            </p>
+            <ul class="chips">
+              {spambank.facts.map((f) => (
+                <li class="chip">{f}</li>
+              ))}
+            </ul>
+            <span class={`status ${spambank.status.kind}`}>{spambank.status.label}</span>
+            <BrandLinks brand="spambank" />
+          </div>
+          <div class="panel-visual">
+            <Mockup tool="spambank" />
+          </div>
+        </article>
+
+        <article data-brand="yourtal" class="panel split flip" data-reveal>
+          <div class="panel-text">
+            <BrandLockup brand="yourtal" name={yourtal.name} />
+            <p class="said">{yourtal.tagline}</p>
+            <p>{yourtal.summary}</p>
+            <p class="small">
+              <b>For:</b> {yourtal.serves}
+            </p>
+            <ul class="chips">
+              {yourtal.facts.map((f) => (
+                <li class="chip">{f}</li>
+              ))}
+            </ul>
+            <span class={`status ${yourtal.status.kind}`}>{yourtal.status.label}</span>
+            <BrandLinks brand="yourtal" />
+          </div>
+          <div class="panel-visual">
+            <Mockup tool="yourtal" />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="connect">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div data-reveal>
+          <h2>Separate apps, one member</h2>
+        </div>
+        <p class="lede" data-reveal="2">
+          To the person using them they're four different things. Behind the scenes they share a
+          sign-in and one rulebook for what GOD may count. SpamBank shares the sign-in and adds
+          nothing to the count.
+        </p>
+      </div>
+      <ul class="ledger" data-reveal>
+        {connect.map((c) => (
+          <li>
+            <span>{c.k}</span>
+            <span>{c.v}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="adds">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Four angles on the same customer</h2>
+        <p class="lede">
+          A job from one, a shopping habit from another, interests from a third. GOD joins them up
+          and you see the result in groups, never as a list of names.
+        </p>
+      </div>
+      <ul class="feats" data-reveal="1">
+        {BRANDS.map((b) => (
+          <li data-brand={b.key}>
+            <h3>{b.name}</h3>
+            <p>{b.adds}</p>
+            <p class="small">
+              <a class="go" href={b.page}>
+                About {b.name}
+                <Icon name="arrow" />
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint" id="stays">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>Some things never leave the app they were typed into</h2>
+        <p class="lede">
+          GOD takes only the fields it needs, at the source. A dot means counted; a ring means it
+          stays where it is.
+        </p>
+      </div>
+      <ul class="ticks rings" data-reveal="2">
+        {stays.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Cta
+    title="Tell us who you're after"
+    lede="Who you sell to, where, and what you'd like them to do. We'll come back within two business days with who could take part and roughly what it costs."
+  />
+</Base>
+
+<style>
+  .panels {
+    display: grid;
+    gap: 96px;
+  }
+  .panel {
+    gap: 72px;
+    align-items: center;
+  }
+  .panel-text {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    min-width: 0;
+  }
+  .panel-text > p:not(.said):not(.small) {
+    color: var(--ink-2);
+    max-width: 34rem;
+  }
+  .panel-visual {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+  }
+  @media (max-width: 960px) {
+    .panels {
+      gap: 72px;
+    }
+    .panel {
+      gap: 32px;
+    }
+  }
+</style>

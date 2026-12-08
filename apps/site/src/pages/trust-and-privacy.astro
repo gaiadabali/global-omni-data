@@ -1,0 +1,238 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Promises from "../components/Promises.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.astro";
+import { NOTICE } from "../lib/notice";
+import HexMap from "../components/HexMap.astro";
+
+const consent = [
+  {
+    h: "One notice for the whole group",
+    p: "The same Group Privacy Notice, with a tick box at sign-up, in YourTal, SnapApps and Free Tax Returns.",
+  },
+  {
+    h: "Older accounts see it next sign-in",
+    p: "Anyone who joined before the notice existed gets it the next time they sign in.",
+  },
+  {
+    h: "No yes, no data",
+    p: "Nothing of theirs reaches GOD until they accept.",
+  },
+  {
+    h: "Members are 18 or over",
+    p: "You must be 18 or over to join any of the apps.",
+  },
+  {
+    h: "Matched on a verified email, exactly",
+    p: "Separate accounts are joined only when a verified email matches exactly. No guessing, no matching on names. Every merge is logged with its reason and can be undone.",
+  },
+];
+
+const roles = ["Owner", "Executive", "Data team", "Brand lead"];
+
+const staff = [
+  {
+    h: "Invitation only",
+    p: "Only allow-listed GOD staff can sign in, and only by invitation. They sign in with a passkey, through YourTal.",
+  },
+  {
+    h: "Pseudonymous by default",
+    p: "A record is an id, with no name, email or phone. The data team opens an individual profile only to prove the processing is correct.",
+  },
+  {
+    h: "Every look is logged",
+    p: "Opening a profile asks for a reason, and every opening is recorded.",
+  },
+  {
+    h: "Exact small counts stay inside",
+    p: "Exact small counts are visible only inside the GOD dashboard, to the Owner and the Data team. Everything that leaves GOD, such as reports and PDFs, prints “⁠<10”.",
+  },
+  {
+    h: "Checked on the server",
+    p: "Every role check runs on the server, not in the browser.",
+  },
+];
+
+const choices = [
+  {
+    h: "Download your data",
+    p: "YourTal, SnapApps and Free Tax Returns each have an export. Use it in the app you signed up with.",
+  },
+  {
+    h: "Delete your account",
+    p: `Delete in any of the three apps and GOD removes you within ${NOTICE.deletionWindow}.`,
+  },
+  {
+    h: "Read the notice",
+    p: "The Group Privacy Notice is the document you accept at sign-up.",
+    href: "/privacy-notice/",
+    link: "About the Group Privacy Notice",
+  },
+];
+---
+
+<Base
+  title="Trust and privacy: the rules we run on | GOD (Global Omni Data)"
+  description="Members say yes first, take part under an avatar, and businesses only see groups. Staff access is narrow and logged. The rules we run on."
+  ogImage="/og/trust-and-privacy.png"
+>
+  <PageHero
+    title="The rules, written into the software"
+    lede="Members say yes before anything moves. Businesses see groups and avatars, never the person. The few staff who can look are logged every time they do."
+    crumbs={[{ href: "/", label: "Home" }, { label: "Trust and privacy" }]}
+  >
+    <a class="btn btn-primary" href="#security">
+      Who can look
+      <Icon name="arrow" />
+    </a>
+    <a class="btn btn-line" href="/how-it-works/">
+      How data moves
+    </a>
+  </PageHero>
+
+  <section class="sec" id="principles">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2>What we won't do with anyone's data</h2>
+        </div>
+        <p class="lede">
+          A hollow ring marks every place a threshold kicks in. Businesses, staff and the software
+          all work inside these.
+        </p>
+      </div>
+      <Promises />
+    </div>
+  </section>
+
+  <section class="sec tint" id="consent">
+    <div class="wrap split">
+      <div>
+        <h2>Yes comes first</h2>
+        <p class="lede">
+          We don't collect first and ask later. Someone's data reaches GOD only after they accept
+          one notice, written for all three apps.
+        </p>
+      </div>
+      <ul class="ledger">
+        {consent.map((c) => (
+          <li data-reveal>
+            <span>{c.h}</span>
+            <span>{c.p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="maps">
+    <div class="wrap split flip">
+      <div class="card mapcard" data-reveal>
+        <HexMap />
+      </div>
+      <div class="stack">
+        <h2>Maps stop at the suburb</h2>
+        <p class="lede">
+          Australia, state, region, then suburb-sized patches about 2 km across. That's as far as
+          they zoom. There's no street level.
+        </p>
+        <ul class="ticks rings">
+          <li>Merchants may appear as dots because they are businesses, not people.</li>
+          <li>
+            A shop’s location comes from the address printed on its receipt, never from a person’s
+            phone. SnapApps strips GPS from photos.
+          </li>
+          <li>
+            Merchant categories like pharmacy and medical are flagged sensitive and use the higher
+            threshold.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="security">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2>Narrow access, and a record of every look</h2>
+        </div>
+        <div class="stack">
+          <p class="lede">
+            A handful of people, there to check the numbers are right. Nobody gets to browse
+            members.
+          </p>
+          <ul class="chips" aria-label="Staff roles">
+            {roles.map((r) => (
+              <li class="chip">{r}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <ul class="feats">
+        {staff.map((s) => (
+          <li data-reveal>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint" id="choices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Members can leave, and take their data with them</h2>
+      </div>
+      <ul class="feats">
+        {choices.map((c) => (
+          <li data-reveal>
+            <h3>{c.h}</h3>
+            <p>{c.p}</p>
+            {c.href && (
+              <p class="more">
+                <a class="go" href={c.href}>
+                  {c.link}
+                  <Icon name="arrow" />
+                </a>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="site-note small">
+        This website holds none of it. god.gaiada.com is static, can't reach any data, runs no
+        analytics, tag managers or third-party scripts, and serves its own fonts.
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="Privacy question holding you up?"
+    lede="Ask it. A person reads every message, and we reply within two business days."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={{ href: "/privacy-notice/", label: "Group Privacy Notice" }}
+  />
+</Base>
+
+<style>
+  .mapcard {
+    padding: 24px;
+  }
+  .stack .lede {
+    margin-bottom: 8px;
+  }
+
+  .more {
+    margin-top: 12px;
+  }
+  .site-note {
+    max-width: 44rem;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,242 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { CONTACT_EMAIL } from "../lib/site";
+import { FIELD_LIMITS } from "../lib/contact";
+
+// Where the form POSTs its JSON. Unset means the form says it cannot send and sends nothing.
+const endpoint = (import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "").trim();
+
+const next = [
+  {
+    h: "You send your question",
+    p: "Who you sell to and what you're after. A rough idea is plenty.",
+  },
+  {
+    h: "We reply within two business days",
+    p: "With who could take part, what it would cost and how long it takes.",
+  },
+];
+
+const audience = [
+  "Getting a few thousand locals to watch your ad and answer three questions about it",
+  "A competition or freebie that people actually finish entering",
+  "Where your customers live, shop and work, in groups",
+  "Your coupon in the discount library, or a bid on a member's tender",
+];
+---
+
+<Base
+  title="Talk to us | GOD (Global Omni Data)"
+  description="Tell us who you sell to and what you want them to do. We reply within two business days."
+  ogImage="/og/contact.png"
+>
+  <PageHero
+    title="Tell us who you're after"
+    lede="For businesses and partners. A few lines about your customers and what you want them to do, and we'll come back with what we can do about it."
+    crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]}
+  />
+
+  <section class="sec contact-sec" id="form">
+    <div class="wrap contact">
+      <div class="card formcard">
+        <p class="nojs-note">
+          This form needs JavaScript. Without it, please email
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+        <form id="cform" class="needs-js" novalidate data-endpoint={endpoint || undefined}>
+          <div class="two">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input
+                id="c-name"
+                maxlength={FIELD_LIMITS.name}
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="c-name-err"
+              />
+              <p class="field-err" id="c-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-company">Company</label>
+              <input
+                id="c-company"
+                maxlength={FIELD_LIMITS.company}
+                name="company"
+                type="text"
+                autocomplete="organization"
+                required
+                aria-describedby="c-company-err"
+              />
+              <p class="field-err" id="c-company-err" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input
+              id="c-email"
+              maxlength={FIELD_LIMITS.email}
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="c-email-err"
+            />
+            <p class="field-err" id="c-email-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c-want">Who are you after, and what should they do?</label>
+            <textarea
+              id="c-want"
+              name="want"
+              maxlength={FIELD_LIMITS.want}
+              required
+              aria-describedby="c-want-err"
+            ></textarea>
+            <p class="field-err" id="c-want-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c-budget">
+              Budget range <small>optional</small>
+            </label>
+            <select id="c-budget" name="budget">
+              <option value="">Prefer not to say</option>
+              <option>Under $10,000</option>
+              <option>$10,000 to $50,000</option>
+              <option>$50,000 to $150,000</option>
+              <option>Over $150,000</option>
+            </select>
+          </div>
+          <!-- Honeypot: people never see or reach it. A bot that fills it gets dropped on the receiving end. -->
+          <div class="hp" aria-hidden="true">
+            <label for="c-website">Leave this empty</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p id="c-err" class="small formerr" role="alert"></p>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">
+              Send enquiry
+            </button>
+          </div>
+        </form>
+        <div class="thanks" id="thanks" role="status" tabindex="-1">
+          <h2>Thanks, we'll reply within two business days</h2>
+          <p>We have your enquiry. If it is urgent, email the address on this page.</p>
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Before and after you write">
+        <div class="next">
+          <h2>What happens next</h2>
+          <ol class="steps">
+            {next.map((n) => (
+              <li>
+                <h3>{n.h}</h3>
+                <p>{n.p}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="small private">
+            <Icon name="lock" />
+            <span>Nothing you send is shared outside GOD.</span>
+          </p>
+        </div>
+
+        <div class="who">
+          <h2>The sort of thing people ask</h2>
+          <p class="small">From owners, marketers and media buyers:</p>
+          <ul class="ticks">
+            {audience.map((a) => (
+              <li>{a}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mailbox">
+          <h2>Prefer email?</h2>
+          <a class="mail" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <p class="small">A person reads every message. We reply within two business days.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/contact";
+  </script>
+</Base>
+
+<style>
+  .contact-sec {
+    padding-top: 0;
+  }
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .formcard {
+    padding: 40px;
+  }
+  .formcard .row {
+    margin-top: 8px;
+  }
+  .formcard .btn {
+    min-width: 180px;
+  }
+  .nojs-note {
+    margin-bottom: 0;
+  }
+
+  .aside {
+    display: grid;
+    gap: 40px;
+  }
+  .aside h2 {
+    margin-bottom: 16px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+  .aside .steps > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .private {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .who .small {
+    margin-bottom: 16px;
+  }
+  .mailbox {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .mail {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: var(--f-mono);
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+  }
+  .thanks h2 {
+    font-size: 1.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .formcard {
+      padding: 24px;
+    }
+  }
+</style>

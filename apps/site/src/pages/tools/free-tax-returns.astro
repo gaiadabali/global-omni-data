@@ -1,0 +1,277 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
+import AddsStays from "../../components/AddsStays.astro";
+import Phone from "../../components/Phone.astro";
+import Browser from "../../components/Browser.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+import ftrLodge from "../../assets/screens/ftr-lodge-desktop.webp";
+import ftrCar from "../../assets/screens/ftr-car.webp";
+import ftrWorksheet from "../../assets/screens/ftr-worksheet.webp";
+import PhotoSlot from "../../components/PhotoSlot.astro";
+
+const steps = [
+  {
+    h: "Answer a few questions",
+    p: "About themselves, their work and their year. Five minutes, give or take a shoebox.",
+  },
+  {
+    h: "Pick the job, list the costs",
+    p: "Each occupation has its own worksheet, so a nurse isn't wading through a truckie's questions. The lists turn spending into the exact amounts the return needs.",
+  },
+  {
+    h: "Copy the totals into myGov",
+    p: "They lodge their own return. Free Tax Returns never lodges anything or sends anything to the ATO.",
+  },
+];
+
+const gets = [
+  {
+    h: "Worksheets by occupation",
+    p: "Built around the work people actually do, with rates for FY2025–26.",
+  },
+  {
+    h: "A cheat sheet that keeps up",
+    p: "Totals for each ATO deduction label, D1 to D14, ready to copy.",
+  },
+  {
+    h: "A tap on the shoulder",
+    p: "If a total is more than that job can usually claim, it says so before the ATO does.",
+  },
+  { h: "PDF export", p: "The whole worksheet, ready for the files." },
+  {
+    h: "No password to forget",
+    p: "A one-time code by phone or email, and the work syncs across devices.",
+  },
+  {
+    h: "Guides in plain English",
+    p: "Cars, working from home, overtime meals, the ATO's rules and how to get a bigger refund.",
+  },
+  { h: "A video library", p: "For people who would rather watch than read." },
+  {
+    h: "A real chat",
+    p: "One-on-one, by appointment, for the curly ones.",
+  },
+];
+
+const lodge = [
+  { k: "A myGov account", v: "A few minutes, and most people already have one." },
+  { k: "Linked to the ATO", v: "A one-off identity check connects myGov to their tax account." },
+  { k: "The totals typed in", v: "Straight from the worksheet into the return. Done." },
+];
+---
+
+<Base
+  brand="ftr"
+  title="Free Tax Returns: a bigger refund, guaranteed, no fee | GOD (Global Omni Data)"
+  description="Free Tax Returns walks Australian workers through the deductions for their job, free. They get a bigger refund; you learn what your customers do for a living and their income bracket, in groups."
+  ogImage="/og/free-tax-returns.png"
+>
+  <BrandHero
+    brand="ftr"
+    title="A bigger tax refund, and nobody pays a fee"
+    lede="Free Tax Returns walks Australian workers through every deduction their job allows, with 40-odd years of chartered accounting behind the questions. They get a bigger refund. You learn what your customers do for a living and which income bracket they sit in, counted in groups."
+  >
+    <Mockup slot="visual" tool="ftr" eager />
+  </BrandHero>
+
+  <section class="sec" id="how">
+    <div class="wrap split">
+      <div>
+        <h2 data-reveal>Three steps, no waiting room</h2>
+        <ol class="steps" data-reveal="2">
+          {steps.map((s) => (
+            <li>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="vis" data-reveal="2">
+        <Phone
+          src={ftrWorksheet}
+          alt="Free Tax Returns, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
+          caption="freetaxreturns.com.au/worksheet"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gets">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div data-reveal>
+          <h2>Everything a worker needs at tax time, none of it paid</h2>
+        </div>
+        <p class="lede" data-reveal="2">
+          Nobody needs an account to start. They sign in when they want their work saved, which is
+          also when they meet the group privacy notice.
+        </p>
+      </div>
+      <div class="split flip gets">
+        <div class="vis" data-reveal>
+          <Phone
+            src={ftrCar}
+            alt="The Free Tax Returns car guide on a phone: “Make your car claimable”, with the first of two rules for claiming a work vehicle"
+            caption="freetaxreturns.com.au · claim your car"
+          />
+        </div>
+        <ul class="feats two" data-reveal="2">
+          {gets.map((g) => (
+            <li>
+              <h3>{g.h}</h3>
+              <p>{g.p}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="lodge">
+    <div class="wrap split flip">
+      <div data-reveal>
+        <Browser
+          src={ftrLodge}
+          alt="The Free Tax Returns free lodgement page, “Lodge free on myGov and the ATO”, with two steps: get a myGov account and link myGov to the ATO"
+          url="freetaxreturns.com.au"
+          caption="Free lodgement walkthrough"
+        />
+      </div>
+      <div>
+        <h2 data-reveal>They lodge it themselves, for free</h2>
+        <p class="lede" data-reveal>
+          Free Tax Returns hands over the totals and gets out of the way. The return goes in through
+          the person's own myGov account, so it's theirs from start to finish.
+        </p>
+        <ul class="ledger tight" data-reveal="2">
+          {lodge.map((x) => (
+            <li>
+              <span>{x.k}</span>
+              <span>{x.v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="past">
+    <div class="wrap split">
+      <PhotoSlot
+        line="Last year's return, fixed properly on smoko"
+        shot="A tradie or nurse on a break, phone in hand with Free Tax Returns open; natural light, no logos on clothing, face partly turned away; an Australian setting (ute cab, hospital staff room or site shed). Landscape 4:3."
+        ratio="4 / 3"
+      />
+      <div>
+        <h2 data-reveal>Missed a deduction last year? Go back for it</h2>
+        <ul class="ticks" data-reveal="2">
+          <li>
+            The worksheets run for earlier years too, then the amendment goes in through myGov.
+          </li>
+          <li>
+            Amendments have to be lodged within two years of the notice of assessment, or four for
+            sole traders.
+          </li>
+          <li>A free bookkeeping guide shows how to photograph receipts into one inbox.</li>
+          <li>SnapApps users can import their deduction file and check it line by line.</li>
+        </ul>
+        <p class="stack" data-reveal="3">
+          <a class="go" href="/tools/snapapp/">
+            About SnapApps
+            <Icon name="arrow" />
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night" id="charge">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>The person doing their tax, start to finish</h2>
+        <p class="lede">
+          Free Tax Returns is independent, with no link to the ATO or myGov. It gives general
+          information, not personal tax or financial advice.
+        </p>
+      </div>
+      <ul class="ticks" data-reveal="2">
+        <li>People lodge their own return on myGov</li>
+        <li>Free Tax Returns never lodges for anyone, and sends nothing to the ATO</li>
+        <li>No fee, and no sign-up to start</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="gives">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>What Free Tax Returns passes to GOD, and what it keeps</h2>
+        <p class="lede">
+          People accept the group privacy notice first. Then three facts move, and you see them only
+          as counts. Nothing from the return itself ever does.
+        </p>
+      </div>
+      <AddsStays
+        name="Free Tax Returns"
+        adds={["Occupation", "Income bracket", "Return status"]}
+        stays={["Tax file numbers", "Bank details", "Identity documents", "The lines of a return"]}
+        staysNote="A ring marks what never leaves."
+      />
+      <p class="small note" data-reveal>
+        <a class="go" href="/trust-and-privacy/">
+          How we handle data
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="After nurses in Newcastle, or sparkies in Perth?"
+    lede="Occupation is the part of the picture Free Tax Returns adds. Tell us who you're after and we'll tell you how many of them we can put in front of you."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={{ href: "/brand-marketing/", label: "What you get" }}
+  />
+</Base>
+
+<style>
+  .vis {
+    display: grid;
+    justify-items: center;
+    padding: 40px 24px;
+    border-radius: 28px;
+    background: var(--raised);
+    min-width: 0;
+  }
+  .gets {
+    align-items: start;
+  }
+  .tight {
+    margin-top: 24px;
+  }
+  .tight > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 0;
+  }
+  .tight > li > :first-child {
+    font-weight: 580;
+  }
+  .note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 40px;
+    max-width: 46rem;
+  }
+  @media (max-width: 960px) {
+    .vis {
+      padding: 32px 16px;
+    }
+  }
+</style>

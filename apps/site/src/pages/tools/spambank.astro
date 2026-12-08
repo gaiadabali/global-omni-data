@@ -1,0 +1,303 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import AddsStays from "../../components/AddsStays.astro";
+import MailMock from "../../components/MailMock.astro";
+import AddressCard from "../../components/AddressCard.astro";
+import OneMailbox from "../../components/OneMailbox.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
+import { appsFor, brand } from "../../lib/brands";
+
+const spambank = brand("spambank");
+const where = appsFor(spambank);
+
+const steps = [
+  {
+    h: "They get an address",
+    p: "Made in SnapApps, YourTal or Free Tax Returns, with a short generated name like quickloris@yourtal.gaiada.com. One each, free.",
+  },
+  {
+    h: "They sign up with it",
+    p: "Shops, newsletters, competitions, anything that asks for an email. Their own inbox never has to meet any of them.",
+  },
+  {
+    h: "They read it anywhere",
+    p: "Mail in SnapApps, YourTal and Free Tax Returns opens the same mailbox.",
+  },
+];
+
+const filtered = [
+  {
+    k: "Spam and bulk mail go to Junk",
+    v: "Filed on arrival. Junk is still there to open if they're curious.",
+  },
+  {
+    k: "One-tap unsubscribe",
+    v: "SpamBank asks the sender to stop. No squinting for the tiny link at the bottom.",
+  },
+  {
+    k: "A proper mailbox",
+    v: "Read, write, reply and search, like any other.",
+  },
+];
+
+const more = [
+  {
+    h: "One mailbox, three doors",
+    p: "One mailbox per person, whichever app they open it from.",
+  },
+  {
+    h: "Works in the phone's own mail app",
+    p: "Over IMAP, with an app password made in Settings for each device, because YourTal sign-in uses codes instead of a mail password.",
+  },
+  {
+    h: "Statements into SnapApps, if they want",
+    p: "A bank or card statement mailed to the address can be imported into SnapApps. Off until they switch it on.",
+  },
+];
+
+const promises = [
+  "GOD never reads or uses what's in anyone's email",
+  "Delete the YourTal account and the mailbox goes with it",
+  "Members are 18 or over",
+  "Nothing from anyone's mail is added to what GOD counts",
+];
+---
+
+<Base
+  brand="spambank"
+  ogImage="/og/spambank.png"
+  title="SpamBank: spam stopped at the door | GOD (Global Omni Data)"
+  description="SpamBank gives every member a free address for sign-ups, and files spam and bulk mail away before it lands. Their real inbox stays clean, so they can say yes to your campaign. GOD never reads their mail."
+>
+  <BrandHero
+    brand="spambank"
+    title="Spam stopped at the door"
+    lede="Every member gets a free SpamBank address to sign up with, and spam and bulk mail get filed away before they land. Their real inbox stays clean, which makes it a lot easier for them to say yes to you."
+  >
+    <Mockup slot="visual" tool="spambank" eager />
+  </BrandHero>
+
+  <section class="sec" id="how">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>One address they can hand out without wincing</h2>
+        <p class="lede">
+          SpamBank lives inside the three apps, so there is nothing else to install. It also has its
+          own site, spambank.gaiada.com.
+        </p>
+        <div class="gap">
+          <AddressCard />
+        </div>
+      </div>
+      <ol class="steps" data-reveal="2">
+        {steps.map((s) => (
+          <li>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec tint" id="filtered">
+    <div class="wrap split flip filtered">
+      <div class="vis" data-reveal>
+        <MailMock view="junk" />
+      </div>
+      <div>
+        <h2 data-reveal>The junk goes somewhere they never have to look</h2>
+        <ul class="ledger biz" data-reveal="2">
+          {filtered.map((x) => (
+            <li>
+              <span>{x.k}</span>
+              <span>{x.v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="everywhere">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div data-reveal>
+          <h2>Same mail, whichever app they open</h2>
+        </div>
+        <p class="lede" data-reveal="2">
+          Each app dresses it in its own colours. Underneath, it's one mailbox.
+        </p>
+      </div>
+      <div data-reveal>
+        <OneMailbox />
+      </div>
+      <ul class="feats" data-reveal="1">
+        {more.map((m) => (
+          <li>
+            <h3>{m.h}</h3>
+            <p>{m.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec night" id="privacy">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>Their mail is their business</h2>
+        <p class="lede">
+          SpamBank keeps an inbox clean and stops there. These are the rules it runs on.
+        </p>
+      </div>
+      <ul class="ticks" data-reveal="2">
+        {promises.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="gives">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>What SpamBank passes to GOD: nothing from anyone's mail</h2>
+        <p class="lede">
+          It's the one brand that adds nothing to the picture. Its job is to keep members happy to
+          hear from you.
+        </p>
+      </div>
+      <AddsStays
+        name="SpamBank"
+        adds={["Nothing from your mail"]}
+        stays={[
+          "What's in their email. GOD never reads or uses it",
+          "The mailbox itself, erased when the YourTal account is deleted",
+        ]}
+        addsNote="It keeps the real inbox clean, and that's all it's for."
+        staysNote="A ring marks what never leaves."
+      />
+      <p class="small note" data-reveal>
+        <a class="go" href="/trust-and-privacy/">
+          How we handle data
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec tint" id="where">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div data-reveal>
+          <h2>Inside all three apps</h2>
+        </div>
+        <p class="lede" data-reveal="2">
+          Members open Mail in whichever one they use. Same mailbox, every time.
+        </p>
+      </div>
+      <ul class="where" data-reveal>
+        {where.map((w) => {
+          return (
+            <li data-brand={w.key}>
+              <BrandMark brand={w.key} name={w.name} />
+              <a class="go" href={w.href} rel="noopener">
+                {w.host}
+                <span class="visually-hidden"> ({w.name}'s own site)</span>
+                <Icon name="external" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="status-box" data-reveal>
+        <span class={`status ${spambank.status.kind}`}>{spambank.status.label}</span>
+        <p>SpamBank works on iPhone, Android and the web.</p>
+      </div>
+    </div>
+  </section>
+
+  <Cta
+    title="Reach people who aren't drowning in spam"
+    lede="Tell us who you want to reach and what you want them to do. We'll reply within two business days."
+    primary={{ href: "/contact/", label: "Talk to us" }}
+    secondary={{ href: "/tools/", label: "See all our tools" }}
+  />
+</Base>
+
+<style>
+  .gap {
+    margin-top: 32px;
+  }
+  /* The example address is one long word: let it break on a 320 px screen. */
+  .steps p {
+    overflow-wrap: anywhere;
+  }
+  .vis {
+    display: grid;
+    justify-items: center;
+    padding: 40px 24px;
+    border-radius: 28px;
+    background: var(--paper);
+    min-width: 0;
+  }
+  .filtered {
+    align-items: center;
+  }
+  .biz {
+    margin-top: 28px;
+  }
+  .biz > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 0;
+  }
+  .biz > li > :first-child {
+    font-weight: 580;
+  }
+  .feats {
+    margin-top: 48px;
+  }
+  .note {
+    margin-top: 40px;
+  }
+  .where {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .where li {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--card);
+  }
+  .status-box {
+    display: grid;
+    gap: 12px;
+    max-width: 46rem;
+    margin-top: 40px;
+  }
+  .status-box p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 960px) {
+    .vis {
+      padding: 32px 16px;
+    }
+    .where {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

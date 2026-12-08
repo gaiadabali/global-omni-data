@@ -1,0 +1,75 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { BRANDS } from "../lib/brands";
+import { CONTACT_EMAIL } from "../lib/site";
+---
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <Logo height={48} />
+        <p>
+          The Australian group behind Free Tax Returns, SnapApps, SpamBank and YourTal. We put
+          businesses in front of people who take part, and keep who they are to ourselves.
+        </p>
+      </div>
+      <div>
+        <h2>Our tools</h2>
+        <ul class="brandlist">
+          {BRANDS.map((b) => (
+            <li>
+              <a href={b.page}>{b.name}</a>
+              {b.href ? (
+                <a class="ext" href={b.href} rel="noopener">
+                  <span class="visually-hidden">Visit </span>
+                  {b.host}
+                  <span class="visually-hidden"> ({b.name}'s own site)</span>
+                  <Icon name="external" />
+                </a>
+              ) : (
+                <span class="ext">Inside the three apps</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>GOD</h2>
+        <ul>
+          <li>
+            <a href="/brand-marketing/">Brand marketing</a>
+          </li>
+          <li>
+            <a href="/how-it-works/">How it works</a>
+          </li>
+          <li>
+            <a href="/responsibility/">Responsibility</a>
+          </li>
+          <li>
+            <a href="/contact/">Contact</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2>Trust and privacy</h2>
+        <ul>
+          <li>
+            <a href="/trust-and-privacy/">Trust and privacy</a>
+          </li>
+          <li>
+            <a href="/privacy-notice/">Group Privacy Notice</a>
+          </li>
+          <li>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Global Omni Data</span>
+      <a href="https://dashboard.god.gaiada.com">Staff sign-in</a>
+    </div>
+  </div>
+</footer>
