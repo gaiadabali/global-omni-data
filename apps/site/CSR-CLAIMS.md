@@ -2,6 +2,8 @@
 
 > **2026-12-08:** privacy, governance and product-rule rows (A8 to A13, A27 to A30, B5) moved to `/trust-and-privacy/` or were removed; the page now covers corporate responsibility only. Rows below are kept for their sources.
 
+> **2026-12-08 (owner decision):** the "Not written down yet" placeholders are gone. The page now has a "Where we want to put our effort" section (local growth, youth activities, the environment, social good) and the environment promises read "We want to". Every line there is a direction, not a fact: no amounts, programme names, partners, dates or past achievements. Rows A1 to A7, A14 to A26 are unchanged; the direction lines have no source row because they claim nothing.
+
 Written 2026-11-27 on branch `fe/csr`. Every statement on `src/pages/responsibility.astro` is listed here, either as a
 **verified fact** with where it was checked, or as a **draft commitment, founder to approve** with its exact wording.
 Nothing goes live until the founder has approved the commitments line by line (TASKS 9.3.i). The page makes no carbon

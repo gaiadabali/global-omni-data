@@ -52,7 +52,11 @@ const CARDS = [
     kicker: "Trust and privacy",
     title: "Trust is a rule, not a promise",
   },
-  { file: "og/responsibility.png", kicker: "CSR and sustainability", title: "Our responsibility" },
+  {
+    file: "og/responsibility.png",
+    kicker: "Responsibility",
+    title: "Doing some good where we work",
+  },
   { file: "og/contact.png", kicker: "Talk to us", title: "Ask a question about your market" },
 ];
 
