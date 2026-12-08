@@ -1,19 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
-import GroupDiagram from "../../components/GroupDiagram.astro";
 import BrandLockup from "../../components/BrandLockup.astro";
 import BrandLinks from "../../components/BrandLinks.astro";
-import EntryForm from "../../components/EntryForm.astro";
-import Phone from "../../components/Phone.astro";
-import Browser from "../../components/Browser.astro";
+import Mockup from "../../components/Mockup.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { BRANDS, brand } from "../../lib/brands";
 import { NOTICE } from "../../lib/notice";
-import saDashboard from "../../assets/screens/snapapp-dashboard.webp";
-import ytMailPhone from "../../assets/screens/yourtal-mail-phone.webp";
-import ftrWorksheet from "../../assets/screens/ftr-worksheet.webp";
 
 const yourtal = brand("yourtal");
 const snapapp = brand("snapapp");
@@ -48,21 +42,19 @@ const stays = [
 ---
 
 <Base
-  title="Our brands: Free Tax Returns, SnapApps, SpamBank and YourTal | GOD (Global Omni Data)"
-  description="Four brands people use for their tax, their receipts, their inbox and their rewards. Each tells you something different about your customers, and they share one sign-in and one set of privacy rules."
-  ogImage="/og/brands.png"
+  title="Our tools: Free Tax Returns, SnapApps, SpamBank and YourTal | GOD (Global Omni Data)"
+  description="Four tools people use for their tax, their receipts, their inbox and their rewards. Each tells you something different about your customers, and they share one sign-in and one set of privacy rules."
+  ogImage="/og/tools.png"
 >
   <PageHero
-    title="Four brands people actually use"
-    lede="Nobody downloads a tax app or a receipt scanner to do you a favour. They use ours because each one saves them money or hassle. That's how they end up in your campaign, and why they turn up."
-    crumbs={[{ href: "/", label: "Home" }, { label: "Our brands" }]}
-  >
-    <GroupDiagram slot="visual" />
-  </PageHero>
+    title="Four tools people actually use"
+    lede="Nobody downloads a tax app or a receipt scanner to do you a favour. They use our tools because each one saves them money or hassle. That's how they end up in your campaign, and why they turn up."
+    crumbs={[{ href: "/", label: "Home" }, { label: "Our tools" }]}
+  />
 
   <section class="sec" id="brands">
     <div class="wrap">
-      <h2 class="visually-hidden">The four brands</h2>
+      <h2 class="visually-hidden">The four tools</h2>
       <div class="panels">
         <article data-brand="ftr" class="panel split" data-reveal>
           <div class="panel-text">
@@ -81,11 +73,7 @@ const stays = [
             <BrandLinks brand="ftr" />
           </div>
           <div class="panel-visual">
-            <Phone
-              src={ftrWorksheet}
-              alt="Free Tax Returns on a phone, step 1 of 3: “Let's build your profile”, an empty form for name, email and date of birth"
-              caption="freetaxreturns.com.au/worksheet"
-            />
+            <Mockup tool="ftr" />
           </div>
         </article>
 
@@ -106,12 +94,7 @@ const stays = [
             <BrandLinks brand="snapapp" />
           </div>
           <div class="panel-visual">
-            <Browser
-              src={saDashboard}
-              alt="The SnapApps web app overview: spending this month, what's left in the budget, bars by category and the top shops"
-              url="app.snapapps.gaiada.com"
-              natural
-            />
+            <Mockup tool="snapapps" />
           </div>
         </article>
 
@@ -132,10 +115,7 @@ const stays = [
             <BrandLinks brand="spambank" />
           </div>
           <div class="panel-visual">
-            <Phone
-              src={ytMailPhone}
-              alt="SpamBank's mailbox inside YourTal on a phone: the address geewizduck@yourtal.gaiada.com at the top and the Spam folder holding mail kept out of the inbox"
-            />
+            <Mockup tool="spambank" />
           </div>
         </article>
 
@@ -156,7 +136,7 @@ const stays = [
             <BrandLinks brand="yourtal" />
           </div>
           <div class="panel-visual">
-            <EntryForm />
+            <Mockup tool="yourtal" />
           </div>
         </article>
       </div>

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
 import AddsStays from "../../components/AddsStays.astro";
 import Phone from "../../components/Phone.astro";
 import Browser from "../../components/Browser.astro";
@@ -9,7 +10,6 @@ import Icon from "../../components/Icon.astro";
 import ftrLodge from "../../assets/screens/ftr-lodge-desktop.webp";
 import ftrCar from "../../assets/screens/ftr-car.webp";
 import ftrWorksheet from "../../assets/screens/ftr-worksheet.webp";
-import ftrWorksheetDesktop from "../../assets/screens/ftr-worksheet-desktop.webp";
 import PhotoSlot from "../../components/PhotoSlot.astro";
 
 const steps = [
@@ -74,14 +74,7 @@ const lodge = [
     title="A bigger tax refund, and nobody pays a fee"
     lede="Free Tax Returns walks Australian workers through every deduction their job allows, with 40-odd years of chartered accounting behind the questions. They get a bigger refund. You learn what your customers do for a living and which income bracket they sit in, counted in groups."
   >
-    <Browser
-      slot="visual"
-      src={ftrWorksheetDesktop}
-      alt="The Free Tax Returns worksheet, step 1 of 3: “Let's build your profile”, with empty fields for first name and email"
-      url="freetaxreturns.com.au/worksheet"
-      natural
-      eager
-    />
+    <Mockup slot="visual" tool="ftr" eager />
   </BrandHero>
 
   <section class="sec" id="how">
@@ -187,7 +180,7 @@ const lodge = [
           <li>SnapApps users can import their deduction file and check it line by line.</li>
         </ul>
         <p class="stack" data-reveal="3">
-          <a class="go" href="/brands/snapapp/">
+          <a class="go" href="/tools/snapapp/">
             About SnapApps
             <Icon name="arrow" />
           </a>
@@ -229,7 +222,7 @@ const lodge = [
         staysNote="A ring marks what never leaves."
       />
       <p class="small note" data-reveal>
-        <a class="go" href="/privacy/">
+        <a class="go" href="/trust-and-privacy/">
           How we handle data
           <Icon name="arrow" />
         </a>
@@ -241,7 +234,7 @@ const lodge = [
     title="After nurses in Newcastle, or sparkies in Perth?"
     lede="Occupation is the part of the picture Free Tax Returns adds. Tell us who you're after and we'll tell you how many of them we can put in front of you."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/for-brands/", label: "What you get" }}
+    secondary={{ href: "/brand-marketing/", label: "What you get" }}
   />
 </Base>
 

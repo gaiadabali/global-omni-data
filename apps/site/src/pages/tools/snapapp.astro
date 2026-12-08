@@ -1,16 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
 import AddsStays from "../../components/AddsStays.astro";
 import Phone from "../../components/Phone.astro";
-import Browser from "../../components/Browser.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { brand, sitesFor } from "../../lib/brands";
 import saHow from "../../assets/screens/snapapp-how.webp";
 import saFeatures from "../../assets/screens/snapapp-features.webp";
 import saPricing from "../../assets/screens/snapapp-pricing.webp";
-import saDashboard from "../../assets/screens/snapapp-dashboard.webp";
 import Docket from "../../components/Docket.astro";
 
 const snapapp = brand("snapapp");
@@ -85,14 +84,7 @@ const deductions = [
     title="Receipts, read line by line"
     lede="People photograph a docket and SnapApps reads every line, tracks their spending and keeps a true copy for five years. They get a tidy budget and an easy tax time. You see which suburbs your customers shop in and what they buy, counted in groups."
   >
-    <Browser
-      slot="visual"
-      src={saDashboard}
-      alt="The SnapApps web app overview for November 2026: $1,842.60 spent across 38 receipts, $757.40 left in the budget, spending bars by category and the top shops"
-      url="app.snapapps.gaiada.com"
-      natural
-      eager
-    />
+    <Mockup slot="visual" tool="snapapps" eager />
   </BrandHero>
 
   <section class="sec" id="how">
@@ -224,11 +216,11 @@ const deductions = [
       <div data-reveal>
         <h2>Tax time, already half done</h2>
         <p class="lede">
-          Work receipts go across to Free Tax Returns, our sister brand. Australia only, personal
-          spaces only, and never from a teen account.
+          Work receipts go across to Free Tax Returns, our sister brand. Australia only, and
+          personal spaces only.
         </p>
         <p class="stack">
-          <a class="go" href="/brands/free-tax-returns/">
+          <a class="go" href="/tools/free-tax-returns/">
             About Free Tax Returns
             <Icon name="arrow" />
           </a>
@@ -248,8 +240,6 @@ const deductions = [
         <h2>What SnapApps passes to GOD, and what it keeps</h2>
         <p class="lede">
           People accept the group privacy notice first, and after that you only ever see counts.
-          Teens aged 13 to 17 get in only when a parent invites them; the parent can see the teen's
-          space, and the teen is told.
         </p>
       </div>
       <AddsStays
@@ -267,7 +257,7 @@ const deductions = [
       />
       <p class="small note" data-reveal>
         SnapApps runs on iPhone, Android and the web.
-        <a class="go" href="/privacy/">
+        <a class="go" href="/trust-and-privacy/">
           How we handle data
           <Icon name="arrow" />
         </a>

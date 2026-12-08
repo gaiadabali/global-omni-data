@@ -3,46 +3,40 @@ import BrandMark from "./BrandMark.astro";
 import { BRANDS } from "../lib/brands";
 
 /**
- * How the group fits together. Four brands on the left, each with the one thing it adds; lines run into GOD, where a
- * member's profile is held behind their avatar; one line runs out to your campaign, which sees groups and avatars,
- * never the person. The lines are SVG drawn at one stroke weight and stretch with the layout (non-scaling stroke);
- * on a phone the flow turns vertical.
+ * How the group fits together, drawn top to bottom: your campaign, then GOD (one profile per member, behind their
+ * avatar), then the four apps, each with the one thing it adds. This is the only copy on the site and it lives on
+ * How it works.
+ *
+ * The connectors are plain CSS lines hung off the boxes themselves, so they always meet a box edge at any width:
+ * each app card owns a stub that rises to a shared bus, the bus is made of the cards' own half-width bars, and one
+ * stem joins the bus to the GOD box. At narrow widths the cards stack and the same stubs join a rail on the left.
+ * There is nothing to scale or align by hand, and nothing decorative: every line is a connection.
+ *
+ * Accessibility: the figure is one image with a full text alternative; the visible boxes are hidden from the
+ * accessibility tree so the content is read once, in order.
  */
 const adds: Record<string, string> = {
   ftr: "Their job and income bracket",
   snapapp: "Where they shop, what they buy",
   spambank: "A clean inbox. Nothing from their mail",
-  yourtal: "Their interests, area and age band",
+  yourtal: "Their interests and area",
 };
+
+const alt =
+  "How GOD fits together, from the top. Your campaign reaches the avatar, and results come back in groups, never the person. Below it, GOD holds one profile per member, behind their avatar. Below that, four apps feed the profile. Free Tax Returns adds their job and income bracket. SnapApps adds where they shop and what they buy. SpamBank adds a clean inbox and nothing from their mail. YourTal adds their interests and area.";
 ---
 
-<figure
-  class="gd"
-  aria-label="How GOD fits together: Free Tax Returns adds a member's job and income bracket, SnapApps where they shop and what they buy, SpamBank a clean inbox and nothing from their mail, YourTal their interests, area and age band. All four feed one profile held by GOD behind the member's avatar. Your campaign reaches the avatar and sees results in groups, never the person."
->
-  <div class="gd-in">
-    <ol class="apps" aria-hidden="true">
-      {BRANDS.map((b) => (
-        <li data-brand={b.key}>
-          <BrandMark brand={b.key} name={b.name} />
-          <span>{adds[b.key]}</span>
-        </li>
-      ))}
-    </ol>
+<figure class="gd" role="img" aria-label={alt}>
+  <div class="gd-in" aria-hidden="true">
+    <div class="box you">
+      <p class="h">Your campaign</p>
+      <p class="s">Reaches the avatar. Results come back in groups</p>
+    </div>
 
-    <svg class="wires in" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
-      {[50, 150, 250, 350].map((y) => (
-        <path d={`M0 ${y} C 50 ${y}, 50 200, 100 200`} vector-effect="non-scaling-stroke" />
-      ))}
-    </svg>
-    <svg class="wires down" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">
-      {[50, 150, 250, 350].map((x) => (
-        <path d={`M${x} 0 C ${x} 24, 200 24, 200 48`} vector-effect="non-scaling-stroke" />
-      ))}
-    </svg>
+    <div class="stem"></div>
 
-    <div class="hub" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
+    <div class="box hub">
+      <svg viewBox="0 0 24 24" focusable="false">
         <circle cx="6" cy="6" r="3.2"></circle>
         <circle cx="18" cy="6" r="3.2"></circle>
         <circle cx="6" cy="18" r="3.2"></circle>
@@ -52,55 +46,114 @@ const adds: Record<string, string> = {
       <p class="s">One profile per member, behind their avatar</p>
     </div>
 
-    <svg class="wires out" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 8H94" vector-effect="non-scaling-stroke"></path>
-      <path d="M89 3l6 5-6 5" vector-effect="non-scaling-stroke"></path>
-    </svg>
+    <div class="stem"></div>
 
-    <div class="you" aria-hidden="true">
-      <p class="h">Your campaign</p>
-      <p class="s">Reaches the avatar. Results come back in groups</p>
-      <svg class="dots" viewBox="0 0 112 12">
-        {Array.from({ length: 8 }, (_, i) =>
-          i === 6 ? (
-            <circle class="ring" cx={6 + i * 14} cy="6" r="4" />
-          ) : (
-            <circle class:list={[i < 4 ? "hot" : "dim"]} cx={6 + i * 14} cy="6" r="4.5" />
-          ),
-        )}
-      </svg>
-    </div>
+    <ol class="apps">
+      {BRANDS.map((b) => (
+        <li data-brand={b.key}>
+          <BrandMark brand={b.key} name={b.name} />
+          <span>{adds[b.key]}</span>
+        </li>
+      ))}
+    </ol>
   </div>
 </figure>
 
 <style>
   .gd {
+    --gd-line: var(--ink-3);
+    --gd-w: 2px;
+    --gd-gap: 16px;
+    --gd-rise: 28px;
+    --gd-rail: 20px;
     margin: 0;
     container-type: inline-size;
   }
   .gd-in {
     display: grid;
-    grid-template-columns:
-      minmax(0, 15fr) minmax(32px, 3fr) minmax(0, 9fr) minmax(24px, 2fr)
-      minmax(0, 9fr);
-    align-items: center;
+    max-width: 960px;
+    margin-inline: auto;
   }
+
+  /* The two boxes that are not apps. */
+  .box {
+    padding: 20px 24px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .you {
+    justify-self: center;
+    width: min(100%, 420px);
+    border: 1.5px solid var(--indigo-ink);
+    background: var(--card);
+  }
+  .hub {
+    justify-self: center;
+    width: min(100%, 420px);
+    background: var(--night);
+    color: var(--night-ink);
+  }
+  .hub svg {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 10px;
+    fill: var(--night-ink);
+  }
+  .h {
+    margin: 0 0 4px;
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .s {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .you .h {
+    color: var(--ink);
+  }
+  .you .s {
+    color: var(--ink-2);
+  }
+  .hub .h {
+    color: var(--night-ink);
+  }
+  .hub .s {
+    color: var(--night-ink-2);
+  }
+
+  /* A vertical connector between two boxes, centred. */
+  .stem {
+    height: var(--gd-rise);
+    width: var(--gd-w);
+    margin-inline: auto;
+    background: var(--gd-line);
+  }
+
+  /* The four apps, and the bus above them. */
   .apps {
     display: grid;
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gd-gap);
+    padding: var(--gd-rise) 0 0;
     list-style: none;
+    position: relative;
   }
   .apps li {
+    position: relative;
     display: grid;
-    gap: 6px;
-    padding: 12px 16px;
+    align-content: start;
+    gap: 8px;
+    padding: 14px 16px;
     border: 1px solid var(--line);
-    border-left: 3px solid var(--b-text);
-    border-radius: 10px;
+    border-top: 3px solid var(--b-text);
+    border-radius: 12px;
     background: var(--card);
   }
   .apps li > span:last-child {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--ink-2);
   }
@@ -120,114 +173,73 @@ const adds: Record<string, string> = {
     width: 28px;
     border-radius: 7px;
   }
-  .wires {
-    width: 100%;
-    fill: none;
-    stroke: var(--line-2);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+
+  /* Each card's own stub: from the middle of its top edge up to the bus. */
+  .apps li::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--gd-w) / 2);
+    top: calc(-1 * var(--gd-rise) - 3px);
+    width: var(--gd-w);
+    height: calc(var(--gd-rise) + 3px);
+    background: var(--gd-line);
   }
-  .wires.in {
-    align-self: stretch;
-    height: 100%;
+  /* Each card's share of the bus: from its middle to the middle of the gap beside it, so the bar is continuous. */
+  .apps li::after {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--gd-rise) - 3px);
+    left: calc(-1 * var(--gd-gap) / 2 - 1px);
+    right: calc(-1 * var(--gd-gap) / 2 - 1px);
+    height: var(--gd-w);
+    background: var(--gd-line);
   }
-  .wires.down {
-    display: none;
+  .apps li:first-child::after {
+    left: calc(50% - var(--gd-w) / 2);
   }
-  .wires.out {
-    height: 16px;
-    stroke: var(--indigo-ink);
-  }
-  .hub {
-    padding: 20px;
-    border-radius: 14px;
-    background: var(--night);
-    color: var(--night-ink);
-  }
-  .hub svg {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 12px;
-    fill: var(--night-ink);
-  }
-  .h {
-    margin: 0 0 4px;
-    font-family: var(--f-display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-  .hub .h {
-    color: var(--night-ink);
-  }
-  .s {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.4;
-  }
-  .hub .s {
-    color: var(--night-ink-2);
-  }
-  .you {
-    padding: 20px;
-    border: 1px solid var(--indigo-ink);
-    border-radius: 14px;
-    background: var(--card);
-  }
-  .you .h {
-    color: var(--ink);
-  }
-  .you .s {
-    color: var(--ink-2);
-  }
-  .dots {
-    width: 100%;
-    max-width: 112px;
-    height: auto;
-    margin-top: 14px;
-  }
-  .dots .hot {
-    fill: var(--indigo-ink);
-  }
-  .dots .dim {
-    fill: var(--dot-dim);
-  }
-  .dots .ring {
-    fill: none;
-    stroke: var(--ring);
-    stroke-width: 1.4;
+  .apps li:last-child::after {
+    right: calc(50% - var(--gd-w) / 2);
   }
 
-  @container (max-width: 680px) {
+  /* Narrow: the cards stack and join a rail on the left. */
+  @container (max-width: 640px) {
     .gd-in {
-      grid-template-columns: minmax(0, 1fr);
+      --gd-gap: 12px;
+    }
+    .box,
+    .you,
+    .hub {
+      width: 100%;
+      text-align: left;
+    }
+    .hub svg {
+      margin-inline: 0;
+    }
+    .stem {
+      margin-left: calc(var(--gd-rail) - var(--gd-w) / 2);
     }
     .apps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 0 0 calc(var(--gd-rail) * 2);
     }
-    .wires.in {
-      display: none;
+    .apps li::before {
+      left: calc(-1 * var(--gd-rail) - 1px);
+      top: calc(50% - var(--gd-w) / 2);
+      width: calc(var(--gd-rail) + 1px);
+      height: var(--gd-w);
     }
-    .wires.down {
-      display: block;
-      height: 40px;
+    .apps li::after,
+    .apps li:first-child::after,
+    .apps li:last-child::after {
+      left: calc(-1 * var(--gd-rail) - var(--gd-w) / 2 - 1px);
+      right: auto;
+      top: calc(-1 * var(--gd-gap));
+      width: var(--gd-w);
+      height: calc(50% + var(--gd-gap));
     }
-    .wires.out {
-      display: none;
-    }
-    .you {
-      position: relative;
-      margin-top: 32px;
-    }
-    .you::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: -33px;
-      width: 1.5px;
-      height: 32px;
-      background: var(--indigo-ink);
+    .apps li:first-child::after {
+      top: 0;
+      height: 50%;
     }
   }
 </style>

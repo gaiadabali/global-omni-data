@@ -12,10 +12,6 @@ export const PROMISES = [
     p: "Fewer than 10 people reads “⁠<10”. Sensitive categories need more.",
   },
   {
-    h: "Teens only in twenties",
-    p: "Groups of 20 or more, no profile of a single teen and no ad targeting. Alcohol, vapes, gambling and sensitive categories never appear.",
-  },
-  {
     h: "Tax and bank details stay in Free Tax Returns",
     p: "Tax file numbers, bank details, ID documents and the lines of a return never leave it.",
   },

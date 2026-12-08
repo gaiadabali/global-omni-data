@@ -1,0 +1,44 @@
+---
+import { SECTION_NUMBERS } from "../lib/flags";
+
+/**
+ * The numbered review badge on a home section (see lib/flags.ts). Sections that came from the old About page say
+ * "n · from About". It sits in the top-left corner of its (position: relative) section and is hidden from print.
+ */
+interface Props {
+  n: number;
+  from?: string;
+}
+const { n, from } = Astro.props;
+---
+
+{SECTION_NUMBERS && (
+  <span class="snum" data-section-no={n}>
+    <span class="visually-hidden">Section </span>
+    {n}
+    {from && <span class="snum-from"> · from {from}</span>}
+  </span>
+)}
+
+<style>
+  .snum {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffda00;
+    color: #101529;
+    font: 700 0.9375rem/1.2 var(--f-mono, monospace);
+    box-shadow: 0 0 0 2px #101529;
+    pointer-events: none;
+  }
+  @media print {
+    .snum {
+      display: none;
+    }
+  }
+</style>

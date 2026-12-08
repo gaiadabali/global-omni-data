@@ -4,7 +4,6 @@ import PageHero from "../components/PageHero.astro";
 import CatchmentReport from "../components/CatchmentReport.astro";
 import CampaignFunnel from "../components/CampaignFunnel.astro";
 import PhotoSlot from "../components/PhotoSlot.astro";
-import DotField from "../components/DotField.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
 
@@ -16,7 +15,7 @@ const areas = [
   },
   {
     h: "Who they are",
-    p: "Age band, occupation and income bracket, from YourTal sign-ups and the jobs people pick in Free Tax Returns.",
+    p: "Occupation and income bracket, from the jobs people pick in Free Tax Returns, alongside the interests and area they give YourTal.",
   },
   {
     h: "Segments",
@@ -31,8 +30,8 @@ const areas = [
     p: "How often they come back, how that changes between your sites, and what they spend, in bands.",
   },
   {
-    h: "Teen markets",
-    p: "For kids' and youth brands, the same views built from real activity. Every figure covers at least 20 teens, and no profile of a single teen exists.",
+    h: "Campaign results",
+    p: "Question by question: who reached it, who tried it and who got it right. Counted in groups, never as a list of names.",
   },
 ];
 
@@ -81,7 +80,7 @@ const engage = [
   },
   {
     h: "You get the answer",
-    p: "Counts and shares by area, age band, occupation and segment, or a campaign result question by question. Anything under 10 reads “⁠<10”.",
+    p: "Counts and shares by area, occupation and segment, or a campaign result question by question. Anything under 10 reads “⁠<10”.",
   },
   {
     h: "Then the next question",
@@ -96,7 +95,7 @@ const rules = [
   },
   {
     b: "“⁠<10” for small groups",
-    s: "Any group under 10 shows as “⁠<10”. Teens and sensitive categories need 20.",
+    s: "Any group under 10 shows as “⁠<10”. Sensitive categories need 20.",
   },
   {
     b: "No real contact details",
@@ -110,14 +109,14 @@ const rules = [
 ---
 
 <Base
-  title="For brands: paid participation and a clear view of your market | GOD (Global Omni Data)"
+  title="Brand marketing: paid participation and a clear view of your market | GOD (Global Omni Data)"
   description="Pick who takes part, pay for the ones who do, and see your market in groups: catchments, occupations, spending and question-by-question campaign results."
-  ogImage="/og/for-brands.png"
+  ogImage="/og/brand-marketing.png"
 >
   <PageHero
     title="The longer version, for whoever signs off the budget"
     lede="You pick who takes part and pay for the ones who actually do. Then you get two kinds of answer: how the campaign went, question by question, and what your market looks like, suburb by suburb. Always in groups."
-    crumbs={[{ href: "/", label: "Home" }, { label: "For brands" }]}
+    crumbs={[{ href: "/", label: "Home" }, { label: "Brand marketing" }]}
   >
     <a class="btn btn-primary" href="/contact/">
       Ask us something
@@ -186,32 +185,6 @@ const rules = [
           </article>
         ))}
       </div>
-
-      <article class="youth" data-reveal>
-        <div>
-          <h3>Kids' and youth brands</h3>
-          <p class="q">
-            How big is the teen market in our suburbs, and what do teens there spend on?
-          </p>
-          <p>
-            We answer in groups of at least 20 teens aged 13 to 17. Alcohol, vapes, gambling and
-            other sensitive categories never show up, no profile of a single teen exists, and nobody
-            uses GOD data to pick the ads a teen sees.
-          </p>
-          <a class="go" href="/privacy/#teens">
-            The teen rules in full
-            <Icon name="arrow" />
-          </a>
-        </div>
-        <div class="youth-viz">
-          <DotField
-            cols={10}
-            rows={6}
-            label="A grid of dots, each a group of at least twenty teens, with one hollow ring for a group too small to show"
-          />
-          <p class="meta">Each dot is a group of 20 or more. The ring reads “&#8288;&lt;20”.</p>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -311,27 +284,6 @@ const rules = [
     font-size: 0.9375rem;
   }
 
-  .youth {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 48px;
-    align-items: center;
-    margin-top: 56px;
-    padding: 40px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    background: var(--card);
-  }
-  .youth h3 {
-    margin-bottom: 8px;
-  }
-  .youth p:not(.q):not(.meta) {
-    color: var(--ink-2);
-    margin-bottom: 20px;
-  }
-  .youth-viz .meta {
-    margin-top: 12px;
-  }
   .top {
     align-items: start;
   }
@@ -343,10 +295,6 @@ const rules = [
     .inds {
       grid-template-columns: minmax(0, 1fr);
       gap: 48px;
-    }
-    .youth {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 28px 24px;
     }
   }
   @media (max-width: 600px) {

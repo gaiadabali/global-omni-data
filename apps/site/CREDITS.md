@@ -13,14 +13,14 @@ were removed in the redesign, on the owner's instruction: no stock or AI imagery
 
 `src/assets/screens/` holds screens of the GOD brands' own products. No third-party licence applies.
 
-| File                                                                | Source                                                                                                                                                   | Used on                     |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `snapapp-dashboard.webp`                                            | `god/brand-assets/screenshots` web-dashboard-light-after, resized to 1360x800 (2026-12-04)                                                               | SnapApps hero, Our brands   |
-| `yourtal-mail-spam.webp`                                            | `god/brand-assets/screenshots` after-mail-spam-1280-light, cropped to 660 px high so the unbuilt "Deliver a message" button is out of frame (2026-12-04) | SpamBank hero               |
-| `yourtal-mail-phone.webp`                                           | same set, phone mail screen, 390x844 (2026-12-04)                                                                                                        | Our brands (SpamBank panel) |
-| `ftr-worksheet-desktop.webp`                                        | same set, Free Tax Returns worksheet, cropped to 1280x520 to leave out a US-format date field (2026-12-04)                                               | Free Tax Returns hero       |
-| `snapapp-how.webp`, `snapapp-features.webp`, `snapapp-pricing.webp` | https://snapapp.gaiada.com/how-it-works, /features, /pricing (390 px), captured 2026-11-27                                                               | SnapApps                    |
-| `ftr-car.webp`, `ftr-worksheet.webp`, `ftr-lodge-desktop.webp`      | https://freetaxreturns.com.au/claim-your-car, /worksheet, /free-lodgement, captured 2026-11-27                                                           | Free Tax Returns            |
+| File                                                                | Source                                                                                                                                                   | Used on                    |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `snapapp-dashboard.webp`                                            | `god/brand-assets/screenshots` web-dashboard-light-after, resized to 1360x800 (2026-12-04)                                                               | SnapApps hero, Our tools   |
+| `yourtal-mail-spam.webp`                                            | `god/brand-assets/screenshots` after-mail-spam-1280-light, cropped to 660 px high so the unbuilt "Deliver a message" button is out of frame (2026-12-04) | SpamBank hero              |
+| `yourtal-mail-phone.webp`                                           | same set, phone mail screen, 390x844 (2026-12-04)                                                                                                        | Our tools (SpamBank panel) |
+| `ftr-worksheet-desktop.webp`                                        | same set, Free Tax Returns worksheet, cropped to 1280x520 to leave out a US-format date field (2026-12-04)                                               | Free Tax Returns hero      |
+| `snapapp-how.webp`, `snapapp-features.webp`, `snapapp-pricing.webp` | https://snapapp.gaiada.com/how-it-works, /features, /pricing (390 px), captured 2026-11-27                                                               | SnapApps                   |
+| `ftr-car.webp`, `ftr-worksheet.webp`, `ftr-lodge-desktop.webp`      | https://freetaxreturns.com.au/claim-your-car, /worksheet, /free-lodgement, captured 2026-11-27                                                           | Free Tax Returns           |
 
 The screens show sample or demo data only: SnapApps' fictional demo user and made-up receipts, an empty tax form, and made-up
 mail. [UNVERIFIED] that each brand-assets shot matches the live product today. The mail, library, tender, entry form,
@@ -56,7 +56,7 @@ and always sit on Charcoal `#363636`; the Free Tax Returns marks sit on navy (he
 whose arrow is navy); SnapApps' orange logo sits on white, or on Ink `#0F172A` in dark mode.
 
 Names: the founder renamed the brand "SnapApps" on 2026-11-27 to match its logo, which reads "SNAP APPS". The site's text
-name is "SnapApps" and is the logo's alt text. Addresses (snapapp.gaiada.com), the page path (/brands/snapapp/) and code
+name is "SnapApps" and is the logo's alt text. Addresses (snapapp.gaiada.com), the page path (/tools/snapapp/) and code
 keys stay "snapapp".
 The Free Tax Returns logo includes the line "Bigger refund guaranteed". It is part of the approved artwork, so it appears
 with the logo; the site's own copy makes no such claim (see REDESIGN.md section 7).

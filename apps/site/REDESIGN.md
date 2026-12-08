@@ -59,23 +59,23 @@ heroes, no bento grids, no equal three-card rows unless the three things truly a
 
 ## 2. Sitemap
 
-| Path                        | Page                                                      | In the main nav     |
-| --------------------------- | --------------------------------------------------------- | ------------------- |
-| `/`                         | Home                                                      | logo                |
-| `/brands/`                  | Our brands (overview of the four)                         | "Our brands"        |
-| `/brands/yourtal/`          | YourTal                                                   | via Our brands      |
-| `/brands/snapapp/`          | SnapApps                                                  | via Our brands      |
-| `/brands/free-tax-returns/` | Free Tax Returns                                          | via Our brands      |
-| `/brands/spambank/`         | Spambank (added 2026-11-27, section 8)                    | via Our brands      |
-| `/for-brands/`              | Insight for brands                                        | "For brands"        |
-| `/how-it-works/`            | How it works: the data journey and the safeguards         | "How it works"      |
-| `/privacy/`                 | Trust & privacy: principles, the teen standard, security  | "Trust"             |
-| `/privacy-notice/`          | Group Privacy Notice v1.0 (adult text and #teens section) | footer              |
-| `/about/`                   | About GOD                                                 | "About"             |
-| `/contact/`                 | Contact                                                   | button "Talk to us" |
-| `/404.html`                 | Not found                                                 | none                |
+| Path                       | Page                                                      | In the main nav     |
+| -------------------------- | --------------------------------------------------------- | ------------------- |
+| `/`                        | Home                                                      | logo                |
+| `/tools/`                  | Our tools (overview of the four)                          | "Our tools"         |
+| `/tools/yourtal/`          | YourTal                                                   | via Our tools       |
+| `/tools/snapapp/`          | SnapApps                                                  | via Our tools       |
+| `/tools/free-tax-returns/` | Free Tax Returns                                          | via Our tools       |
+| `/tools/spambank/`         | Spambank (added 2026-11-27, section 8)                    | via Our tools       |
+| `/brand-marketing/`        | Insight for brands                                        | "Brand marketing"   |
+| `/how-it-works/`           | How it works: the data journey and the safeguards         | "How it works"      |
+| `/trust-and-privacy/`      | Trust & privacy: principles, the teen standard, security  | "Trust"             |
+| `/privacy-notice/`         | Group Privacy Notice v1.0 (adult text and #teens section) | footer              |
+| `/about/`                  | About GOD                                                 | "About"             |
+| `/contact/`                | Contact                                                   | button "Talk to us" |
+| `/404.html`                | Not found                                                 | none                |
 
-The old footer linked `/privacy/#notice`, so the notice gets its own placeholder page. `/brands/` keeps its URL.
+The old footer linked `/trust-and-privacy/#notice`, so the notice gets its own placeholder page. `/tools/` keeps its URL.
 
 ## 3. Pages and draft copy
 
@@ -130,7 +130,7 @@ buttons.
    you want to know. We reply within two business days with what a report would cover, what it would cost and how
    long it would take. Actions: **Start a conversation** · **See a sample report**.
 
-### 3.2 Our brands `/brands/`
+### 3.2 Our tools `/tools/`
 
 1. Page head: **Three apps people choose for their own reasons** / Each one solves a real problem: rewards from
    local businesses, receipts that file themselves, a tax refund nobody missed. GOD connects them with one sign-in,
@@ -143,7 +143,7 @@ buttons.
    images are never copied to GOD).
 5. Call to action.
 
-### 3.3 YourTal `/brands/yourtal/`
+### 3.3 YourTal `/tools/yourtal/`
 
 1. Hero: mark, **YourTal**, h1 **Rewards for paying attention, spent where you live**. Lede: YourTal is a video app
    for local businesses and the people who live near them. Viewers watch, answer a question or two and earn points
@@ -162,7 +162,7 @@ buttons.
    What it never shares: anything for ad targeting of teens.
 7. Screens note: screens are from YourTal's staging app, which runs on demo data.
 
-### 3.4 SnapApps `/brands/snapapp/`
+### 3.4 SnapApps `/tools/snapapp/`
 
 1. Hero: h1 **The receipt app that reads every line** (SnapApps' own line). Lede: Photograph a docket. SnapApps reads
    each line, splits GST-free from taxable, checks it is a valid tax invoice and keeps a true copy for five years.
@@ -181,7 +181,7 @@ buttons.
    what they buy by category, spending in bands. It never uses your phone's location; photo GPS is stripped.
 8. Status: Android beta, iPhone in development.
 
-### 3.5 Free Tax Returns `/brands/free-tax-returns/`
+### 3.5 Free Tax Returns `/tools/free-tax-returns/`
 
 1. Hero: h1 **A free worksheet for every deduction you're owed**. Lede: Free Tax Returns helps Australian workers
    find every legal deduction for their occupation, then copy the exact totals into their own return on myGov. No
@@ -196,7 +196,7 @@ buttons.
    numbers, bank details, identity documents and the lines of a return.
 6. Phone frame: the profile questionnaire.
 
-### 3.6 For brands `/for-brands/`
+### 3.6 Brand marketing `/brand-marketing/`
 
 1. Hero: **See your market. Never the people in it.** Lede: GOD reports what Australians do in the real world:
    where they live, where they shop, what else they buy and who they are. Every figure is an aggregate.
@@ -225,7 +225,7 @@ buttons.
 5. **The public site holds nothing**: god.gaiada.com is a static site with no access to data.
 6. Call to action.
 
-### 3.8 Trust & privacy `/privacy/`
+### 3.8 Trust & privacy `/trust-and-privacy/`
 
 1. Hero: **Trust is a rule, not a promise** / People choose to take part. Brands get totals. Staff access is narrow
    and recorded. The rules are written into the software, not left to good intentions.
@@ -304,7 +304,7 @@ place a brand colour is written, with light and dark values, checked by `src/lib
   square.
 - **Brand page hero.** Logo plate above the h1; a "stage" plate in the brand colour behind the device frame (orange for
   SnapApps with Ink captions, Charcoal for YourTal, navy for Free Tax Returns, each with a short accent rule inside); a
-  primary "Visit <host>" button in the brand fill. Brand cards (home, /brands/) use the quiet tint of the brand colour
+  primary "Visit <host>" button in the brand fill. Brand cards (home, /tools/) use the quiet tint of the brand colour
   behind the device instead of the full stage.
 - **Links to each brand's own site.** Every brand card, every brand hero and the footer carry a "Visit <host>" link with
   `target="_blank"`, `rel="noopener"` and a hidden note in the accessible name ("opens YourTal's own site in a new tab").
@@ -383,7 +383,7 @@ senders, and the caption says so. They use fixed light colours (`--sbui-*`) beca
 
 - The Group Privacy Notice (`/privacy-notice/`, v1.0) names three brands and does not mention Spambank or mailboxes. It is a
   legal text; the owner and the lawyer decide how it covers Spambank. The site does not edit it for this.
-- `/for-brands/`, `/privacy/` and `/how-it-works/` still describe the three apps, which is right: Spambank adds nothing to
+- `/brand-marketing/`, `/trust-and-privacy/` and `/how-it-works/` still describe the three apps, which is right: Spambank adds nothing to
   the counts.
 
 ## 6. Content sources

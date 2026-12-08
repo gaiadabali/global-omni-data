@@ -9,17 +9,16 @@ export interface NavItem {
 
 /** The main navigation. The logo links home; "Talk to us" renders as the header's one button. */
 export const NAV: NavItem[] = [
-  { href: "/brands/", label: "Our brands" },
-  { href: "/for-brands/", label: "For brands" },
+  { href: "/tools/", label: "Our tools" },
+  { href: "/brand-marketing/", label: "Brand marketing" },
   { href: "/how-it-works/", label: "How it works" },
-  { href: "/privacy/", label: "Trust" },
-  { href: "/about/", label: "About" },
+  { href: "/trust-and-privacy/", label: "Trust and privacy" },
   { href: "/contact/", label: "Talk to us" },
 ];
 
 export const CONTACT_EMAIL = "hello@god.gaiada.com";
 
-/** Strip a trailing slash so "/about/" and "/about" compare equal. */
+/** Strip a trailing slash so "/contact/" and "/contact" compare equal. */
 export function normalisePath(path: string): string {
   const p = path.split(/[?#]/)[0] ?? "/";
   return p.length > 1 ? p.replace(/\/+$/, "") : "/";
@@ -29,7 +28,7 @@ export function isCurrent(navHref: string, pathname: string): boolean {
   return normalisePath(navHref) === normalisePath(pathname);
 }
 
-/** True on a page inside a nav item's section, such as /brands/yourtal/ under "Our brands". */
+/** True on a page inside a nav item's section, such as /tools/yourtal/ under "Our tools". */
 export function inSection(navHref: string, pathname: string): boolean {
   const nav = normalisePath(navHref);
   const p = normalisePath(pathname);

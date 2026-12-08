@@ -12,8 +12,8 @@ or on the laptop.
 | @axe-core/playwright (axe-core 4.14.1)              | 4.14.1  | same folder                                                        |
 | Chromium, from `mcr.microsoft.com/playwright:v1.65.1-noble` | 1.65.1  | throwaway `docker run --rm`                                |
 
-- Pages: all 12 (`/`, `/brands/`, the three brand pages, `/for-brands/`, `/how-it-works/`, `/privacy/`,
-  `/privacy-notice/`, `/about/`, `/contact/`, `/404.html`).
+- Pages: all 12 (`/`, `/tools/`, the three brand pages, `/brand-marketing/`, `/how-it-works/`, `/trust-and-privacy/`,
+  `/privacy-notice/`, `/contact/`, `/404.html`).
 - Lighthouse: Performance, Accessibility, Best Practices, SEO. Mobile (Lighthouse's default profile: 4x CPU, slow 4G)
   and desktop (10 Mbit/s, no CPU throttle). Three runs per page and form factor. The first table shows the median run;
   the second shows all three performance runs, because one run on a shared box can swing by 10 points.
@@ -37,7 +37,7 @@ Scores are Performance / Accessibility / Best Practices / SEO.
 | yourtal          | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
 | snapapp          | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.001             | 0.000            |
 | free-tax-returns | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
-| for-brands       | 100 / 100 / 100 / 69  | 98 / 100 / 100 / 69   | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
+| brand-marketing       | 100 / 100 / 100 / 69  | 98 / 100 / 100 / 69   | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
 | how-it-works     | 98 / 100 / 100 / 69   | 99 / 100 / 100 / 69   | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
 | privacy          | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.000             | 0.000            |
 | privacy-notice   | 94 / 100 / 100 / 69   | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 100 / 100 / 100 / 69  | 0          | 0         | 0.145             | 0.000            |
@@ -56,7 +56,7 @@ Mobile performance, the three runs (lowest / middle / highest):
 | yourtal          | 100/100/100      | 100/100/100                                | 100/100/100 |
 | snapapp          | 100/100/100      | 100/100/100                                | 100/100/100 |
 | free-tax-returns | 100/100/100      | 91/100/100                                 | 100/100/100 |
-| for-brands       | 98/100/100       | 98/99/99                                   | 91/98/98    |
+| brand-marketing       | 98/100/100       | 98/99/99                                   | 91/98/98    |
 | how-it-works     | 93/98/99         | 95/99/99                                   | 99/99/99    |
 | privacy          | 100/100/100      | 100/100/100                                | 100/100/100 |
 | privacy-notice   | 94/94/94         | 94/94/94                                   | 100/100/100 |
@@ -65,7 +65,7 @@ Mobile performance, the three runs (lowest / middle / highest):
 | 404              | 100/100/100      | 100/100/100                                | 100/100/100 |
 
 Staging runs are noisier because the box also serves everything else. The `privacy-notice` 94 is real and repeats on
-every run: it comes from layout shift (below). The one 91 on `for-brands` is a single slow run. Two follow-up checks
+every run: it comes from layout shift (below). The one 91 on `brand-marketing` is a single slow run. Two follow-up checks
 found no regression there: five runs with and without the new `fetchpriority` gave the same 98, and the old and new
 builds run back to back gave the same LCP (about 2.2 s, a below-the-text hero photo on a slow-4G phone profile).
 
@@ -90,7 +90,7 @@ element, which axe lists under "needs review"). Checked by hand against the toke
 ## What was fixed
 
 1. **Layout shift from the font swap** (the one real finding). Newsreader, Inter and IBM Plex Mono arrive after first
-   paint and the page rewrapped: CLS 0.145 on `/privacy-notice/` (mobile 94), about 0.03 on `/about/` and `/brands/`.
+   paint and the page rewrapped: CLS 0.145 on `/privacy-notice/` (mobile 94), about 0.03 on `/about/` and `/tools/`.
    `fonts.css` now has metric-matched fallback faces (`Newsreader Fallback`, `Inter Fallback` in three weight ranges,
    `IBM Plex Mono Fallback`) built from `local()` fonts with `size-adjust`, `ascent-override` and `descent-override`.
    The scales were measured in Chromium against the built fonts, then tuned by sweeping the scale and counting headings
@@ -98,8 +98,8 @@ element, which axe lists under "needs review"). Checked by hand against the toke
 2. **`ch` limits on headings.** `max-width` on the hero headings was in `ch`, and one `ch` is 14% wider in Newsreader than
    in its fallback, so a headline broke over three lines and then two. Replaced with the equal `em` value (0.57em per
    `ch`), so the settled layout is the same (`global.css`, `index.astro`, `404.astro`).
-3. **LCP image priority.** The hero image on the brand pages and `/for-brands/` is the LCP element and Lighthouse said
-   `fetchpriority=high` was missing. `Phone`, `Browser` and the `/for-brands/` hero now set it when they are `eager`.
+3. **LCP image priority.** The hero image on the brand pages and `/brand-marketing/` is the LCP element and Lighthouse said
+   `fetchpriority=high` was missing. `Phone`, `Browser` and the `/brand-marketing/` hero now set it when they are `eager`.
 4. **Images.** `Picture` fallbacks are WebP instead of 0.5 to 1 MB PNG and JPEG files that no current browser downloads:
    `dist` goes from 32 MB to 12 MB. The browser mock gets a 768w step so a phone does not fetch the 960w file. The logo
    is WebP q80 (Lighthouse "image delivery" saving of 13 to 19 KiB per page).
@@ -111,7 +111,7 @@ in both themes, and Lighthouse Accessibility 100 and Best Practices 100 on every
 ## What is left
 
 - **Font-swap shift is not zero in every case.** Under a harsher test than Lighthouse (slow network and 4x CPU), two
-  pages still move once: CLS 0.084 on `/privacy/` and `/for-brands/` at 412 px wide, under the 0.1 "good" limit. The two
+  pages still move once: CLS 0.084 on `/trust-and-privacy/` and `/brand-marketing/` at 412 px wide, under the 0.1 "good" limit. The two
   hero buttons sit within 3 px of the wrap point, so the 2% difference between the fallback font and Inter flips them
   from one row to two. One fixed fallback cannot match every string. Stacking the buttons on phones would remove it, but
   that is a design change, so it is left for the owner.

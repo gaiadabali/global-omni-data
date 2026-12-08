@@ -1,0 +1,26 @@
+---
+import Browser from "./Browser.astro";
+import Phone from "./Phone.astro";
+import { MOCKUPS, type ToolKey } from "../lib/mockups";
+
+/**
+ * A tool's picture in the right frame. The frame type ("web" or "phone") and the image both come from the single map
+ * in lib/mockups.ts, so swapping in a new mockup never touches a page.
+ */
+interface Props {
+  tool: ToolKey;
+  eager?: boolean;
+  caption?: string;
+  /** Phone frames only. */
+  size?: "md" | "sm";
+}
+
+const { tool, eager = false, caption, size = "md" } = Astro.props;
+const m = MOCKUPS[tool];
+---
+
+{m.kind === "web" ? (
+  <Browser src={m.src} alt={m.alt} url={m.url ?? ""} caption={caption} eager={eager} natural />
+) : (
+  <Phone src={m.src} alt={m.alt} caption={caption} eager={eager} size={size} />
+)}

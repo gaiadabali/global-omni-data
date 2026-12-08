@@ -56,7 +56,7 @@ SITE = this folder. "Read" means read on 2026-11-27.
 | A24 | A business pays only for videos that were actually watched                                                                                                     | SITE `brands/yourtal.astro` lede; REDESIGN §6 (YT `landing-for-business.tsx`)              |
 | A25 | Every campaign is reviewed before it goes live                                                                                                                 | REDESIGN §3.3 item 4 (YT `messages/en-AU/studio.json`)                                     |
 | A26 | Charity auctions: members 18 and over can bid on vouchers given up for a charity; the winning bid is paid to the charity's own account; YourTal never holds it | YT `apps/web/messages/en-AU/auction.json` ("teen", "intro", "moneyPath")                   |
-| A27 | A GOD report is about groups (where a café's customers live, their age), never a list                                                                          | SITE `for-brands.astro` sample report; `privacy-notice.astro` example                      |
+| A27 | A GOD report is about groups (where a café's customers live, their age), never a list                                                                          | SITE `brand-marketing.astro` sample report; `privacy-notice.astro` example                 |
 
 ### Governance
 

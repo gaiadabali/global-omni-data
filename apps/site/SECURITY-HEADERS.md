@@ -70,7 +70,7 @@ X-Frame-Options: DENY
 - `/icon-*.png`, `/og-image.png`, `/site.webmanifest`: `Cache-Control: public, max-age=86400`.
 - Serve `.webmanifest` as `application/manifest+json`.
 - Serve `404.html` for unknown paths (`error_page 404 /404.html;`).
-- Pages live at `/about/`, `/brands/` and so on (directory style). Redirect the no-slash form to the slash
+- Pages live at `/about/`, `/tools/` and so on (directory style). Redirect the no-slash form to the slash
   form; nginx's `try_files $uri $uri/ =404;` does that.
 
 ## Build-time switches

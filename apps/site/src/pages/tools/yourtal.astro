@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
 import AddsStays from "../../components/AddsStays.astro";
-import AvatarCard from "../../components/AvatarCard.astro";
 import LibraryTender from "../../components/LibraryTender.astro";
 import EntryForm from "../../components/EntryForm.astro";
 import Cta from "../../components/Cta.astro";
@@ -101,7 +101,7 @@ const run = [
     title="People paid to take part in your campaign"
     lede="YourTal is where members get paid for their attention: cash, points, coupons, freebies, prizes and instant gifts. You pick who takes part, they do it under their avatar, and you pay for the ones who actually did."
   >
-    <AvatarCard slot="visual" night />
+    <Mockup slot="visual" tool="yourtal" eager />
   </BrandHero>
 
   <section class="sec" id="paid" aria-labelledby="paid-h">
@@ -215,32 +215,13 @@ const run = [
     </div>
   </section>
 
-  <section class="sec tint" id="teens" aria-labelledby="teens-h">
-    <div class="wrap split">
-      <div>
-        <h2 id="teens-h">Under 18 gets a smaller, quieter YourTal</h2>
-        <p class="lede">
-          Members can join from 13. Anyone 13 to 17 needs a parent or guardian to say yes by email
-          before they earn a thing, and that parent can pull the pin or delete the account whenever
-          they like.
-        </p>
-      </div>
-      <ul class="ticks">
-        <li>Half the daily earning limit</li>
-        <li>No notifications and no earning from 9pm to 7am</li>
-        <li>No streaks, no area setting and no interest profiling</li>
-        <li>You never see a group of teens smaller than 20</li>
-      </ul>
-    </div>
-  </section>
-
   <section class="sec" id="gives" aria-labelledby="gives-h">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="gives-h">What YourTal passes to GOD, and what it keeps</h2>
         <p class="lede">
-          Members accept the group privacy notice when they sign up. Until they do, nothing moves,
-          and even then you only see counts.
+          Members must be 18 or over, and they accept the group privacy notice when they sign up.
+          Until they do, nothing moves, and even then you only see counts.
         </p>
       </div>
       <AddsStays
@@ -248,19 +229,18 @@ const run = [
         adds={[
           "Declared interests",
           "Area, by postcode only",
-          "Age band",
           "What people choose to watch, and whether they finish it",
         ]}
         stays={[
           "Passwords and sign-in secrets",
           "Anything finer than a postcode",
-          "Anything used to choose the ads a teen sees. GOD data is never used for that",
+          "Anything that would name a member to a business",
         ]}
         addsNote="“My area” and the other optional settings stay optional."
         staysNote="A ring marks what never leaves."
       />
       <p class="small note">
-        <a class="go" href="/privacy/">
+        <a class="go" href="/trust-and-privacy/">
           How we handle data
           <Icon name="arrow" />
         </a>
@@ -272,7 +252,7 @@ const run = [
     title="Put your brand in front of people who'll finish the job"
     lede="Tell us who you want and what you want them to do. Guaranteed participation or you don't pay. We'll reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/brands/", label: "All four brands" }}
+    secondary={{ href: "/tools/", label: "All four tools" }}
   />
 </Base>
 

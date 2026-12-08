@@ -28,7 +28,7 @@ const CARDS = [
     kicker: "Global Omni Data",
     title: "Know your market by what Australians actually do",
   },
-  { file: "og/brands.png", kicker: "Our brands", title: "Four brands, each with its own job" },
+  { file: "og/tools.png", kicker: "Our tools", title: "Four tools, each with its own job" },
   {
     file: "og/yourtal.png",
     kicker: "YourTal",
@@ -42,13 +42,16 @@ const CARDS = [
     title: "A free worksheet for every deduction you're owed",
   },
   {
-    file: "og/for-brands.png",
-    kicker: "For brands",
+    file: "og/brand-marketing.png",
+    kicker: "Brand marketing",
     title: "See your market. Never the people in it.",
   },
   { file: "og/how-it-works.png", kicker: "How it works", title: "How a receipt becomes a report" },
-  { file: "og/privacy.png", kicker: "Trust & privacy", title: "Trust is a rule, not a promise" },
-  { file: "og/about.png", kicker: "About GOD", title: "The company behind four useful brands" },
+  {
+    file: "og/trust-and-privacy.png",
+    kicker: "Trust and privacy",
+    title: "Trust is a rule, not a promise",
+  },
   { file: "og/responsibility.png", kicker: "CSR and sustainability", title: "Our responsibility" },
   { file: "og/contact.png", kicker: "Talk to us", title: "Ask a question about your market" },
 ];
@@ -71,7 +74,7 @@ h1{position:absolute;left:72px;top:280px;width:640px;margin:0;font:420 60px/1.06
 await mkdir(here("../public/og/"), { recursive: true });
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-// Optional env ONLY=og/brands.png,og/spambank.png redraws just those cards (the rest stay byte-identical).
+// Optional env ONLY=og/tools.png,og/spambank.png redraws just those cards (the rest stay byte-identical).
 const only = process.env.ONLY?.split(",");
 for (const c of CARDS) {
   if (only && !only.includes(c.file)) continue;

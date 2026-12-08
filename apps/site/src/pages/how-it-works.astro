@@ -15,7 +15,7 @@ const stages = [
   },
   {
     h: "They say yes to the group notice",
-    p: "All three apps show the same GOD Group Privacy Notice, with a tick box at sign-up. Older accounts see it at their next sign-in. A guardian says yes for a teen.",
+    p: "All three apps show the same GOD Group Privacy Notice, with a tick box at sign-up. Older accounts see it at their next sign-in. Members must be 18 or over.",
     stop: "No yes, no data.",
   },
   {
@@ -25,8 +25,8 @@ const stages = [
   },
   {
     h: "We count, through one gate",
-    p: "Any number that can reach you goes through the same threshold check. Groups are cut by suburb, age band, occupation and income bracket. Maps go from Australia to state to region to suburb-sized areas, and stop.",
-    stop: "A group under 10 shows as “&#8288;&lt;10”. Teen and sensitive figures need 20.",
+    p: "Any number that can reach you goes through the same threshold check. Groups are cut by suburb, occupation and income bracket. Maps go from Australia to state to region to suburb-sized areas, and stop.",
+    stop: "A group under 10 shows as “&#8288;&lt;10”. Sensitive-category figures need 20.",
   },
   {
     h: "You get the result",
@@ -67,24 +67,38 @@ const deleting = [
 ---
 
 <Base
-  title="How it works: from a receipt to your result | GOD (Global Omni Data)"
-  description="How data moves through GOD in five steps, from someone using one of the apps to you reading a result, and what gets stopped at each one."
+  title="How it works: access to millions of Australians, anonymously | GOD (Global Omni Data)"
+  description="Reach millions of Australians without ever knowing who they are. Members take part under an avatar, you pay for the ones who do, and results come back in groups. Here is how it works, step by step."
   ogImage="/og/how-it-works.png"
 >
   <PageHero
-    title="From a receipt to your result"
-    lede="What happens to someone's data on its way through GOD, and what gets stopped along the way. Five steps, and a rule at every one."
+    title="Access to millions of Australians, anonymously."
+    lede="You reach people through their avatars, not their names. They choose to take part, you pay for the ones who do, and the results come back in groups. Here is what happens to their data on the way, and what gets stopped at each step."
     crumbs={[{ href: "/", label: "Home" }, { label: "How it works" }]}
   >
     <a class="btn btn-primary" href="#journey">
       The five steps
       <Icon name="arrow" />
     </a>
-    <a class="btn btn-line" href="/privacy/">
+    <a class="btn btn-line" href="/trust-and-privacy/">
       Our privacy rules
     </a>
-    <GroupDiagram slot="visual" />
   </PageHero>
+
+  <section class="sec" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <h2 id="fit-h">How the pieces fit</h2>
+        </div>
+        <p class="lede">
+          Four apps each add one thing to a member's profile. GOD holds that profile behind their
+          avatar. Your campaign reaches the avatar, and the results come back in groups.
+        </p>
+      </div>
+      <GroupDiagram />
+    </div>
+  </section>
 
   <section class="sec tint" id="journey">
     <div class="wrap">
@@ -127,9 +141,7 @@ const deleting = [
         </p>
         <ul class="ticks">
           <li>Under 10 people shows as “&#8288;&lt;10”.</li>
-          <li>
-            Teen and sensitive-category figures need 20, otherwise they show as “&#8288;&lt;20”.
-          </li>
+          <li>Sensitive-category figures need 20, otherwise they show as “&#8288;&lt;20”.</li>
           <li>
             Pharmacy and medical merchant categories are flagged sensitive and appear only in
             aggregates, at the higher threshold.
@@ -226,7 +238,7 @@ const deleting = [
   <Cta
     title="Ask how it would work for you"
     lede="Tell us who you sell to and what you'd like to know or have people do. We'll reply within two business days."
-    secondary={{ href: "/privacy/", label: "Our privacy rules" }}
+    secondary={{ href: "/trust-and-privacy/", label: "Our privacy rules" }}
   />
 </Base>
 

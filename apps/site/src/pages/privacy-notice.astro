@@ -12,22 +12,18 @@ const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>
 
 <Base
   title="GOD Group Privacy Notice | GOD (Global Omni Data)"
-  description="How the GOD group combines what you do in YourTal, SnapApps and Free Tax Returns into one profile, what businesses receive, and your choices. Includes a short version for teens."
-  ogImage="/og/privacy.png"
+  description="How the GOD group combines what you do in YourTal, SnapApps and Free Tax Returns into one profile, what businesses receive, and your choices."
+  ogImage="/og/trust-and-privacy.png"
 >
   <PageHero
     title="GOD Group Privacy Notice"
     lede="How the GOD group combines what you do in our apps, and what that means for you."
     crumbs={[
       { href: "/", label: "Home" },
-      { href: "/privacy/", label: "Trust and privacy" },
+      { href: "/trust-and-privacy/", label: "Trust and privacy" },
       { label: "Group Privacy Notice" },
     ]}
-  >
-    <a class="btn btn-line" href="#teens">
-      For teens
-    </a>
-  </PageHero>
+  />
 
   <section class="sec" id="adult">
     <div class="wrap">
@@ -36,7 +32,7 @@ const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>
           <h2>Who we are</h2>
           <p>
             YourTal, SnapApps and Free Tax Returns are brands of {group}. In this notice "we" means
-            the GOD group.
+            the GOD group. You must be 18 or over to use these apps.
           </p>
         </section>
 
@@ -173,34 +169,6 @@ const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>
       </article>
     </div>
   </section>
-
-  <section class="sec tint" id="teens">
-    <div class="wrap">
-      <article class="notice">
-        <h2>For teens: how GOD uses your activity</h2>
-        <ul>
-          <li>YourTal, SnapApps and Free Tax Returns belong to one group called GOD.</li>
-          <li>
-            If you use more than one of them, we put your activity together: the area you chose, the
-            things you like and watch, and what you buy and where (from your receipts).
-          </li>
-          <li>
-            We use it to tell businesses about groups of young people, like "teens near Parramatta
-            often buy at these kinds of shops". We only do this for groups of at least 20.
-          </li>
-          <li>
-            No business ever sees you, your name or your own activity. Nobody uses this to pick ads
-            for you.
-          </li>
-          <li>We never use anything about alcohol, vapes, gambling or health for teens.</li>
-          <li>
-            Your parent or guardian agreed to this when they set up your account. Either of you can
-            ask us about it or delete your account at any time.
-          </li>
-        </ul>
-      </article>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -233,11 +201,7 @@ const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .notice section[id],
-  #teens {
+  .notice section[id] {
     scroll-margin-top: 96px;
-  }
-  #teens .notice {
-    gap: 20px;
   }
 </style>

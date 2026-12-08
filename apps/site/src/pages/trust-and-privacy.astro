@@ -18,21 +18,16 @@ const consent = [
   },
   {
     h: "No yes, no data",
-    p: "Nothing of theirs reaches GOD until they accept. Guardians accept for teens.",
+    p: "Nothing of theirs reaches GOD until they accept.",
+  },
+  {
+    h: "Members are 18 or over",
+    p: "You must be 18 or over to join any of the apps.",
   },
   {
     h: "Matched on a verified email, exactly",
     p: "Separate accounts are joined only when a verified email matches exactly. No guessing, no matching on names. Every merge is logged with its reason and can be undone.",
   },
-];
-
-const teens = [
-  "Guardians accept the notice for a teen.",
-  "Teens are counted only in groups of 20 or more, by age band 13 to 17, area, declared interests and spending by category.",
-  "GOD keeps no profile or activity area for any single teen, and a teen profile can never be opened, even by staff.",
-  "Alcohol, vape, gambling and sensitive categories never appear in teen figures.",
-  "Nobody uses GOD data to choose the ads a teen sees.",
-  "Teens get declared interests only, never inferred ones.",
 ];
 
 const roles = ["Owner", "Executive", "Data team", "Brand lead"];
@@ -79,17 +74,17 @@ const choices = [
 ---
 
 <Base
-  title="Trust & privacy: the rules we run on | GOD (Global Omni Data)"
-  description="Members say yes first, take part under an avatar, and businesses only see groups. Staff access is narrow and logged. The rules, including the stricter ones for teens."
-  ogImage="/og/privacy.png"
+  title="Trust and privacy: the rules we run on | GOD (Global Omni Data)"
+  description="Members say yes first, take part under an avatar, and businesses only see groups. Staff access is narrow and logged. The rules we run on."
+  ogImage="/og/trust-and-privacy.png"
 >
   <PageHero
     title="The rules, written into the software"
     lede="Members say yes before anything moves. Businesses see groups and avatars, never the person. The few staff who can look are logged every time they do."
     crumbs={[{ href: "/", label: "Home" }, { label: "Trust and privacy" }]}
   >
-    <a class="btn btn-primary" href="#teens">
-      The teen standard
+    <a class="btn btn-primary" href="#security">
+      Who can look
       <Icon name="arrow" />
     </a>
     <a class="btn btn-line" href="/how-it-works/">
@@ -154,34 +149,6 @@ const choices = [
             threshold.
           </li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec night teen" id="teens">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <h2>Teens count only in groups of 20 or more</h2>
-        </div>
-        <p class="lede">
-          Anyone aged 13 to 17 gets stricter rules than everyone else. These are them.
-        </p>
-      </div>
-      <div class="teen-grid">
-        <ul class="ticks rings">
-          {teens.map((t) => (
-            <li data-reveal>{t}</li>
-          ))}
-        </ul>
-        <div class="yt">
-          <h3>What YourTal adds</h3>
-          <ul class="ticks">
-            <li>Ages 13 to 17 need guardian approval by email.</li>
-            <li>Quiet hours run from 9pm to 7am.</li>
-            <li>No interest profiling.</li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -257,37 +224,6 @@ const choices = [
   }
   .stack .lede {
     margin-bottom: 8px;
-  }
-
-  .teen {
-    padding-bottom: calc(var(--sec) * 0.9);
-  }
-  .teen-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 48px 80px;
-    align-items: start;
-  }
-  .teen-grid > .ticks {
-    gap: 20px;
-    font-size: 1.0625rem;
-  }
-  .teen .ticks.rings li::before {
-    background: transparent;
-    border: 1.5px solid var(--night-ink-3);
-  }
-  .yt {
-    padding: 28px;
-    border: 1px solid var(--night-line);
-    border-radius: var(--r-lg);
-  }
-  .yt h3 {
-    margin-bottom: 16px;
-  }
-  @media (max-width: 960px) {
-    .teen-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   .more {

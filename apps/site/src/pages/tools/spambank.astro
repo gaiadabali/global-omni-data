@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import BrandHero from "../../components/BrandHero.astro";
+import Mockup from "../../components/Mockup.astro";
 import BrandMark from "../../components/BrandMark.astro";
 import AddsStays from "../../components/AddsStays.astro";
 import MailMock from "../../components/MailMock.astro";
@@ -9,8 +10,6 @@ import OneMailbox from "../../components/OneMailbox.astro";
 import Cta from "../../components/Cta.astro";
 import Icon from "../../components/Icon.astro";
 import { appsFor, brand } from "../../lib/brands";
-import Browser from "../../components/Browser.astro";
-import ytMail from "../../assets/screens/yourtal-mail-spam.webp";
 
 const spambank = brand("spambank");
 const where = appsFor(spambank);
@@ -63,7 +62,7 @@ const more = [
 const promises = [
   "GOD never reads or uses what's in anyone's email",
   "Delete the YourTal account and the mailbox goes with it",
-  "Adults only. Teen accounts don't get a mailbox",
+  "Members are 18 or over",
   "Nothing from anyone's mail is added to what GOD counts",
 ];
 ---
@@ -79,14 +78,7 @@ const promises = [
     title="Spam stopped at the door"
     lede="Every member gets a free SpamBank address to sign up with, and spam and bulk mail get filed away before they land. Their real inbox stays clean, which makes it a lot easier for them to say yes to you."
   >
-    <Browser
-      slot="visual"
-      src={ytMail}
-      alt="The Mail screen in YourTal for the address geewizduck@yourtal.gaiada.com, showing the Spam folder: 4 bulk mails filed in the last 30 days and three obvious spam messages kept out of the inbox"
-      url="member.yourtal.gaiada.com/mail"
-      natural
-      eager
-    />
+    <Mockup slot="visual" tool="spambank" eager />
   </BrandHero>
 
   <section class="sec" id="how">
@@ -191,7 +183,7 @@ const promises = [
         staysNote="A ring marks what never leaves."
       />
       <p class="small note" data-reveal>
-        <a class="go" href="/privacy/">
+        <a class="go" href="/trust-and-privacy/">
           How we handle data
           <Icon name="arrow" />
         </a>
@@ -234,7 +226,7 @@ const promises = [
     title="Reach people who aren't drowning in spam"
     lede="Tell us who you want to reach and what you want them to do. We'll reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/brands/", label: "See all our brands" }}
+    secondary={{ href: "/tools/", label: "See all our tools" }}
   />
 </Base>
 
