@@ -91,4 +91,13 @@ const b = brand(key);
   .bh-status {
     margin: 20px 0 0;
   }
+  /* The final mockups carry their own frame, so they sit straight on the page with no plate behind them. */
+  .phero-visual.stage:has(:global(.mockup)) {
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+  .phero-visual.stage:has(:global(.mockup))::before {
+    display: none;
+  }
 </style>

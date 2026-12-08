@@ -1,6 +1,6 @@
 // Makes the social preview images: public/og-image.png (home and default) and public/og/<page>.png.
 //
-// Runs on server-f only, after a build (it reads apps/site/dist for the dotted map), inside the Playwright image:
+// Runs on server-f only, after a build (it reads scripts/og-map.svg for the dotted map), inside the Playwright image:
 //   docker run --rm -v /opt/god-build:/opt/god-build -w <tree>/apps/site mcr.microsoft.com/playwright:v1.65.1-noble \
 //     bash -c "npm i --prefix /tmp/og playwright@1.65.1 >/dev/null && NODE_PATH=/tmp/og/node_modules node scripts/make-og.mjs"
 // Chromium draws each card with the site's own fonts and map; sharp (a dev dependency) compresses the PNG.
@@ -17,9 +17,9 @@ const { chromium } = require("playwright");
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const font = (p) => `file://${here(`../node_modules/${p}`)}`;
 
-const html = await readFile(here("../dist/index.html"), "utf8");
-const map = html.match(/<svg class="aus[\s\S]*?<\/svg>/)?.[0];
-if (!map) throw new Error("no map in dist/index.html: build first");
+// The dotted map is kept as scripts/og-map.svg (taken from the AustraliaMap component's output): no page uses it now
+// that the home page opens on the film, so there is nothing in dist to read it from.
+const map = (await readFile(here("./og-map.svg"), "utf8")).trim();
 const logo = `file://${here("../src/assets/god-logo.png")}`;
 
 const CARDS = [
@@ -57,7 +57,7 @@ const CARDS = [
 ];
 
 const page = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:N;src:url("${font("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2")}");font-weight:200 800}
+@font-face{font-family:N;src:url("${font("@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2")}");font-weight:200 800}
 @font-face{font-family:M;src:url("${font("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")}")}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 body{background:linear-gradient(180deg,#070a33,#0e1350);color:#f2f3fb;position:relative}
