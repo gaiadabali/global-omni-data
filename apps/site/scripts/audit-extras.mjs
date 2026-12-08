@@ -22,7 +22,7 @@ function serve(dir) {
 let base = process.argv[2];
 let stop = () => {};
 if (!/^https?:/.test(base)) ({ base, stop } = await serve(base));
-const PAGES = ["/", "/tools/", "/tools/yourtal/", "/tools/snapapp/", "/tools/free-tax-returns/", "/tools/spambank/", "/brand-marketing/", "/how-it-works/", "/trust-and-privacy/", "/privacy-notice/", "/responsibility/", "/contact/", "/404.html"];
+const PAGES = ["/", "/tools/", "/tools/yourtal/", "/tools/snapapp/", "/tools/free-tax-returns/", "/tools/spambank/", "/brand-marketing/", "/how-it-works/", "/trust-and-privacy/", "/responsibility/", "/contact/", "/404.html"];
 const b = await chromium.launch();
 const titles = new Map();
 const problems = [];

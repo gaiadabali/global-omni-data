@@ -26,7 +26,7 @@ const doAxe = !args.includes("--no-axe");
 const PAGES = [
   ["home", "/"], ["tools", "/tools/"], ["yourtal", "/tools/yourtal/"], ["snapapp", "/tools/snapapp/"],
   ["free-tax-returns", "/tools/free-tax-returns/"], ["spambank", "/tools/spambank/"],["brand-marketing", "/brand-marketing/"],
-  ["how-it-works", "/how-it-works/"], ["trust-and-privacy", "/trust-and-privacy/"], ["privacy-notice", "/privacy-notice/"],
+  ["how-it-works", "/how-it-works/"], ["trust-and-privacy", "/trust-and-privacy/"],
   ["responsibility", "/responsibility/"], ["contact", "/contact/"], ["404", "/404.html"],
 ].filter(([n]) => !only.length || only.includes(n));
 

@@ -1,5 +1,7 @@
 # CSR page claims: `/responsibility/`
 
+> **2026-12-08:** privacy, governance and product-rule rows (A8 to A13, A27 to A30, B5) moved to `/trust-and-privacy/` or were removed; the page now covers corporate responsibility only. Rows below are kept for their sources.
+
 Written 2026-11-27 on branch `fe/csr`. Every statement on `src/pages/responsibility.astro` is listed here, either as a
 **verified fact** with where it was checked, or as a **draft commitment, founder to approve** with its exact wording.
 Nothing goes live until the founder has approved the commitments line by line (TASKS 9.3.i). The page makes no carbon

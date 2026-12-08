@@ -4,7 +4,7 @@ import { MOCKUPS, type ToolKey } from "../lib/mockups";
 
 /**
  * A tool's picture, shown as-is: the final mockups carry their own browser or phone frame, so nothing is drawn
- * around them. Frame type only sets the size (web 780 px, phone 250 px, both shrinking on small screens). The image
+ * around them. Frame type only sets the size (web 760 px, phone 247 px, both shrinking on small screens). The image
  * and its alt text come from the single map in lib/mockups.ts.
  */
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 
 const { tool, eager = false, caption } = Astro.props;
 const m = MOCKUPS[tool];
-const w = m.kind === "web" ? 780 : 250;
+const w = m.kind === "web" ? 760 : 247;
 const widths = [w, w * 2].filter((x) => x <= m.src.width);
 ---
 
@@ -42,10 +42,10 @@ const widths = [w, w * 2].filter((x) => x <= m.src.width);
     justify-items: center;
   }
   .mockup.web {
-    max-width: 780px;
+    max-width: 760px;
   }
   .mockup.phone {
-    max-width: 250px;
+    max-width: 247px;
   }
   .mockup :global(img) {
     display: block;

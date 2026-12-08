@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import { NOTICE } from "../lib/notice";
 
 /**
  * Every statement here is either a fact checked in the repos or on the live sites, or a "We commit to" line.
@@ -25,13 +24,13 @@ const people = [
   },
 ];
 
-const privacy = [
-  "Brands get totals for groups of people, never a name, an email, a phone number or a list.",
-  "A group under 10 is never shown to a business.",
-  "Members are 18 or over.",
-  "Alcohol, vape, gambling and other sensitive categories need a group of 20 or more.",
-  "Staff access is by invitation, with a passkey, and every time a profile is opened the reason is recorded.",
-  `Delete your account in any of the three apps and GOD removes you within ${NOTICE.deletionWindow}.`,
+// Parts of corporate responsibility with no content on the site or in the docs yet. Each is a placeholder that
+// makes no claim; HOME-SECTIONS.md NOTES lists them for the owner.
+const gaps = [
+  "Ethical business conduct",
+  "How GOD gives back, beyond the YourTal charity auctions",
+  "Suppliers and partners",
+  "Accessibility and inclusion",
 ];
 
 const today = [
@@ -89,57 +88,32 @@ const community = [
     h: "Charity auctions",
     p: "In YourTal, members aged 18 and over can bid on vouchers that people have given up for a charity. The winning bid is paid to the charity’s own account. YourTal never holds it.",
   },
-  {
-    h: "Businesses learn about their market without being handed the people in it",
-    p: "A GOD report is about groups, such as where a café’s customers live and what age they are. It is never a list.",
-    href: "/brand-marketing/",
-    link: "What a report contains",
-  },
-];
-
-const governance = [
-  {
-    h: "One notice for the whole group",
-    p: "Every GOD app shows the same Group Privacy Notice, with a required tick box at sign-up. People who joined earlier see it the next time they sign in.",
-  },
-  {
-    h: "Written agreements for staff",
-    p: "Each person who can open a profile signs a written confidentiality agreement first. The signed copies are kept in the company archive, apart from the apps.",
-  },
-  {
-    h: "A record of every look",
-    p: "The log of who opened what, and why, can only be added to. Role checks run on the server, not in the browser.",
-  },
-  {
-    h: "A lawyer reads the notice",
-    p: "We commit to having a lawyer read the Group Privacy Notice before any brand sees a report.",
-  },
 ];
 ---
 
 <Base
-  title="Responsibility: what we do now and what we've promised | GOD (Global Omni Data)"
-  description="What GOD does today on fair prices, privacy, the environment and local business, and the things we've promised but not done yet, marked as promises."
+  title="Responsibility: community, environment and fair dealing | GOD (Global Omni Data)"
+  description="What GOD does today for people, local business and the environment, the things we've promised but not done yet, and the parts of our responsibility we haven't written down yet."
   ogImage="/og/responsibility.png"
 >
   <PageHero
     title="What we do now, and what we've only promised"
-    lede="We keep the two apart on purpose. Things we do today are written as facts. Things we haven't done yet start with “We commit to”, so you can tell them apart at a glance."
+    lede="This is GOD's responsibility as a company: fair dealing, the community and the environment. We keep the two apart on purpose. Things we do today are written as facts. Things we haven't done yet start with “We commit to”, so you can tell them apart at a glance."
     crumbs={[{ href: "/", label: "Home" }, { label: "Responsibility" }]}
   >
     <a class="btn btn-primary" href="#sustainability">
-      Sustainability
+      Environment
       <Icon name="arrow" />
     </a>
-    <a class="btn btn-line" href="/trust-and-privacy/">
-      Trust and privacy
+    <a class="btn btn-line" href="#community">
+      Community
     </a>
   </PageHero>
 
   <section class="sec" id="people">
     <div class="wrap split">
       <div>
-        <h2>Prices on the front of the box</h2>
+        <h2>Fair dealing: prices on the front of the box</h2>
         <p class="lede">
           What each app costs, or doesn't, is written where people see it before they start.
         </p>
@@ -155,33 +129,7 @@ const governance = [
     </div>
   </section>
 
-  <section class="sec tint" id="privacy">
-    <div class="wrap split">
-      <div>
-        <h2>Privacy, the short version</h2>
-        <p class="lede">The rules live in the software. The full text lives in the notice.</p>
-        <p class="links">
-          <a class="go" href="/trust-and-privacy/">
-            Trust and privacy
-            <Icon name="arrow" />
-          </a>
-          <a class="go" href="/privacy-notice/">
-            Group Privacy Notice
-            <Icon name="arrow" />
-          </a>
-        </p>
-      </div>
-      <div class="card" data-reveal>
-        <ul class="ticks">
-          {privacy.map((x) => (
-            <li>{x}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="sustainability">
+  <section class="sec tint" id="sustainability">
     <div class="wrap">
       <div class="sec-head split">
         <div>
@@ -204,7 +152,7 @@ const governance = [
     </div>
   </section>
 
-  <section class="sec tint" id="working-on">
+  <section class="sec" id="working-on">
     <div class="wrap split">
       <div>
         <h2>Promises, not yet kept</h2>
@@ -223,7 +171,7 @@ const governance = [
     </div>
   </section>
 
-  <section class="sec" id="community">
+  <section class="sec tint" id="community">
     <div class="wrap">
       <div class="sec-head">
         <h2>Money that stays in the neighbourhood</h2>
@@ -233,33 +181,26 @@ const governance = [
           <li data-reveal>
             <h3>{x.h}</h3>
             <p>{x.p}</p>
-            {x.href && (
-              <p class="more">
-                <a class="go" href={x.href}>
-                  {x.link}
-                  <Icon name="arrow" />
-                </a>
-              </p>
-            )}
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="sec tint" id="governance">
+  <section class="sec" id="not-yet">
     <div class="wrap split">
       <div>
-        <h2>Written down, so you can check</h2>
+        <h2>Not written down yet</h2>
         <p class="lede">
-          One set of rules for every app, and these are the parts you can hold us to.
+          These are parts of a company's responsibility that GOD has not set out here. Nothing is
+          claimed under them.
         </p>
       </div>
       <ul class="ledger">
-        {governance.map((x) => (
+        {gaps.map((x) => (
           <li data-reveal>
-            <span>{x.h}</span>
-            <span>{x.p}</span>
+            <span>{x}</span>
+            <span>No statement has been published yet.</span>
           </li>
         ))}
       </ul>
@@ -276,18 +217,11 @@ const governance = [
     title="Spotted something we should fix?"
     lede="If a line on this page is wrong, or you want to know more about how we work, tell us. We reply within two business days."
     primary={{ href: "/contact/", label: "Talk to us" }}
-    secondary={{ href: "/privacy-notice/", label: "Group Privacy Notice" }}
+    secondary={{ href: "/trust-and-privacy/", label: "Trust and privacy" }}
   />
 </Base>
 
 <style>
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    margin-top: 24px;
-  }
-
   .feats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

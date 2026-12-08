@@ -47,7 +47,13 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   devToolbar: { enabled: false },
   integrations: [
-    ...(noindex ? [] : [sitemap({ filter: (page) => !page.includes("/404") })]),
+    ...(noindex
+      ? []
+      : [
+          sitemap({
+            filter: (page) => !page.includes("/404") && !page.includes("/privacy-notice"),
+          }),
+        ]),
     warnings,
   ],
   build: {
