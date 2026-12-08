@@ -4,11 +4,10 @@ import PageHero from "../components/PageHero.astro";
 import Promises from "../components/Promises.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
-import { NOTICE, effectiveLabel, groupLabel, privacyEmail } from "../lib/notice";
+import { NOTICE, groupLabel, privacyEmail } from "../lib/notice";
 import HexMap from "../components/HexMap.astro";
 
 const email = privacyEmail();
-const effective = effectiveLabel();
 const group = groupLabel();
 // One string, so formatting cannot add spaces inside the brackets.
 const oaic = `(<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>)`;
