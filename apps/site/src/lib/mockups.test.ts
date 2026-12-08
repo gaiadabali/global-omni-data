@@ -13,7 +13,6 @@ describe("tool mockups", () => {
     for (const m of Object.values(MOCKUPS)) {
       expect(m.src).toBeTruthy();
       expect(m.alt.length).toBeGreaterThan(20);
-      if (m.kind === "web") expect(m.url).toBeTruthy();
     }
   });
 

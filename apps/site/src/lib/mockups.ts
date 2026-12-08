@@ -1,14 +1,15 @@
 import type { ImageMetadata } from "astro";
-import ftrWeb from "../assets/screens/ftr-worksheet-desktop.webp";
-import snapPhone from "../assets/screens/snapapp-how.webp";
-import spamWeb from "../assets/screens/yourtal-mail-spam.webp";
-import ytPhone from "../assets/screens/yourtal-mail-phone.webp";
+import ftrWeb from "../assets/screens/ftr-filed-return-web.webp";
+import snapPhone from "../assets/screens/snapapps-receipt-phone.webp";
+import spamWeb from "../assets/screens/spambank-pay-to-reach-web.webp";
+import ytPhone from "../assets/screens/yourtal-cash-wallet-phone.webp";
 
 /**
- * The one place each tool's picture is chosen. `kind` picks the frame: "web" draws a desktop browser window, "phone"
- * draws a phone. Every tool card and tool page reads its hero picture through `components/Mockup.astro` from this map,
- * so the final mockups are dropped in by changing the entries below and nothing else (owner, 8 Dec 2026):
- * FTR = web, SnapApps = phone, SpamBank = web, YourTal = phone. The sources are the existing screenshots for now.
+ * The one place each tool's picture is chosen. The final mockups (2026-12-08) already carry their own browser or
+ * phone frame, so `components/Mockup.astro` draws no second frame: `kind` only sets the display size (web 780 px
+ * wide, phone 250 px wide). Swap a picture or its alt text here and nowhere else.
+ * FTR = web, SnapApps = phone, SpamBank = web, YourTal = phone. Illustrative screens, not live captures
+ * (websites/redesign-2026-12-04/MOCKUPS.md).
  */
 export type MockupKind = "web" | "phone";
 
@@ -16,8 +17,6 @@ export interface Mockup {
   kind: MockupKind;
   src: ImageMetadata;
   alt: string;
-  /** The address shown in the browser bar, for a "web" frame. */
-  url?: string;
 }
 
 export type ToolKey = "ftr" | "snapapps" | "spambank" | "yourtal";
@@ -26,24 +25,22 @@ export const MOCKUPS: Record<ToolKey, Mockup> = {
   ftr: {
     kind: "web",
     src: ftrWeb,
-    alt: "The Free Tax Returns worksheet, step 1 of 3: “Let's build your profile”, with empty fields for first name and email",
-    url: "freetaxreturns.com.au/worksheet",
+    alt: "A filed 2025-26 tax return in Free Tax Returns showing a $5,113 refund from $14,820 of deductions, a lodged-free note, and the deductions list.",
   },
   snapapps: {
     kind: "phone",
     src: snapPhone,
-    alt: "A paper receipt from a roadhouse beside the SnapApps record of it: a $32.20 total marked as a valid tax invoice, $16.80 GST-free and $15.40 taxable, with six lines read",
+    alt: "A scanned Corner Mart receipt in SnapApps read as $39.55, tagged work clothing and supplies, marked deductible, with the app's duplicate-scan alert, free to start.",
   },
   spambank: {
     kind: "web",
     src: spamWeb,
-    alt: "The Mail screen in YourTal for the address geewizduck@yourtal.gaiada.com, showing the Spam folder: 4 bulk mails filed in the last 30 days and three obvious spam messages kept out of the inbox",
-    url: "member.yourtal.gaiada.com/mail",
+    alt: "SpamBank Pay to reach: a $1.00 price to open in Australian dollars, $6.00 paid by senders so far, and a table of invoices from generic sender names.",
   },
   yourtal: {
     kind: "phone",
     src: ytPhone,
-    alt: "SpamBank's mailbox inside YourTal on a phone: the address geewizduck@yourtal.gaiada.com at the top and the Spam folder holding mail kept out of the inbox",
+    alt: "The YourTal wallet showing a $42.50 AUD cash balance first, then two vouchers and a prize, with points listed last.",
   },
 };
 
