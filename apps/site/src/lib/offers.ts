@@ -12,8 +12,8 @@ export interface Point {
 export const POINTS: (Point & { n: number })[] = (
   [
     {
-      title: "A bigger tax refund, guaranteed, and no fee",
-      text: "People pick their occupation and a free tax worksheet digs out the deductions that go with it. There are 40-odd years of chartered accounting behind the questions, and nobody pays a cent. You learn what your customers do for a living and which income bracket they sit in, counted in groups.",
+      title: "A bigger tax refund, guaranteed, plus extra refunds, and no fee",
+      text: "People pick their occupation and a free tax worksheet digs out the deductions that go with it. Over 40 years of chartered accounting and almost 100,000 interviews sit behind the questions, and nobody pays a cent. You learn what your customers do for a living and which income bracket they sit in, counted in groups.",
     },
     {
       title: "Receipts, read line by line",
@@ -24,8 +24,8 @@ export const POINTS: (Point & { n: number })[] = (
       text: "Members sign up for things with a free filtered address, and spam and bulk mail get filed away before they land. Their real inbox stays clean, so saying yes to your campaign doesn't cost them a month of junk.",
     },
     {
-      title: "Every member gets an anonymous avatar",
-      text: "A name that isn't theirs, plus their own email address, their own phone number and a real P.O. Box, all in the avatar's name. Their real contact details never leave them, and your entries still arrive complete.",
+      title: "Every member gets their own GOD profile and contacts",
+      text: "Each member has their own GOD personal profile, with an email address, a phone number and a real P.O. Box. You can still contact them, and your contacts work harder: you can reward people for reading them. Your entries still arrive complete.",
     },
     {
       title: "Paid participation, on every channel",
@@ -36,8 +36,8 @@ export const POINTS: (Point & { n: number })[] = (
       text: "Shoppers search the library for coupons on what they're about to buy, so your offer turns up at the right moment. Or they post a purchase as a tender and let businesses bid for it. Bring your sharpest price.",
     },
     {
-      title: "Freebies and competitions that fill themselves in",
-      text: "Entries come pre-filled with the avatar's name and contacts. People enter in a tap, and you never get a half-finished form.",
+      title: "Freebies and competitions where entry forms fill themselves in",
+      text: "Entries come pre-filled with the member's GOD profile name and contacts. People enter in a tap, and you never get a half-finished form.",
     },
   ] satisfies Point[]
 ).map((p, i) => ({ ...p, n: i + 1 }));
