@@ -40,7 +40,7 @@ export const MOCKUPS: Record<ToolKey, Mockup> = {
   yourtal: {
     kind: "phone",
     src: ytPhone,
-    alt: "The YourTal wallet showing a cash balance of AUD $40.00, 253 points, and the next reward, with cash, points and vouchers listed below.",
+    alt: "The YourTal wallet showing a cash balance of AUD $40.00 first, 62 points, and the next reward, with cash, points and vouchers listed below.",
   },
 };
 
