@@ -3,6 +3,10 @@
 import { THEME_KEY } from "../lib/site";
 
 const root = document.documentElement;
+
+// iOS Safari ignores user-scalable=no, so stop its pinch gesture here too (this file is an external module,
+// so the CSP needs nothing new).
+document.addEventListener("gesturestart", (e) => e.preventDefault());
 const dark = window.matchMedia("(prefers-color-scheme: dark)");
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
