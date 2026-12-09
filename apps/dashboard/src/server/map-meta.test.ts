@@ -9,14 +9,17 @@ describe("mapMeta", () => {
     expect(meta.months.at(-1)).toBe(meta.currentMonth);
   });
 
-  it("names the teen band 13–17 and flags pharmacy as sensitive", () => {
-    expect(meta.ageBands[meta.teenBand]).toBe("13–17");
+  it("lists the adult age bands and flags pharmacy as sensitive", () => {
+    expect(meta.ageBands).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
     expect(meta.categories.filter((c) => c.sensitive).map((c) => c.id)).toEqual(["pharm"]);
   });
 
-  it("agrees with the activity query validation: a sensitive category with teens is refused", () => {
-    const sensitive = meta.categories.find((c) => c.sensitive)!;
-    const q = parseActivityQuery(new URLSearchParams(`ageBand=13-17&category=${sensitive.id}`));
-    expect(q.ok).toBe(false);
+  it("agrees with the activity query validation: every listed age band and category is accepted", () => {
+    for (const band of meta.ageBands) {
+      for (const c of meta.categories) {
+        const q = parseActivityQuery(new URLSearchParams(`ageBand=${encodeURIComponent(band.replace("–", "-"))}&category=${c.id}&h3=5`));
+        expect(q.ok).toBe(true);
+      }
+    }
   });
 });

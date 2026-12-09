@@ -95,24 +95,12 @@ export default async function PersonPage({ searchParams }: Props) {
                   <div className="grow">
                     <span className="mono">{p.id}</span>
                     <div className="small muted">
-                      {p.teen ? "13–17" : p.ageBand}
+                      {p.ageBand}
                       {" · "}
-                      {p.teen ? (
-                        <Badge tone="warn" plain>
-                          Teen account
-                        </Badge>
-                      ) : (
-                        p.brands.map((b) => BRAND_LABELS[b]).join(", ")
-                      )}
+                      {p.brands.map((b) => BRAND_LABELS[b]).join(", ")}
                     </div>
                   </div>
-                  {viewer.breakGlass ? null : p.teen ? (
-                    <Link className="btn sm" href={`/person?id=${p.id}`} prefetch={false}>
-                      Open
-                    </Link>
-                  ) : (
-                    <OpenProfileButton id={p.id} />
-                  )}
+                  {viewer.breakGlass ? null : <OpenProfileButton id={p.id} />}
                 </div>
               ))}
             </div>
@@ -142,21 +130,6 @@ export default async function PersonPage({ searchParams }: Props) {
             action={<OpenProfileButton id={outcome.id} label="Give a reason" autoOpen primary />}
           >
             The reason, your name and the time go into the audit log before the profile opens.
-          </EmptyState>
-        </Card>
-      ) : null}
-
-      {outcome?.kind === "teen-refused" ? (
-        <Card>
-          <EmptyState
-            title="Teen profiles can't be opened"
-            action={
-              <Link className="btn primary" href="/quality">
-                Open Data quality
-              </Link>
-            }
-          >
-            Teen data is checked through the verification runs on the Data quality page. This attempt has been logged.
           </EmptyState>
         </Card>
       ) : null}

@@ -54,7 +54,7 @@ export interface AuditInput {
   target: string;
   /** Why, in the person's own words where there is one. */
   reason?: string;
-  /** "refused" for an attempt the system turned down (for example a teen profile). Default "done". */
+  /** "refused" for an attempt the system turned down (for example an action refused in an emergency session). Default "done". */
   outcome?: "done" | "refused";
 }
 

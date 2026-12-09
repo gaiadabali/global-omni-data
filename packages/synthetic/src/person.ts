@@ -10,7 +10,6 @@ import { CATEGORIES, getWorld, type BrandId } from "./world";
  * Person 360 detail for ONE adult profile: linked accounts, a timeline, receipt locations, activity areas and
  * interests. Pseudonymous: a GOD id and a band, never a name, email, phone or address. Deterministic.
  *
- * There is deliberately no function here that takes a teen profile: a teen profile has no body (see TeenProfile).
  * Sensitive categories (pharmacy and health) are left out of person-level receipts altogether.
  */
 
@@ -388,19 +387,17 @@ export function generateProfileDetail(p: AdultProfile, asOf = "2026-11-26", opts
 
 let cached: readonly Profile[] | null = null;
 
-/** The 200 synthetic profiles (about 9% are teens), built once. */
+/** The 200 synthetic profiles built once. */
 export function allProfiles(): readonly Profile[] {
   if (!cached) cached = generateProfiles(getWorld());
   return cached;
 }
 
-/** The first adult with all three brands (the richest profile) and the first teen. For fixtures and screenshots. */
-export function featuredProfiles(): { adult: AdultProfile; teen: string } {
-  const list = allProfiles();
-  const adults = list.filter((p): p is AdultProfile => !p.teen);
+/** The first profile with all three brands (the richest one). For fixtures and screenshots. */
+export function featuredProfiles(): { adult: AdultProfile } {
+  const adults = allProfiles();
   const adult = adults.find((p) => p.brands.length === 3) ?? adults.find((p) => p.brands.length === 2) ?? adults[0]!;
-  const teen = list.find((p) => p.teen)?.id ?? "";
-  return { adult, teen };
+  return { adult };
 }
 
 /**
@@ -412,7 +409,6 @@ export function featuredMapProfile(): AdultProfile | null {
   if (mapProfile) return mapProfile.p;
   let best: { p: AdultProfile; score: number } | null = null;
   for (const p of allProfiles()) {
-    if (p.teen) continue;
     const a = generateProfileDetail(p, "2026-11-26", { skipContext: true }).activity;
     if (!a) continue;
     const far = Math.max(0, ...a.outliers.map((o) => o.distanceKm));

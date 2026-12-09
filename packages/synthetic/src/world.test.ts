@@ -71,24 +71,6 @@ describe("shape of the world", () => {
     expect(stateAt(-40, 160)).toBe(-1);
   });
 
-  it("has teens at about 8% of people, on YourTal and SnapApp only", () => {
-    let people = 0;
-    let teens = 0;
-    for (let i = 0; i < w.n; i++) {
-      if (w.isBusiness[i]) continue;
-      people += w.weight[i]!;
-      if (w.age[i] === 0) {
-        teens += w.weight[i]!;
-        expect(w.mask[i]! & 4).toBe(0);
-        expect(w.mask[i]! & 3).not.toBe(0);
-        expect(w.category[i]).not.toBe(4); // never the sensitive category
-      }
-    }
-    expect(teens / people).toBeGreaterThan(0.07);
-    expect(teens / people).toBeLessThan(0.09);
-    expect(w.teenPeople).toBe(teens);
-  });
-
   it("has adoption curves over 24 months that only grow, ending at the totals", () => {
     expect(MONTHS).toHaveLength(24);
     expect(MONTHS[0]).toBe("2024-12");
@@ -137,10 +119,8 @@ describe("merchants and profiles", () => {
     const json = JSON.stringify(ps);
     expect(json).not.toMatch(/@/);
     expect(json).not.toMatch(/"(name|email|phone|mobile)"/i);
-    const teens = ps.filter((p) => p.teen);
-    expect(teens.length).toBeGreaterThan(0);
-    for (const t of teens) expect(Object.keys(t).sort()).toEqual(["id", "teen"]);
-    for (const p of ps) if (!p.teen) expect(AGE_BANDS as readonly string[]).toContain(p.ageBand);
+    expect(AGE_BANDS).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
+    for (const p of ps) expect(AGE_BANDS as readonly string[]).toContain(p.ageBand);
   });
 });
 
@@ -207,17 +187,6 @@ describe("placement by real population", () => {
     expect(w.cells.idsAt(7).length).toBeGreaterThan(1000);
   });
 
-  it("gives teens a share that follows each SA2's age mix, and keeps the national share", () => {
-    // Teen share of people in the SA2s with the most and fewest teens (by ABS data), among SA2s with a decent sample.
-    const teens = new Float64Array(areas("sa2").length);
-    const people = new Float64Array(areas("sa2").length);
-    for (let i = 0; i < w.n; i++) {
-      if (w.isBusiness[i] || (w.mask[i]! & 4) !== 0) continue;
-      people[w.sa2[i]!] = people[w.sa2[i]!]! + w.weight[i]!;
-      if (w.age[i] === 0) teens[w.sa2[i]!] = teens[w.sa2[i]!]! + w.weight[i]!;
-    }
-    expect(Array.from(teens).reduce((a, b) => a + b, 0) / Array.from(people).reduce((a, b) => a + b, 0)).toBeGreaterThan(0.07);
-  });
 });
 
 describe("merchants sit in real suburbs", () => {
@@ -242,7 +211,6 @@ describe("merchants sit in real suburbs", () => {
 
   it("gives profiles a real suburb label", () => {
     for (const p of generateProfiles(getWorld())) {
-      if (p.teen) continue;
       expect(p.area).toMatch(/^(Around .+, [A-Z]+|Remote area.*)$/);
     }
   });

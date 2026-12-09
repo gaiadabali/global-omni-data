@@ -121,7 +121,6 @@ export function InfluenceDetail({
   const ageRows: MixRow[] = body.ageMix.map((m) => ({
     key: m.band,
     label: m.band,
-    note: m.teen ? "teens" : undefined,
     display: m.share !== null ? (shareText(m.share) ?? "") : m.people.display,
     frac: m.share !== null && ageTop > 0 ? m.share / ageTop : null,
     marker: marker(m.people),
@@ -233,7 +232,7 @@ export function InfluenceDetail({
       <p className="note">
         {seesExact
           ? "Groups under 10 are marked as small numbers. Your role sees them in full. Do not share or export them."
-          : 'Groups under 10 show as "<10". Teen groups under 20 show as "<20".'}
+          : 'Groups under 10 show as "<10".'}
       </p>
       <div className="pd-actions">
         <button type="button" className="pd-btn" onClick={onZoom}>

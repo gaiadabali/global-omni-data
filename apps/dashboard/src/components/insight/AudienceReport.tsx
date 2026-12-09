@@ -39,8 +39,7 @@ function AreaList({
 
 /**
  * One audience report: size and growth, catchments, who they are, segments with an affinity index, how often and
- * how much they spend, who else they shop at, and which GOD brands they use. Used by Brand insight (adults) and
- * the Teen market page (13 to 17, groups of 20 or more). Every count arrives thresholded for the viewer.
+ * how much they spend, who else they shop at, and which GOD brands they use. Used by Brand insight. Every count arrives thresholded for the viewer.
  * `print` lays the catchments out one under the other, since a printed page cannot switch tabs.
  */
 export function AudienceReport({ r, print = false }: { r: Report; print?: boolean }) {
@@ -73,7 +72,7 @@ export function AudienceReport({ r, print = false }: { r: Report; print?: boolea
           className="b-god"
           label="Audience"
           value={r.audience}
-          note={r.teen ? "teens, groups of 20 or more" : "registered people who shopped here"}
+          note="registered people who shopped here"
           spark={r.audienceSeries}
           sparkColor="var(--acc)"
         />
@@ -90,7 +89,7 @@ export function AudienceReport({ r, print = false }: { r: Report; print?: boolea
         <Card title="Audience growth">
           <LineChart
             title="Audience over 12 months"
-            description={`Registered people ${r.teen ? "aged 13 to 17 " : ""}who shopped at ${r.entity.name}, by month, for the last 12 months.`}
+            description={`Registered people who shopped at ${r.entity.name}, by month, for the last 12 months.`}
             labels={labels.short}
             fullLabels={labels.full}
             height={230}
@@ -193,11 +192,9 @@ export function AudienceReport({ r, print = false }: { r: Report; print?: boolea
             description="Share of the audience who use each GOD brand."
             rows={r.godBrands}
             whole={whole}
-            color={r.teen ? "var(--yt)" : "var(--acc)"}
+            color="var(--acc)"
           />
-          <p className="xs muted">
-            {r.teen ? "Free Tax Returns is for adults and has no teen accounts." : "A person can use more than one."}
-          </p>
+          <p className="xs muted">A person can use more than one.</p>
         </Card>
       </div>
 

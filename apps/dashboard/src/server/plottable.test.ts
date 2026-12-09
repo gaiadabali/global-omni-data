@@ -5,7 +5,7 @@ import type { Role } from "./types";
 describe("plottableCount", () => {
   it("is exactly plottable(presentCount(...)) for every role, kind and small value", () => {
     const roles: Role[] = ["owner", "executive", "data", "brand_lead"];
-    const kinds: CountKind[] = ["adult", "teen", "sensitive"];
+    const kinds: CountKind[] = ["adult", "sensitive"];
     for (const role of roles) {
       for (const kind of kinds) {
         for (let n = 0; n <= 40; n++) {

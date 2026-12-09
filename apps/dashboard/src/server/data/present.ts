@@ -235,7 +235,6 @@ interface MixShown {
   key: string;
   name: string;
   sensitive: boolean;
-  teen: boolean;
   people: PNum;
   /** Part of the figures the viewer can see (null for a suppressed row, so a hidden row cannot be worked out). */
   share: number | null;
@@ -248,7 +247,6 @@ function mix(rows: MixRaw[], viewer: V): MixShown[] {
     key: r.key,
     name: r.name,
     sensitive: r.sensitive,
-    teen: r.teen,
     people: { value: p.exact ?? 0, display: p.display, suppressed: p.suppressed },
     share: p.suppressed || visible <= 0 ? null : Math.round((p.exact! / visible) * 1000) / 1000,
   }));
@@ -270,7 +268,7 @@ export interface PresentedArea {
   brands: { brand: BrandId; name: string; people: PNum; businesses: PNum }[];
   god: { people: PNum; businesses: PNum } | null;
   series: { months: string[]; values: number[] };
-  ageMix: { band: string; teen: boolean; people: PNum; share: number | null }[];
+  ageMix: { band: string; people: PNum; share: number | null }[];
 }
 
 const BRAND_NAMES: Record<BrandId, string> = { yourtal: "YourTal", snapapp: "SnapApp", ftr: "Free Tax Returns" };
@@ -302,9 +300,9 @@ export function presentArea(raw: AreaRaw, query: AreaQuery, viewer: V): Presente
     god: raw.god ? { people: p(raw.god.people), businesses: p(raw.god.businesses) } : null,
     series: { months: raw.seriesMonths, values: series(raw.series, viewer) },
     ageMix: mix(
-      raw.ageMix.map((a) => ({ key: a.band, name: a.band, sensitive: false, teen: a.teen, people: a.people })),
+      raw.ageMix.map((a) => ({ key: a.band, name: a.band, sensitive: false, people: a.people })),
       viewer,
-    ).map((r) => ({ band: r.key, teen: r.teen, people: r.people, share: r.share })),
+    ).map((r) => ({ band: r.key, people: r.people, share: r.share })),
   };
 }
 
@@ -366,7 +364,7 @@ export interface PresentedActivityArea {
   area: ActivityAreaRaw["area"];
   total: PNum;
   categoryMix: { category: string; name: string; sensitive: boolean; people: PNum; share: number | null }[];
-  ageMix: { band: string; teen: boolean; people: PNum; share: number | null }[];
+  ageMix: { band: string; people: PNum; share: number | null }[];
   merchants: (ActivityMerchant & { suburb: string })[];
 }
 
@@ -386,7 +384,7 @@ export function presentActivityArea(
       people: m.people,
       share: m.share,
     })),
-    ageMix: mix(raw.ageMix, viewer).map((m) => ({ band: m.key, teen: m.teen, people: m.people, share: m.share })),
+    ageMix: mix(raw.ageMix, viewer).map((m) => ({ band: m.key, people: m.people, share: m.share })),
     merchants: raw.merchants.map((m) => {
       const p = presentCount(m.receipts.n, { kind: m.receipts.kind, viewer });
       return {

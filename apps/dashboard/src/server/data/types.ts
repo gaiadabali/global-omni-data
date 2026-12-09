@@ -117,7 +117,7 @@ export interface ActivityAreaQuery {
 export interface ActivityQuery {
   /** A category id: fuel, groc, cafe, retail, pharm, ent. */
   category?: string;
-  /** An age band: "13–17", "18–24", ... */
+  /** An age band: "18–24", "25–34", ... */
   ageBand?: string;
   month: string;
   h3: 5 | 6 | 7;
@@ -340,7 +340,7 @@ export interface AreaRaw {
   god: { people: RawCount; businesses: RawCount } | null;
   seriesMonths: string[];
   series: RawSeries;
-  ageMix: { band: string; teen: boolean; people: RawCount }[];
+  ageMix: { band: string; people: RawCount }[];
 }
 
 export interface ActivityRawMerchant {
@@ -372,7 +372,6 @@ export interface MixRaw {
   key: string;
   name: string;
   sensitive: boolean;
-  teen: boolean;
   people: RawCount;
 }
 export interface HotspotRaw {
@@ -394,7 +393,7 @@ export interface ActivityAreaRaw {
   merchants: (ActivityRawMerchant & { suburb: string })[];
 }
 
-/* ---------------- brand insight and teen market ---------------- */
+/* ---------------- brand insight ---------------- */
 
 export interface EntityRef {
   id: string;
@@ -434,8 +433,6 @@ export interface SegmentRow {
 
 export interface AudienceReportRaw {
   entity: EntityRef;
-  /** True for the 13 to 17 version: every count is teen-kind. */
-  teen: boolean;
   asOf: string;
   audience: RawCount;
   /** "YYYY-MM", oldest first. */
@@ -468,35 +465,10 @@ export interface InsightRaw {
   report: AudienceReportRaw;
 }
 
-export interface TeensRaw {
-  /** The entities a teen report may cover (never a sensitive category). */
-  entities: EntityRef[];
-  report: AudienceReportRaw;
-  teensInGod: RawCount;
-  teensSeries: RawSeries;
-  months: string[];
-  /** Rates (0..1). */
-  guardianNoticeShare: number;
-  usesYourTalShare: number;
-  alsoSnapAppShare: number;
-  repeatRate: number;
-  cameBackWithin30Days: number;
-  alsoVisitedCompetitor: number;
-  visitsPerActiveTeen: number;
-  interestsDeclared: CountRow[];
-  interestsLearned: CountRow[];
-  /** Average A$ a month per active teen. Money, not a count. */
-  spendPerActiveTeen: { label: string; amount: number }[];
-  loyalty: CountRow[];
-  /** Which GOD brands teens use: YourTal only, YourTal and SnapApp, SnapApp only. */
-  brandMix: CountRow[];
-}
-
 /* ---------------- Person 360 ---------------- */
 
-/** One search hit. A teen hit is an id and nothing else: a teen profile has no body anywhere in this contract. */
-export type PersonSearchRow =
-  { id: string; teen: true } | { id: string; teen: false; ageBand: string; brands: BrandId[] };
+/** One search hit: an id, an age band and the brands. */
+export type PersonSearchRow = { id: string; ageBand: string; brands: BrandId[] };
 
 export interface PersonAccount {
   brand: BrandId;
@@ -598,10 +570,9 @@ export interface PersonProfileRaw {
   interests: { label: string; kind: "Declared" | "Learned"; source: string; confidence: number }[];
 }
 
-/** What a provider returns for an id. A teen is `{ kind: "teen" }` and nothing more. */
+/** What a provider returns for an id. */
 export type PersonGetRaw =
   | { kind: "profile"; profile: PersonProfileRaw }
-  | { kind: "teen"; id: string }
   | { kind: "not-found" };
 
 /* ---------------- Data quality ---------------- */
@@ -619,19 +590,6 @@ export interface QualityRaw {
     lastRun: string;
     duration: string;
     result: "ok" | "warn" | "crit";
-  }[];
-  verification: {
-    id: string;
-    kind: "synthetic" | "sampled";
-    check: string;
-    ran: string;
-    result: "ok" | "warn" | "crit" | "pending";
-    detail: string;
-    /** For a sampled run on 20 real teens: the Owner and a second approver. Empty for synthetic fixtures. */
-    approvers: string[];
-    /** When the output of a sampled run is destroyed (7 days after it ran), "YYYY-MM-DD". */
-    destroyOn: string | null;
-    destroyed: boolean;
   }[];
 }
 
@@ -670,10 +628,9 @@ export interface DashboardData {
   /** null when the area id is unknown. */
   activityArea(q: ActivityAreaQuery): Promise<ActivityAreaRaw | null>;
   insight(q: AudienceQuery): Promise<InsightRaw>;
-  teens(q: { entity?: string }): Promise<TeensRaw>;
   /** Search by GOD id (or the start of one). Never by name, email or phone. */
   personSearch(q: string): Promise<PersonSearchRow[]>;
-  /** An adult's profile, or a refusal for a teen. There is no method that returns a teen profile body. */
+  /** An adult's profile, or not-found. */
   personGet(id: string): Promise<PersonGetRaw>;
   quality(): Promise<QualityRaw>;
 }

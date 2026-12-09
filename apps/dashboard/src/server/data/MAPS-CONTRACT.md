@@ -10,11 +10,10 @@ synthetic.
 - `GET`, JSON. Headers: `Cache-Control: private, no-cache`, `Vary: Cookie`, a locked-down CSP. Not signed in: 401. A role
   that may not use the endpoint, or a brand lead asking for another brand or for `all`: 403. A bad query: 400 with
   `{ error }`. An unknown area id: 404.
-- **Every count passes through `presentCount` on the server.** Adult figures under 10 show `"<10"`. Teen figures and
-  sensitive-category figures under 20 show `"<20"`. Owner and Data team see exact small adult counts (`suppressed: true`,
-  the UI marks them); a teen count under 20 exists for nobody. A brand lead's figures cover their own brand only.
-- **Teens**: every teen figure covers 20 or more teens, or shows `"<20"`. Alcohol, vape, gambling and other sensitive
-  categories (today: `pharm`) never appear in teen figures, and asking for them with the teen band is a 400.
+- **Every count passes through `presentCount` on the server.** Adult figures under 10 show `"<10"`.
+  Sensitive-category figures under 20 show `"<20"`. Owner and Data team see exact small counts (`suppressed: true`,
+  the UI marks them). A brand lead's figures cover their own brand only.
+- **Adults only**: GOD and all its products are for people aged 18 and over, so the age bands start at 18–24.
 - **No person-level data leaves the server.** Nothing here is a person, a person id or a person's point. Areas have a
   centroid (an area's label point, or an H3 cell's centre). Merchants are businesses and keep their shop location.
 - A suppressed count is `value: 0` for roles that may not see it. Series are arrays of numbers with 0 for a suppressed month.
@@ -114,13 +113,12 @@ Areas whose figure is suppressed for the viewer sort after the visible ones, by 
   "brands": [ { "brand": "yourtal", "name": "YourTal", "people": { "...": 0 }, "businesses": { "...": 0 } } ],  // a brand lead gets only their own
   "god": { "people": { "...": 0 }, "businesses": { "...": 0 } },    // all of GOD, each person counted once; null for a brand lead
   "series": { "months": ["2024-12", "..."], "values": [ 20, 24, "..." ] },   // the selection's running total, up to 24 months ending at `month`
-  "ageMix": [ { "band": "13–17", "teen": true, "people": { "value": 0, "display": "<20", "suppressed": true }, "share": null },
-              { "band": "18–24", "teen": false, "people": { "...": 0 }, "share": 0.21 } ]   // people aged 13+; [] when audience is businesses
+  "ageMix": [ { "band": "18–24", "people": { "...": 0 }, "share": 0.21 } ]   // one row per age band; [] when audience is businesses
 }
 ```
 
 The Owner and Data team see a small adult count (marked `suppressed`), so for them `per1000` and `rank` are filled in; for everyone else
-they are null while the value is suppressed. `ageMix` teen figures use the teen threshold (`<20`). `share` is the band's part of the bands the viewer can see (null for a
+they are null while the value is suppressed. `share` is the band's part of the bands the viewer can see (null for a
 suppressed band), so a hidden band cannot be worked back out from the others.
 
 ## 4. Activity map
@@ -148,7 +146,7 @@ active with the category and age filters. Areas under the threshold are left out
 ### `GET /api/map/activity-area`
 
 `?level=h3|sa2&id=...&month&category&ageBand`. One heat cell (H3 res 5 to 7) or one SA2 (activity cells assigned to the SA2 that
-holds their centre). Teen rules apply. `categoryMix` ignores the `category` filter and `ageMix` ignores the `ageBand` filter: each shows
+holds their centre). `categoryMix` ignores the `category` filter and `ageMix` ignores the `ageBand` filter: each shows
 the spread across what the other filter leaves.
 
 ```jsonc
@@ -156,8 +154,8 @@ the spread across what the other filter leaves.
   "query": { "level": "h3", "id": "...", "month": "2026-11" },
   "area": { "level": "h3", "id": "...", "name": "Parramatta", "parent": "Greater Sydney, NSW", "centroid": [151.0, -33.81] },
   "total": { "value": 840, "display": "840", "suppressed": false },
-  "categoryMix": [ { "category": "cafe", "name": "...", "sensitive": false, "people": { "...": 0 }, "share": 0.23 } ],   // sensitive categories absent for teens
-  "ageMix": [ { "band": "18–24", "teen": false, "people": { "...": 0 }, "share": 0.2 } ],   // the teen band is absent when the category is sensitive
+  "categoryMix": [ { "category": "cafe", "name": "...", "sensitive": false, "people": { "...": 0 }, "share": 0.23 } ],
+  "ageMix": [ { "band": "18–24", "people": { "...": 0 }, "share": 0.2 } ],
   "merchants": [ { "id": "M-0100", "name": "Harbour & Bean Parramatta", "category": "cafe", "suburb": "Parramatta",
                    "lat": -33.81, "lon": 151.0, "value": 150, "display": "150", "suppressed": false } ]   // top 10 by receipts, businesses only
 }

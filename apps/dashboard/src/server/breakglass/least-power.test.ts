@@ -62,7 +62,6 @@ describe("the four forbidden actions are refused in an emergency session", () =>
   async function all(viewer: Viewer, deps: Deps) {
     return {
       export: await handleExport(viewer, { kind: "insight", entity: "southern" }, deps),
-      exportTeens: await handleExport(viewer, { kind: "teens", entity: "kidzone" }, deps),
       person: await handleOpenProfile(viewer, { id: adult, reasonId: "geocoding", note: "Checking a geocode result" }, deps),
       invite: await handleInvite(viewer, INVITE, deps),
       change: await handleAllowListChange(viewer, { id: "dev-data", change: "suspend" }, deps),
@@ -78,7 +77,7 @@ describe("the four forbidden actions are refused in an emergency session", () =>
     for (const r of Object.values(out)) expect(r).toEqual({ ok: false, error: EMERGENCY_REFUSED });
     const refused = await w.actions("breakglass.refused");
     expect(refused.map((e) => e.target).sort()).toEqual(
-      ["allowlist.change", "allowlist.invite", "export", "export", "person.open"].sort(),
+      ["allowlist.change", "allowlist.invite", "export", "person.open"].sort(),
     );
     expect(refused.every((e) => e.who === "dev-owner" && e.outcome === "refused")).toBe(true);
     // Nothing happened: no export or open event, nobody invited or suspended.
@@ -147,11 +146,9 @@ describe("what an emergency session may still do", () => {
     const { viewer } = await emergencySession(w);
     const d = getDashboardData(viewer, syntheticData, w.audit, w.stores);
     await expect(d.insight({ entity: "southern" })).resolves.toBeTruthy();
-    await expect(d.teens({ entity: "kidzone" })).resolves.toBeTruthy();
     expect((await d.adminAllowList()).length).toBeGreaterThan(0);
     expect((await d.adminBreakGlass()).map((k) => k.label)).toEqual(["key:cred-1"]);
     await expect(d.insight({ entity: "southern", forExport: true })).rejects.toBeInstanceOf(DataAccessError);
-    await expect(d.teens({ entity: "kidzone", forExport: true })).rejects.toBeInstanceOf(DataAccessError);
     const id = featuredProfiles().adult.id;
     await expect(d.personOpen(id, "Checking a geocode result")).rejects.toBeInstanceOf(DataAccessError);
     // Not even a profile the same Owner opened earlier, in a normal session, with a reason.

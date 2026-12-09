@@ -2,7 +2,7 @@
  * The map views live in the query string, so a view can be shared and the screenshot tool can open a given view:
  *
  *   /map?brand=yourtal&audience=people&measure=per1000&month=2026-05&z=9.6&lat=-33.87&lon=151.2&sel=NSW
- *   /activity?category=cafe&ageBand=13-17&month=2026-05&heat=0&off=fuel,ent&z=9&lat=-37.81&lon=144.96
+ *   /activity?category=cafe&ageBand=25-34&month=2026-05&heat=0&off=fuel,ent&z=9&lat=-37.81&lon=144.96
  *
  * Parsing never throws: anything missing or not valid falls back to the default, so a hand-edited URL still opens.
  * Serialising leaves out values equal to their default, so the URL stays short.
@@ -21,7 +21,6 @@ export interface MapMetaLike {
   months: readonly string[];
   currentMonth: string;
   ageBands: readonly string[];
-  teenBand: number;
   categories: readonly { id: string; name: string; sensitive: boolean }[];
   /** The boundary files for the SA4, SA3 and SA2 levels (same-origin, versioned URLs). */
   geo?: { levels: Readonly<Record<"state" | "sa4" | "sa3" | "sa2", string>> };
@@ -139,27 +138,17 @@ export interface ActivityState {
   sel: string | null;
 }
 
-/** "13-17" and "13–17" both name the teen band. Returns the API's spelling, or null. */
+/** "25-34" and "25–34" both name the same band. Returns the API's spelling, or null. */
 export function normaliseAgeBand(raw: string | undefined, meta: MapMetaLike): string | null {
   if (raw === undefined) return null;
   const dashed = raw.replace(/[-–−]/g, "–").trim();
   return meta.ageBands.find((a) => a === dashed) ?? null;
 }
 
-export function isTeenBand(ageBand: string, meta: MapMetaLike): boolean {
-  return ageBand === meta.ageBands[meta.teenBand];
-}
-
-export function isSensitive(category: string, meta: MapMetaLike): boolean {
-  return meta.categories.some((c) => c.id === category && c.sensitive);
-}
-
 export function parseActivityState(input: SearchInput, meta: MapMetaLike): ActivityState {
   const ids = meta.categories.map((c) => c.id);
   const ageBand = normaliseAgeBand(get(input, "ageBand"), meta) ?? "all";
-  let category = pick(get(input, "category"), ["all", ...ids], "all");
-  // The API refuses a sensitive category for teens, so a URL asking for it opens on all categories instead.
-  if (isTeenBand(ageBand, meta) && isSensitive(category, meta)) category = "all";
+  const category = pick(get(input, "category"), ["all", ...ids], "all");
   const off = (get(input, "off") ?? "")
     .split(",")
     .map((x) => x.trim())

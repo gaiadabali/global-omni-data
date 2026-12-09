@@ -8,7 +8,6 @@ const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 /** Pseudonymous: a GOD id only. No name, email, phone or exact address. */
 export interface AdultProfile {
   id: string;
-  teen: false;
   brands: BrandId[];
   /** Month ("YYYY-MM") each brand was joined. */
   joined: Partial<Record<BrandId, string>>;
@@ -23,13 +22,7 @@ export interface AdultProfile {
   lastSeen: string;
 }
 
-/** A teen profile has no body at all: it is never openable. */
-export interface TeenProfile {
-  id: string;
-  teen: true;
-}
-
-export type Profile = AdultProfile | TeenProfile;
+export type Profile = AdultProfile;
 
 function makeId(rnd: () => number): string {
   const part = (n: number) => Array.from({ length: n }, () => ALPHABET[Math.floor(rnd() * ALPHABET.length)]).join("");
@@ -48,10 +41,6 @@ export function generateProfiles(world: World, count = 200, seed = 9): Profile[]
     let id = makeId(rnd);
     while (seen.has(id)) id = makeId(rnd);
     seen.add(id);
-    if (world.age[i] === 0) {
-      out.push({ id, teen: true });
-      continue;
-    }
     const brands: BrandId[] = [];
     const joined: Partial<Record<BrandId, string>> = {};
     const complete: Partial<Record<BrandId, boolean>> = {};
@@ -64,7 +53,6 @@ export function generateProfiles(world: World, count = 200, seed = 9): Profile[]
     const linkedBy = brands.length > 1 ? (rnd() < 0.6 ? "YourTal sign-in" : rnd() < 0.5 ? "Verified email" : "Verified mobile") : "YourTal sign-in";
     out.push({
       id,
-      teen: false,
       brands,
       joined,
       ageBand: AGE_BANDS[world.age[i]!]!,

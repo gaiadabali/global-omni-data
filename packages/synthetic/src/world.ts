@@ -37,13 +37,12 @@ export function calendarMonth(index: number): number {
   return ((11 + index) % 12) + 1;
 }
 
-export const AGE_BANDS = ["13–17", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"] as const;
-export const TEEN_BAND = 0;
+export const AGE_BANDS = ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"] as const;
 
 export interface Category {
   id: "fuel" | "groc" | "cafe" | "retail" | "pharm" | "ent";
   name: string;
-  /** Sensitive categories use the higher threshold and never appear in teen figures. */
+  /** Sensitive categories use the higher threshold and use the higher count threshold. */
   sensitive: boolean;
 }
 export const CATEGORIES: readonly Category[] = [
@@ -55,15 +54,14 @@ export const CATEGORIES: readonly Category[] = [
   { id: "ent", name: "Entertainment", sensitive: false },
 ];
 
-/** Adult age mix per brand (bands 18-24 .. 65+). Teens are placed separately. */
+/** Adult age mix per brand (bands 18-24 .. 65+). */
 const ADULT_AGE: Record<BrandId, readonly number[]> = {
   yourtal: [24, 27, 17, 11, 8, 5],
   snapapp: [12, 26, 26, 18, 10, 6],
   ftr: [26, 32, 18, 12, 8, 4],
 };
-/** Top spend category weights by age band [fuel, groc, cafe, retail, pharm, ent]. Teens never get pharmacy. */
+/** Top spend category weights by age band [fuel, groc, cafe, retail, pharm, ent]. */
 export const CATEGORY_BY_AGE: readonly (readonly number[])[] = [
-  [1, 4, 6, 8, 0, 10],
   [4, 8, 12, 10, 3, 10],
   [8, 14, 12, 10, 4, 7],
   [12, 16, 8, 9, 6, 6],
@@ -289,7 +287,6 @@ export interface World {
   readonly businessesByMonth: BrandSeries;
   /** People by brand mask (index = mask 1..7) at the current month. */
   readonly peopleByMask: Float64Array;
-  readonly teenPeople: number;
   readonly cells: CellIndex;
   /** h3 cells of where people spend (SnapApp people only; a jittered point near home, never home). */
   readonly activity: CellIndex;
@@ -390,8 +387,7 @@ function build(seed: number): World {
       category[k] = pickCum(bizCatCum, rnd());
     } else {
       weight[k] = 1 + Math.floor(rnd() * 5);
-      const teenAllowed = (m & 4) === 0;
-      const a = teenAllowed && rnd() < placement.teenP[sa]! ? 0 : 1 + pickCum(adultCum.get(m)!, rnd());
+      const a = pickCum(adultCum.get(m)!, rnd());
       age[k] = a;
       category[k] = pickCum(catCum[a]!, rnd());
       if (m & 2) {
@@ -413,7 +409,6 @@ function build(seed: number): World {
   const peopleDelta: BrandSeries = { yourtal: mk(), snapapp: mk(), ftr: mk(), god: mk() };
   const bizDelta: BrandSeries = { yourtal: mk(), snapapp: mk(), ftr: mk(), god: mk() };
   const peopleByMask = new Float64Array(8);
-  let teenPeople = 0;
   for (let i = 0; i < n; i++) {
     const target = isBusiness[i] ? bizDelta : peopleDelta;
     const w = weight[i]!;
@@ -424,7 +419,6 @@ function build(seed: number): World {
     target.god[joinAny[i]!] = target.god[joinAny[i]!]! + w;
     if (!isBusiness[i]) {
       peopleByMask[mask[i]!] = peopleByMask[mask[i]!]! + w;
-      if (age[i] === 0) teenPeople += w;
     }
   }
   const prefix = (d: BrandSeries): BrandSeries => {
@@ -474,7 +468,6 @@ function build(seed: number): World {
     peopleByMonth: prefix(peopleDelta),
     businessesByMonth: prefix(bizDelta),
     peopleByMask,
-    teenPeople,
     get cells() {
       if (!cells) {
         cells = new CellIndex(n);

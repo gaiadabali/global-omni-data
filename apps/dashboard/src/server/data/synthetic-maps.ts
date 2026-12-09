@@ -20,7 +20,6 @@ import {
   CATEGORIES,
   CURRENT_INDEX,
   MONTHS,
-  TEEN_BAND,
   generateMerchants,
   getWorld,
   merchantReceipts,
@@ -356,11 +355,7 @@ export async function mapArea(q: AreaQuery): Promise<AreaRaw | null> {
       ? []
       : AGE_BANDS.map((band, a) => ({
           band,
-          teen: a === TEEN_BAND,
-          people: count(
-            w.aggregateAt({ audience: "people", brand: q.brand, month: m, ageBand: a }, points),
-            a === TEEN_BAND ? "teen" : "adult",
-          ),
+          people: count(w.aggregateAt({ audience: "people", brand: q.brand, month: m, ageBand: a }, points), "adult"),
         }));
 
   return {
@@ -386,7 +381,6 @@ interface ActivityContext {
   month: number;
   cat: number | undefined;
   age: number | undefined;
-  teen: boolean;
   factor: number;
   audienceShare: number;
   heatKind: CountKind;
@@ -404,10 +398,6 @@ function activityContext(q: {
   const age = q.ageBand === undefined ? undefined : AGE_BANDS.indexOf(q.ageBand as (typeof AGE_BANDS)[number]);
   if (cat !== undefined && cat < 0) throw new RangeError(`unknown category: ${q.category}`);
   if (age !== undefined && age < 0) throw new RangeError(`unknown age band: ${q.ageBand}`);
-  const teen = age === TEEN_BAND;
-  if (teen && cat !== undefined && CATEGORIES[cat]!.sensitive) {
-    throw new RangeError("sensitive categories never appear in teen figures");
-  }
   // Month factor: receipts that month relative to now, from SnapApp's growth.
   const sa = w.peopleByMonth.snapapp;
   const factor = sa[month]! / sa[CURRENT_INDEX]!;
@@ -424,8 +414,8 @@ function activityContext(q: {
     }
     audienceShare = saTotal ? both / saTotal : 0;
   }
-  const heatKind: CountKind = teen ? "teen" : cat !== undefined && CATEGORIES[cat]!.sensitive ? "sensitive" : "adult";
-  return { w, month, cat, age, teen, factor, audienceShare, heatKind };
+  const heatKind: CountKind = cat !== undefined && CATEGORIES[cat]!.sensitive ? "sensitive" : "adult";
+  return { w, month, cat, age, factor, audienceShare, heatKind };
 }
 
 function activityFilter(c: ActivityContext, brand?: BrandId): PointFilter {
@@ -447,7 +437,6 @@ export async function activityMap(q: ActivityQuery): Promise<ActivityRaw> {
     if (!inBox(m.lat, m.lon, q.bbox)) continue;
     if (c.cat !== undefined && m.category !== c.cat) continue;
     const cat = CATEGORIES[m.category]!;
-    if (c.teen && cat.sensitive) continue;
     const receipts = merchantReceipts(m, { factor: c.factor, ageBand: c.age, audienceShare: c.audienceShare });
     merchants.push({
       id: m.id,
@@ -455,7 +444,7 @@ export async function activityMap(q: ActivityQuery): Promise<ActivityRaw> {
       category: cat.id,
       lat: m.lat,
       lon: m.lon,
-      receipts: count(receipts, c.teen ? "teen" : cat.sensitive ? "sensitive" : "adult"),
+      receipts: count(receipts, cat.sensitive ? "sensitive" : "adult"),
     });
   }
 
@@ -490,13 +479,9 @@ export async function activityMap(q: ActivityQuery): Promise<ActivityRaw> {
   };
 }
 
-/** Category mix for the keys: every category the audience may see (teens: no sensitive ones). */
+/** Category mix for the keys: every category. */
 function categoryMix(c: ActivityContext, brand: BrandId | undefined, keys: ArrayLike<number>, size: number): Float64Array[] {
-  return CATEGORIES.map((cat, i) =>
-    c.teen && cat.sensitive
-      ? new Float64Array(size)
-      : c.w.aggregate({ ...activityFilter(c, brand), category: i }, keys, size),
-  );
+  return CATEGORIES.map((_cat, i) => c.w.aggregate({ ...activityFilter(c, brand), category: i }, keys, size));
 }
 
 export async function activityHotspots(q: HotspotQuery): Promise<HotspotsRaw> {
@@ -525,18 +510,13 @@ export async function activityHotspots(q: HotspotQuery): Promise<HotspotsRaw> {
         parent: place.parent,
         centroid: [round4(centres.lon[o]!), round4(centres.lat[o]!)] as [number, number],
         people: count(n, c.heatKind),
-        mix: CATEGORIES.flatMap((cat, i): MixRaw[] =>
-          c.teen && cat.sensitive
-            ? []
-            : [
-                {
-                  key: cat.id,
-                  name: cat.name,
-                  sensitive: cat.sensitive,
-                  teen: c.teen,
-                  people: count(mixCounts[i]![o]!, c.teen ? "teen" : cat.sensitive ? "sensitive" : "adult"),
-                },
-              ],
+        mix: CATEGORIES.map(
+          (cat, i): MixRaw => ({
+            key: cat.id,
+            name: cat.name,
+            sensitive: cat.sensitive,
+            people: count(mixCounts[i]![o]!, cat.sensitive ? "sensitive" : "adult"),
+          }),
         ),
       };
     }),
@@ -602,26 +582,20 @@ export async function activityArea(q: ActivityAreaQuery): Promise<ActivityAreaRa
 
   const total = w.aggregate(activityFilter(c, q.audienceBrand), target, 1)[0]!;
   const catCounts = categoryMix({ ...c, cat: undefined }, q.audienceBrand, target, 1);
-  const categoryMixRows: MixRaw[] = CATEGORIES.flatMap((cat, i): MixRaw[] =>
-    c.teen && cat.sensitive
-      ? []
-      : [
-          {
-            key: cat.id,
-            name: cat.name,
-            sensitive: cat.sensitive,
-            teen: c.teen,
-            people: count(catCounts[i]![0]!, c.teen ? "teen" : cat.sensitive ? "sensitive" : "adult"),
-          },
-        ],
+  const categoryMixRows: MixRaw[] = CATEGORIES.map(
+    (cat, i): MixRaw => ({
+      key: cat.id,
+      name: cat.name,
+      sensitive: cat.sensitive,
+      people: count(catCounts[i]![0]!, cat.sensitive ? "sensitive" : "adult"),
+    }),
   );
-  // The age mix ignores the age filter. The teen band never appears next to a sensitive category.
+  // The age mix ignores the age filter.
   const sensitiveCat = c.cat !== undefined && CATEGORIES[c.cat]!.sensitive;
-  const ageMixRows: MixRaw[] = AGE_BANDS.flatMap((band, a): MixRaw[] => {
-    if (a === TEEN_BAND && sensitiveCat) return [];
+  const ageMixRows: MixRaw[] = AGE_BANDS.map((band, a): MixRaw => {
     const n = w.aggregate({ ...activityFilter(c, q.audienceBrand), ageBand: a }, target, 1)[0]!;
-    const kind: CountKind = a === TEEN_BAND ? "teen" : sensitiveCat ? "sensitive" : "adult";
-    return [{ key: band, name: band, sensitive: false, teen: a === TEEN_BAND, people: count(n, kind) }];
+    const kind: CountKind = sensitiveCat ? "sensitive" : "adult";
+    return { key: band, name: band, sensitive: false, people: count(n, kind) };
   });
 
   const shops: ActivityAreaRaw["merchants"] = [];
@@ -629,7 +603,6 @@ export async function activityArea(q: ActivityAreaQuery): Promise<ActivityAreaRa
     if (!inArea(i)) return;
     if (c.cat !== undefined && m.category !== c.cat) return;
     const cat = CATEGORIES[m.category]!;
-    if (c.teen && cat.sensitive) return;
     const receipts = merchantReceipts(m, { factor: c.factor, ageBand: c.age, audienceShare: c.audienceShare });
     shops.push({
       id: m.id,
@@ -638,7 +611,7 @@ export async function activityArea(q: ActivityAreaQuery): Promise<ActivityAreaRa
       suburb: m.suburb,
       lat: m.lat,
       lon: m.lon,
-      receipts: count(receipts, c.teen ? "teen" : cat.sensitive ? "sensitive" : "adult"),
+      receipts: count(receipts, cat.sensitive ? "sensitive" : "adult"),
     });
   });
   shops.sort((a, b) => b.receipts.n - a.receipts.n || (a.id < b.id ? -1 : 1));

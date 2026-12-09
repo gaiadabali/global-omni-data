@@ -93,7 +93,7 @@ describe("the callback refuses before any session exists", () => {
       adult({ sub: "seed-sub-dev-owner", amr: ["pwd", "otp", "mfa"] }),
       "password",
     ],
-    ["a teen", adult({ sub: "seed-sub-dev-owner", age_band: "teen" }), "teen"],
+    ["an account not marked adult", adult({ sub: "seed-sub-dev-owner", age_band: "other" }), "not-adult"],
     [
       "a missing age band (not assumed adult)",
       adult({ sub: "seed-sub-dev-owner", age_band: undefined }),
@@ -149,14 +149,8 @@ describe("the callback refuses before any session exists", () => {
     });
   });
 
-  it("maps YourTal's own teen refusal, and any other error to try again", async () => {
+  it("maps any provider error to try again", async () => {
     const w = world(adult());
-    expect(
-      await handleCallback(
-        input(txn(), { error: "access_denied", error_description: "teen_not_allowed" }),
-        w.deps,
-      ),
-    ).toEqual({ kind: "refused", reason: "teen" });
     expect(
       await handleCallback(
         input(txn(), { error: "access_denied", error_description: "user_cancelled" }),

@@ -43,7 +43,6 @@ function setup(over: Partial<Deps> = {}) {
 
 describe("open a profile", () => {
   const id = featuredProfiles().adult.id;
-  const teenId = featuredProfiles().teen;
 
   it("needs a category and a real line of text, and writes nothing without them", async () => {
     const { audit, deps } = setup();
@@ -76,18 +75,6 @@ describe("open a profile", () => {
       reason: "Confirm a geocoding result: Home area looks too wide",
       outcome: "done",
     });
-  });
-
-  it("refuses a teen id and records the refusal", async () => {
-    const { audit, deps } = setup();
-    const res = await handleOpenProfile(
-      viewer("owner"),
-      { id: teenId, reasonId: "other", note: "Trying a teen id on purpose" },
-      deps,
-    );
-    expect(res).toEqual({ ok: true, outcome: "teen-refused", id: teenId });
-    const [ev] = await audit.list();
-    expect(ev).toMatchObject({ action: "person.open", target: teenId, outcome: "refused" });
   });
 
   it("is for the Owner and Data team only", async () => {
@@ -126,17 +113,6 @@ describe("export a report", () => {
       target: "insight:harbour",
       reason: "Brand insight report: Harbour & Bean (PDF)",
     });
-  });
-
-  it("covers the teen report too, but never a sensitive category", async () => {
-    const { audit, deps } = setup();
-    expect(
-      await handleExport(viewer("owner"), { kind: "teens", entity: "kidzone" }, deps),
-    ).toMatchObject({ ok: true });
-    expect(
-      await handleExport(viewer("owner"), { kind: "teens", entity: "cat-pharm" }, deps),
-    ).toMatchObject({ ok: false });
-    expect(await audit.list()).toHaveLength(1);
   });
 
   it("refuses a brand lead, an unknown report and an unknown kind, and records nothing", async () => {
@@ -272,7 +248,6 @@ describe("the fresh passkey check gates exports, profile opens, invites and allo
   };
   const attempts = (deps: Deps) => [
     () => handleExport(viewer("owner"), { kind: "insight", entity: "harbour" }, deps),
-    () => handleExport(viewer("owner"), { kind: "teens", entity: "kidzone" }, deps),
     () =>
       handleOpenProfile(
         viewer("owner"),
@@ -312,7 +287,6 @@ describe("the fresh passkey check gates exports, profile opens, invites and allo
     expect((await audit.list()).map((e) => e.action).sort()).toEqual([
       "allowlist.change",
       "allowlist.invite",
-      "export.pdf",
       "export.pdf",
       "person.open",
     ]);

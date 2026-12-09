@@ -33,8 +33,8 @@ const v = (cookie: string): Viewer => {
 /** The approved prototype's ALLOW map, with the brand lead narrowed to one brand. */
 const EXPECTED: Record<string, PageId[]> = {
   owner: [...PAGE_IDS],
-  executive: ["home", "yourtal", "snapapp", "ftr", "map", "activity", "insight", "teens"],
-  data: ["home", "yourtal", "snapapp", "ftr", "map", "activity", "insight", "teens", "person", "quality"],
+  executive: ["home", "yourtal", "snapapp", "ftr", "map", "activity", "insight"],
+  data: ["home", "yourtal", "snapapp", "ftr", "map", "activity", "insight", "person", "quality"],
   brand_lead_yourtal: ["yourtal", "map", "activity"],
   brand_lead_snapapp: ["snapapp", "map", "activity"],
   brand_lead_ftr: ["ftr", "map", "activity"],

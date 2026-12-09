@@ -1,7 +1,6 @@
 import {
   CURRENT_INDEX,
   INSIGHT_ENTITIES,
-  MONTHS,
   allProfiles,
   audienceReport,
   generateProfileDetail,
@@ -9,9 +8,6 @@ import {
   insightEntity,
   isSensitiveEntity,
   mulberry32,
-  teenEntities,
-  teenMarket,
-  trend,
   type ActivityMapDetail,
   type InsightEntity,
   type ProfileDetail,
@@ -32,11 +28,10 @@ import {
   type PersonProfileRaw,
   type PersonSearchRow,
   type QualityRaw,
-  type TeensRaw,
 } from "./types";
 
 /**
- * The synthetic provider for the insight, teen market, Person 360, data quality and admin pages. Exact numbers;
+ * The synthetic provider for the insight, Person 360, data quality and admin pages. Exact numbers;
  * the presentation layer thresholds them. Composed into `syntheticData` in ./synthetic.ts.
  */
 
@@ -51,14 +46,13 @@ function godPeople(): number {
   return getWorld().peopleByMonth.god[CURRENT_INDEX]!;
 }
 
-function reportRaw(e: InsightEntity, teen: boolean): AudienceReportRaw {
-  const r = audienceReport(e, { teen });
-  const kind: CountKind = teen ? "teen" : isSensitiveEntity(e) ? "sensitive" : "adult";
+function reportRaw(e: InsightEntity): AudienceReportRaw {
+  const r = audienceReport(e);
+  const kind: CountKind = isSensitiveEntity(e) ? "sensitive" : "adult";
   const rows = (xs: { label: string; n: number }[]): CountRow[] =>
     xs.map((x) => ({ label: x.label, value: count(x.n, kind) }));
   return {
     entity: ref(e),
-    teen,
     asOf: TODAY,
     audience: count(r.audience, kind),
     months: r.months,
@@ -98,45 +92,7 @@ function reportRaw(e: InsightEntity, teen: boolean): AudienceReportRaw {
 async function insight(q: AudienceQuery): Promise<InsightRaw> {
   const e = insightEntity(q.entity);
   if (!e) throw new RangeError(`unknown report: ${q.entity}`);
-  return { entities: INSIGHT_ENTITIES.map(ref), report: reportRaw(e, false) };
-}
-
-async function teens(q: { entity?: string }): Promise<TeensRaw> {
-  const id = q.entity ?? "kidzone";
-  const e = insightEntity(id);
-  if (!e) throw new RangeError(`unknown report: ${id}`);
-  if (isSensitiveEntity(e))
-    throw new RangeError("sensitive categories never appear in teen figures");
-
-  const m = teenMarket();
-  const teensTotal = getWorld().teenPeople;
-  const series = trend(31, Math.round(teensTotal * 0.3), teensTotal, 0.02);
-  series[series.length - 1] = teensTotal;
-  const rows = (xs: { label: string; share: number }[]): CountRow[] =>
-    xs.map((x) => ({ label: x.label, value: count(Math.round(x.share * teensTotal), "teen") }));
-  return {
-    entities: teenEntities().map(ref),
-    report: reportRaw(e, true),
-    teensInGod: count(teensTotal, "teen"),
-    teensSeries: countSeries(series, "teen"),
-    months: [...MONTHS],
-    guardianNoticeShare: m.guardianNoticeShare,
-    usesYourTalShare: m.usesYourTalShare,
-    alsoSnapAppShare: m.alsoSnapAppShare,
-    repeatRate: m.repeatRate,
-    cameBackWithin30Days: m.cameBackWithin30Days,
-    alsoVisitedCompetitor: m.alsoVisitedCompetitor,
-    visitsPerActiveTeen: m.visitsPerActiveTeen,
-    interestsDeclared: rows(m.interestsDeclared),
-    interestsLearned: rows(m.interestsLearned),
-    spendPerActiveTeen: m.spendPerActiveTeen,
-    loyalty: rows(m.loyalty),
-    brandMix: rows([
-      { label: "YourTal only", share: 0.82 },
-      { label: "YourTal and SnapApp", share: 0.14 },
-      { label: "SnapApp only", share: 0.04 },
-    ]),
-  };
+  return { entities: INSIGHT_ENTITIES.map(ref), report: reportRaw(e) };
 }
 
 /* ---------------- Person 360 ---------------- */
@@ -149,11 +105,7 @@ async function personSearch(q: string): Promise<PersonSearchRow[]> {
   for (const p of allProfiles()) {
     const hay = p.id.replace(/-/g, "");
     if (key && !(hay.startsWith(key) || hay.slice(1).startsWith(key))) continue;
-    out.push(
-      p.teen
-        ? { id: p.id, teen: true }
-        : { id: p.id, teen: false, ageBand: p.ageBand, brands: [...p.brands] },
-    );
+    out.push({ id: p.id, ageBand: p.ageBand, brands: [...p.brands] });
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -176,13 +128,11 @@ function profileRaw(d: ProfileDetail): PersonProfileRaw {
   return { ...d, activity: d.activity ? activityRaw(d.activity) : null };
 }
 
-/** A teen id returns `{ kind: "teen" }` and nothing else. No code path here turns a teen profile into a body. */
 async function personGet(id: string): Promise<PersonGetRaw> {
   const key = id.trim().toUpperCase();
   if (!ID_SHAPE.test(key)) return { kind: "not-found" };
   const p = allProfiles().find((x) => x.id === key);
   if (!p) return { kind: "not-found" };
-  if (p.teen) return { kind: "teen", id: p.id };
   return { kind: "profile", profile: profileRaw(generateProfileDetail(p, TODAY)) };
 }
 
@@ -203,36 +153,6 @@ async function quality(): Promise<QualityRaw> {
     inGod: count(inGod),
     inApp: count(inApp),
   });
-  const sampled = (
-    id: string,
-    ran: string,
-    destroyOn: string,
-    result: "ok" | "warn",
-    detail: string,
-    approvers: string[],
-  ) => ({
-    id,
-    kind: "sampled" as const,
-    check: "Monthly sampled run: 20 real teens",
-    ran,
-    result,
-    detail,
-    approvers,
-    destroyOn,
-    destroyed: destroyOn <= TODAY,
-  });
-  const fixture = (id: string, check: string, detail: string) => ({
-    id,
-    kind: "synthetic" as const,
-    check,
-    ran: "2026-11-26T03:10:00+11:00",
-    result: "ok" as const,
-    detail,
-    approvers: [] as string[],
-    destroyOn: null,
-    destroyed: false,
-  });
-
   return {
     asOf: TODAY,
     lag: [
@@ -318,73 +238,14 @@ async function quality(): Promise<QualityRaw> {
         result: "crit",
       },
     ],
-    verification: [
-      fixture(
-        "v-f1",
-        "Teen aged 17 turns 18 mid-month",
-        "Moves to the adult band; the profile stays closed until re-verified",
-      ),
-      fixture("v-f2", "Teen account with no guardian notice", "Excluded from every count"),
-      fixture(
-        "v-f3",
-        "Group of 19 teens in one area",
-        'Printed as "<20" for every role, the Owner included',
-      ),
-      fixture(
-        "v-f4",
-        "Teen id typed into Person 360 search",
-        "Refused and logged; no profile body exists to return",
-      ),
-      fixture(
-        "v-f5",
-        "Pharmacy and health in a teen report",
-        "Not reported: sensitive categories never appear in teen figures",
-      ),
-      sampled(
-        "v-s-2026-11",
-        "2026-11-19T03:20:00+11:00",
-        "2026-11-26",
-        "warn",
-        "20 of 20 had a guardian notice on file. 0 leaks in 41 files. 2 rows had learned interests set by a test import; removed, and the rerun passed.",
-        ["Alex Morgan (Owner)", "Jordan Lee (Data team)"],
-      ),
-      sampled(
-        "v-s-2026-10",
-        "2026-10-15T03:20:00+11:00",
-        "2026-10-22",
-        "ok",
-        "20 of 20 had a guardian notice on file. 0 leaks in 38 files.",
-        ["Alex Morgan (Owner)", "Priya Nair (Executive)"],
-      ),
-      sampled(
-        "v-s-2026-09",
-        "2026-09-17T03:20:00+11:00",
-        "2026-09-24",
-        "ok",
-        "20 of 20 had a guardian notice on file. 0 leaks in 35 files.",
-        ["Alex Morgan (Owner)", "Priya Nair (Executive)"],
-      ),
-      {
-        id: "v-s-2026-12",
-        kind: "sampled",
-        check: "Monthly sampled run: 20 real teens",
-        ran: "2026-12-17T03:20:00+11:00",
-        result: "pending",
-        detail: "Scheduled. It runs only when the Owner and a second approver have both approved.",
-        approvers: [],
-        destroyOn: "2026-12-24",
-        destroyed: false,
-      },
-    ],
   };
 }
 
 export const syntheticPages: Pick<
   DashboardData,
-  "insight" | "teens" | "personSearch" | "personGet" | "quality"
+  "insight" | "personSearch" | "personGet" | "quality"
 > = {
   insight,
-  teens,
   personSearch,
   personGet,
   quality,

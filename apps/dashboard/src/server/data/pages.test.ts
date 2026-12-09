@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allProfiles, featuredMapProfile, featuredProfiles, generateMerchants, generateProfileDetail, teenEntities } from "@god/synthetic";
+import { allProfiles, featuredMapProfile, featuredProfiles, generateMerchants, generateProfileDetail } from "@god/synthetic";
+import { getSuburb } from "@god/geo";
 import { createMemoryAuditLog } from "../audit";
 import { createMemoryAllowList, createMemorySessionStore } from "../store/memory";
 import { ALLOW_LIST_SEED, devSessionSeed } from "../store/seed";
@@ -52,99 +53,21 @@ function raws(v: unknown, out: (RawCount | RawSeries)[] = []): (RawCount | RawSe
   return out;
 }
 
-/** Numbers in presented series (a hidden point is plotted as 0). */
-function seriesNumbers(t: {
-  teensSeries: number[];
-  report: { audienceSeries: number[] };
-}): number[] {
-  return [...t.teensSeries, ...t.report.audienceSeries];
-}
-
 const ROLES = ["owner", "executive", "data"] as const;
 
-describe("teen market", () => {
-  it("every teen figure is a group of 20 or more, for every role, the Owner included", async () => {
+describe("audience reports", () => {
+  it("cover adults only: the age bands start at 18 and nothing mentions a younger audience", async () => {
     for (const role of ROLES) {
       const d = getDashboardData(viewer(role));
-      for (const e of teenEntities()) {
-        const t = await d.teens({ entity: e.id });
-        const all = pnums(t);
-        expect(all.length).toBeGreaterThan(40);
-        for (const p of all) {
-          if (p.suppressed) {
-            expect(p.display).toBe("<20");
-            expect(p.value).toBe(0);
-          } else {
-            expect(p.value).toBeGreaterThanOrEqual(20);
-          }
-        }
-        for (const n of seriesNumbers(t)) expect(n === 0 || n >= 20).toBe(true);
+      const { entities } = await d.insight({ entity: "southern" });
+      for (const e of entities) {
+        const t = await d.insight({ entity: e.id });
+        expect(t.report.age.map((a) => a.label)).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
+        expect(t.report.occupation.length).toBeGreaterThan(0);
+        expect(t.report.income.length).toBeGreaterThan(0);
+        expect(JSON.stringify(t)).not.toMatch(/teens?|guardian/i);
       }
     }
-  });
-
-  it("a group of 12 teens prints as <20 for the Owner and Data team too, and nobody gets the exact number", async () => {
-    const real = await syntheticData.teens({ entity: "kidzone" });
-    const small: DashboardData = {
-      ...syntheticData,
-      teens: async () => ({
-        ...real,
-        interestsDeclared: [
-          { label: "Tiny", value: count(12, "teen") },
-          ...real.interestsDeclared.slice(1),
-        ],
-        report: {
-          ...real.report,
-          homeAreas: [
-            { ...real.report.homeAreas[0]!, people: count(19, "teen") },
-            ...real.report.homeAreas.slice(1),
-          ],
-        },
-      }),
-    };
-    for (const role of ROLES) {
-      const t = await getDashboardData(viewer(role), small).teens({});
-      expect(t.interestsDeclared[0]?.value).toEqual({ value: 0, display: "<20", suppressed: true });
-      expect(t.report.homeAreas[0]?.people).toEqual({ value: 0, display: "<20", suppressed: true });
-      expect(JSON.stringify(t)).not.toMatch(/"display":"(12|19)"/);
-    }
-  });
-
-  it("the provider marks every teen count as teen-kind, and none is sensitive-kind", async () => {
-    for (const e of teenEntities()) {
-      const raw = await syntheticData.teens({ entity: e.id });
-      const nodes = raws(raw);
-      expect(nodes.length).toBeGreaterThan(40);
-      for (const n of nodes) expect(n.kind).toBe("teen");
-    }
-  });
-
-  it("never carries alcohol, vape, gambling, pharmacy or health, in any teen report", async () => {
-    const banned = /pharm|health|alcohol|vape|vaping|gambl|betting|wagering|liquor/i;
-    for (const e of teenEntities()) {
-      const json = JSON.stringify(await syntheticData.teens({ entity: e.id }));
-      expect(json).not.toMatch(banned);
-    }
-    const owner = getDashboardData(viewer("owner"));
-    const entities = (await owner.teens({})).entities;
-    expect(entities.some((e) => /pharm|health/i.test(`${e.id} ${e.name}`))).toBe(false);
-  });
-
-  it("refuses a sensitive category outright", async () => {
-    await expect(syntheticData.teens({ entity: "cat-pharm" })).rejects.toThrow(/sensitive/);
-    await expect(getDashboardData(viewer("owner")).teens({ entity: "cat-pharm" })).rejects.toThrow(
-      /sensitive/,
-    );
-    await expect(getDashboardData(viewer("owner")).teens({ entity: "nope" })).rejects.toThrow(
-      /unknown/,
-    );
-  });
-
-  it("has no occupation or income for teens", async () => {
-    const t = await getDashboardData(viewer("executive")).teens({});
-    expect(t.report.occupation).toEqual([]);
-    expect(t.report.income).toEqual([]);
-    expect(t.report.age.map((a) => a.label)).toEqual(["13–14", "15–16", "17"]);
   });
 });
 
@@ -238,47 +161,22 @@ describe("overview: what changed", () => {
 });
 
 describe("Person 360", () => {
-  const teens = allProfiles().filter((p) => p.teen);
-  const adults = allProfiles().filter((p) => !p.teen);
+  const adults = allProfiles();
 
-  it("has about 200 profiles, some of them teens, with ids like G-XXXX-XXXX", () => {
+  it("has about 200 profiles, all adults, with ids like G-XXXX-XXXX", () => {
     expect(allProfiles()).toHaveLength(200);
-    expect(teens.length).toBeGreaterThan(2);
     for (const p of allProfiles()) expect(p.id).toMatch(/^G-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
   });
 
-  it("a teen profile cannot be fetched: no method returns a body, and the provider answers with the id alone", async () => {
-    for (const t of teens) {
-      expect(await syntheticData.personGet(t.id)).toEqual({ kind: "teen", id: t.id });
-    }
-    // The contract has no teen variant that carries a profile, and no other way in.
+  it("exposes only the search and get methods", () => {
     const methods = Object.keys(syntheticData).filter((k) => /person/i.test(k));
     expect(methods.sort()).toEqual(["personGet", "personSearch"]);
   });
 
-  it("refuses a teen through the data layer for every role, logs it, and never grants access", async () => {
-    const audit = createMemoryAuditLog();
-    for (const role of ["owner", "data"] as const) {
-      const d = getDashboardData(viewer(role), syntheticData, audit);
-      for (const t of teens.slice(0, 6)) {
-        const got = await d.personGet(t.id);
-        expect(got).toEqual({ kind: "teen-refused", id: t.id });
-        const opened = await d.personOpen(t.id, "Check a sync or merge problem: trying a teen id");
-        expect(opened).toEqual({ kind: "teen-refused", id: t.id });
-        expect(await d.personGet(t.id)).toEqual({ kind: "teen-refused", id: t.id });
-        expect(JSON.stringify(got)).not.toMatch(/ageBand|accounts|timeline|homeArea|interests/);
-      }
-    }
-    const events = await audit.list();
-    expect(events.length).toBeGreaterThan(0);
-    expect(events.every((e) => e.outcome === "refused" && e.action === "person.open")).toBe(true);
-  });
-
-  it("a teen search hit is an id and nothing more", async () => {
+  it("a search hit is an id, an age band and the brands", async () => {
     const rows = await syntheticData.personSearch("");
-    const teenRows = rows.filter((r) => r.teen);
-    expect(teenRows.length).toBe(teens.length);
-    for (const r of teenRows) expect(Object.keys(r).sort()).toEqual(["id", "teen"]);
+    expect(rows).toHaveLength(adults.length);
+    for (const r of rows) expect(Object.keys(r).sort()).toEqual(["ageBand", "brands", "id"]);
   });
 
   it("an adult profile opens only after a reason, and every opening writes an audit event", async () => {
@@ -383,7 +281,16 @@ describe("Person 360", () => {
   });
 
   it("the activity map never carries a shop's own coordinates", async () => {
-    const merchants = new Set(generateMerchants().map((m) => `${m.lat},${m.lon}`));
+    // A shop that sits exactly on its suburb's own point (it could not be moved inside the SA2) shares that public
+    // point with a suburb dot, so it is left out: the suburb point is not the shop's secret.
+    const merchants = new Set(
+      generateMerchants()
+        .filter((m) => {
+          const s = getSuburb(m.suburbCode);
+          return !s || Math.round(s.lat * 1e5) / 1e5 !== m.lat || Math.round(s.lon * 1e5) / 1e5 !== m.lon;
+        })
+        .map((m) => `${m.lat},${m.lon}`),
+    );
     for (const p of adults.slice(0, 40)) {
       const got = await syntheticData.personGet(p.id);
       if (got.kind !== "profile" || !got.profile.activity) continue;
@@ -405,11 +312,10 @@ describe("Person 360", () => {
 describe("each page's data refuses the roles it is not for", () => {
   const people = (c: string) => getDashboardData(viewer(c), syntheticData, createMemoryAuditLog());
 
-  it("brand leads get no insight, teen, person, quality or admin data", async () => {
+  it("brand leads get no insight, person, quality or admin data", async () => {
     for (const c of ["brand_lead_yourtal", "brand_lead_snapapp", "brand_lead_ftr"]) {
       const d = people(c);
       await expect(d.insight({ entity: "southern" })).rejects.toBeInstanceOf(DataAccessError);
-      await expect(d.teens({})).rejects.toBeInstanceOf(DataAccessError);
       await expect(d.personSearch("")).rejects.toBeInstanceOf(DataAccessError);
       await expect(d.personGet("G-AAAA-BBBB")).rejects.toBeInstanceOf(DataAccessError);
       await expect(d.quality()).rejects.toBeInstanceOf(DataAccessError);
@@ -427,7 +333,6 @@ describe("each page's data refuses the roles it is not for", () => {
     await expect(exec.quality()).rejects.toBeInstanceOf(DataAccessError);
     await expect(exec.adminSessions(null)).rejects.toBeInstanceOf(DataAccessError);
     await expect(exec.insight({ entity: "southern" })).resolves.toBeDefined();
-    await expect(exec.teens({})).resolves.toBeDefined();
 
     const data = people("data");
     await expect(data.adminAllowList()).rejects.toBeInstanceOf(DataAccessError);
@@ -456,19 +361,8 @@ describe("each page's data refuses the roles it is not for", () => {
 });
 
 describe("data quality", () => {
-  it("lists teen verification runs with approvers and destroy dates, all synthetic", async () => {
+  it("reports replication lag per source and the merges undone", async () => {
     const q = await getDashboardData(viewer("owner")).quality();
-    const sampled = q.verification.filter((v) => v.kind === "sampled");
-    expect(sampled.length).toBeGreaterThanOrEqual(3);
-    for (const s of sampled.filter((v) => v.result !== "pending")) {
-      expect(s.approvers.length).toBeGreaterThanOrEqual(2);
-      expect(s.approvers[0]).toContain("(Owner)");
-      expect(s.destroyOn).not.toBeNull();
-      const ran = Date.parse(s.ran);
-      const destroy = Date.parse(`${s.destroyOn}T03:20:00+11:00`);
-      expect(Math.round((destroy - ran) / 86_400_000)).toBe(7);
-    }
-    expect(q.verification.some((v) => v.kind === "synthetic")).toBe(true);
     expect(q.lag).toHaveLength(3);
     expect(q.merges.undone).toEqual({ value: 7, display: "7", suppressed: true });
   });

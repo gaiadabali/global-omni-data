@@ -18,7 +18,6 @@ export function ActivityDetail({
   error,
   month,
   ageBand,
-  teen,
   seesExact,
   categoryName,
   onClose,
@@ -30,7 +29,6 @@ export function ActivityDetail({
   month: string;
   /** The age band chosen, or "all". */
   ageBand: string;
-  teen: boolean;
   seesExact: boolean;
   categoryName: ReadonlyMap<string, string>;
   onClose: () => void;
@@ -69,12 +67,10 @@ export function ActivityDetail({
   const ageRows: MixRow[] = body.ageMix.map((m) => ({
     key: m.band,
     label: m.band,
-    note: m.teen ? "teens" : undefined,
     display: m.share !== null ? (shareText(m.share) ?? "") : m.people.display,
     frac: m.share !== null && ageTop > 0 ? m.share / ageTop : null,
     marker: marker(m.people),
   }));
-  const threshold = teen ? "20" : "10";
 
   return (
     <div className="pd-detail" aria-live="polite" aria-busy={loading}>
@@ -143,8 +139,7 @@ export function ActivityDetail({
       <p className="note">
         {seesExact
           ? "Small groups are marked as small numbers. Your role sees them in full. Do not share or export them."
-          : `Groups under ${threshold} show as "<${threshold}".`}
-        {teen ? " Teen figures cover 20 or more teens. Sensitive categories are not offered for ages 13–17." : ""}{" "}
+          : 'Groups under 10 show as "<10".'}{" "}
         An area counts people. It never shows where one person is.
       </p>
     </div>
