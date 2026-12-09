@@ -27,7 +27,7 @@ describe.skipIf(!URL_)("Postgres enquiry store", () => {
     company: `Harbour & Bean ${t}`,
     email: `sam-${t}@example.test`,
     want: `Where do our customers live? ${t}`,
-    budget: "$10,000 to $50,000",
+    budget: "AUD $10,000 to AUD $50,000",
     ipPrefix: "203.0.113.x",
     ...over,
   });
@@ -35,7 +35,7 @@ describe.skipIf(!URL_)("Postgres enquiry store", () => {
   it("stores an enquiry as new, with a database id and time, and reads it back", async () => {
     const t = tag();
     const e = await s.enquiries.create(mk(t));
-    expect(e).toMatchObject({ name: `Sam ${t}`, status: "new", handledBy: null, handledAt: null, ipPrefix: "203.0.113.x", budget: "$10,000 to $50,000" });
+    expect(e).toMatchObject({ name: `Sam ${t}`, status: "new", handledBy: null, handledAt: null, ipPrefix: "203.0.113.x", budget: "AUD $10,000 to AUD $50,000" });
     expect(e.id).toMatch(/^enq_[0-9a-f]{32}$/);
     expect(Math.abs(Date.parse(e.receivedAt) - Date.now())).toBeLessThan(60_000);
     expect(await s.enquiries.find(e.id)).toEqual(e);

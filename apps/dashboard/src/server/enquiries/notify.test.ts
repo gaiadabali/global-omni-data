@@ -9,7 +9,7 @@ const enquiry = {
   company: "Harbour & Bean",
   email: "sam@example.com",
   want: "Where do our customers live?\n\nAnd when do they shop?",
-  budget: "$10,000 to $50,000",
+  budget: "AUD $10,000 to AUD $50,000",
   ipPrefix: "203.0.113.x",
 };
 
@@ -21,7 +21,7 @@ describe("buildEnquiryMail", () => {
     expect(m.text).toContain("Name:     Sam Lee");
     expect(m.text).toContain("Company:  Harbour & Bean");
     expect(m.text).toContain("Email:    sam@example.com");
-    expect(m.text).toContain("Budget:   $10,000 to $50,000");
+    expect(m.text).toContain("Budget:   AUD $10,000 to AUD $50,000");
     expect(m.text).toContain("Where do our customers live?\n\nAnd when do they shop?");
     expect(m.text).toContain("27 Nov 2026, 14:20 (Australian Eastern time). Enquiry enq_abc.");
     expect(m.text).toContain("https://dashboard.god.gaiada.com/admin?tab=enquiries");
