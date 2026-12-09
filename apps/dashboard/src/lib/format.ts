@@ -17,8 +17,8 @@ export function fmtCompact(n: number): string {
 }
 
 export function fmtAud(n: number): string {
-  if (n >= 1e6) return `A$${(n / 1e6).toFixed(1)}m`;
-  return `A$${fmtInt(n)}`;
+  if (n >= 1e6) return `AUD $${(n / 1e6).toFixed(1)}m`;
+  return `AUD $${fmtInt(n)}`;
 }
 
 export function fmtPct(ratio: number, digits = 0): string {

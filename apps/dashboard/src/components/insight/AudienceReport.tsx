@@ -202,8 +202,8 @@ export function AudienceReport({ r, print = false }: { r: Report; print?: boolea
       </div>
 
       <Callout>
-        <b>ABS Census 2021 context.</b> Across the main catchments, median weekly household income is about A$
-        {fmtInt(r.census.medianWeeklyHouseholdIncome)} against A$1,746 nationally, {r.census.householdsWithChildrenPct}% of
+        <b>ABS Census 2021 context.</b> Across the main catchments, median weekly household income is about AUD $
+        {fmtInt(r.census.medianWeeklyHouseholdIncome)} against AUD $1,746 nationally, {r.census.householdsWithChildrenPct}% of
         households have children under 15, and {r.census.bornOverseasPct}% of residents were born overseas. Home
         catchment leads: {r.homeAreas[0]?.name ?? "none"}; activity catchment leads: {r.activityAreas[0]?.name ?? "none"}.
       </Callout>

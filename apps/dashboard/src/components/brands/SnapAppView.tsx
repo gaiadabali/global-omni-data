@@ -88,7 +88,7 @@ export function SnapAppView({ d }: { d: Present<SnapAppRaw> }) {
 
       <div className="cols">
         <Card title="Spend captured by category">
-          <p className="small muted">Per month, A$ millions, from scanned receipts.</p>
+          <p className="small muted">Per month, AUD $ millions, from scanned receipts.</p>
           <BarChart
             title="Spend captured by category"
             orientation="horizontal"
@@ -96,12 +96,12 @@ export function SnapAppView({ d }: { d: Present<SnapAppRaw> }) {
             series={[
               {
                 id: "spend",
-                name: "A$ millions",
+                name: "AUD $ millions",
                 color: "var(--sa)",
                 values: d.spendByCategory.map((s) => s.amountM),
               },
             ]}
-            valueLabels={d.spendByCategory.map((s) => `A$${s.amountM.toFixed(2)}m`)}
+            valueLabels={d.spendByCategory.map((s) => `AUD $${s.amountM.toFixed(2)}m`)}
           />
         </Card>
         <Card title="Workspaces">

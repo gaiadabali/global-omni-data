@@ -9,8 +9,8 @@ describe("format", () => {
     expect([950, 1284, 12400, 1250000, 24000000].map(fmtCompact)).toEqual(["950", "1.2k", "12k", "1.3m", "24m"]);
   });
   it("formats money, shares and months", () => {
-    expect(fmtAud(238814)).toBe("A$238,814");
-    expect(fmtAud(2600000)).toBe("A$2.6m");
+    expect(fmtAud(238814)).toBe("AUD $238,814");
+    expect(fmtAud(2600000)).toBe("AUD $2.6m");
     expect(fmtPct(0.058, 1)).toBe("5.8%");
     expect(monthLong("2026-11")).toBe("Nov 2026");
     expect(monthLabels(["2024-12"]).short).toEqual(["Dec 24"]);

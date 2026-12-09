@@ -79,7 +79,7 @@ const OCC: readonly (readonly [string, string])[] = [
   ["Plumber", "Trades and construction"],
   ["Warehouse operator", "Other"],
 ];
-const INCOMES = ["Up to A$18,200", "A$18,201–45,000", "A$45,001–120,000", "A$45,001–120,000", "A$120,001–180,000"];
+const INCOMES = ["Up to AUD $18,200", "AUD $18,201–45,000", "AUD $45,001–120,000", "AUD $45,001–120,000", "AUD $120,001–180,000"];
 const DECLARED = ["Coffee", "Running", "Fishing", "Reading", "Cooking", "Cycling", "Gaming", "Gardening", "Camping"];
 const CAMPAIGNS = [
   "Harbour & Bean: a free flat white on Fridays",
@@ -126,7 +126,7 @@ function pick<T>(r: Rng, list: readonly T[]): T {
 }
 
 function money(r: Rng, lo: number, hi: number): string {
-  return `A$${(lo + r() * (hi - lo)).toFixed(2)}`;
+  return `AUD $${(lo + r() * (hi - lo)).toFixed(2)}`;
 }
 
 let nonSensitive: readonly Merchant[] | null = null;
@@ -298,7 +298,7 @@ export function generateProfileDetail(p: AdultProfile, asOf = "2026-11-26", opts
       events.push({
         date: isoDay(today, 20 + Math.floor(r() * 40)),
         title: "Redeemed a voucher",
-        detail: `${pick(r, ["Harbour & Bean", "Coastline Grocers", "Kidzone Play"])} · A$5 (simulated)`,
+        detail: `${pick(r, ["Harbour & Bean", "Coastline Grocers", "Kidzone Play"])} · AUD $5 (simulated)`,
       });
     }
   }

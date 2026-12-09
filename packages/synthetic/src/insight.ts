@@ -134,12 +134,12 @@ const FREQUENCY = [
 export const FREQUENCY_LABELS = ["Once a month or less", "2 to 3 times a month", "Weekly", "Two or more a week"] as const;
 
 const SPEND: Record<number, { labels: readonly string[]; weights: readonly number[] }> = {
-  0: { labels: ["Under A$40", "A$40–79", "A$80–119", "A$120+"], weights: [10, 38, 38, 14] },
-  1: { labels: ["Under A$30", "A$30–79", "A$80–149", "A$150+"], weights: [12, 31, 36, 21] },
-  2: { labels: ["Under A$8", "A$8–14", "A$15–29", "A$30+"], weights: [26, 44, 24, 6] },
-  3: { labels: ["Under A$30", "A$30–99", "A$100–249", "A$250+"], weights: [24, 40, 24, 12] },
-  4: { labels: ["Under A$15", "A$15–39", "A$40–89", "A$90+"], weights: [28, 36, 24, 12] },
-  5: { labels: ["Under A$25", "A$25–59", "A$60–119", "A$120+"], weights: [14, 34, 32, 20] },
+  0: { labels: ["Under AUD $40", "AUD $40–79", "AUD $80–119", "AUD $120+"], weights: [10, 38, 38, 14] },
+  1: { labels: ["Under AUD $30", "AUD $30–79", "AUD $80–149", "AUD $150+"], weights: [12, 31, 36, 21] },
+  2: { labels: ["Under AUD $8", "AUD $8–14", "AUD $15–29", "AUD $30+"], weights: [26, 44, 24, 6] },
+  3: { labels: ["Under AUD $30", "AUD $30–99", "AUD $100–249", "AUD $250+"], weights: [24, 40, 24, 12] },
+  4: { labels: ["Under AUD $15", "AUD $15–39", "AUD $40–89", "AUD $90+"], weights: [28, 36, 24, 12] },
+  5: { labels: ["Under AUD $25", "AUD $25–59", "AUD $60–119", "AUD $120+"], weights: [14, 34, 32, 20] },
 };
 
 /** Adult age mix by category, bands 18–24 to 65+ (the teen band is reported by the teen market only). */
@@ -164,11 +164,11 @@ export const OCCUPATIONS = [
   "Other",
 ] as const;
 export const INCOME_BANDS = [
-  "Up to A$18,200",
-  "A$18,201–45,000",
-  "A$45,001–120,000",
-  "A$120,001–180,000",
-  "Over A$180,000",
+  "Up to AUD $18,200",
+  "AUD $18,201–45,000",
+  "AUD $45,001–120,000",
+  "AUD $120,001–180,000",
+  "Over AUD $180,000",
 ] as const;
 
 /* ---------------- result shape ---------------- */

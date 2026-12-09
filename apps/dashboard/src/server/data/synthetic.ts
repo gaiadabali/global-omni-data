@@ -294,9 +294,9 @@ function snapapp(q: { period: Period }): SnapAppRaw {
     creditValue: Math.round(41860 * scale * m),
     spendByCategory: spend.map(([label, amountM]) => ({ label, amountM: amountM * scale })),
     packs: [
-      { pack: "10 credits at A$4.99", sold: count(Math.round(1640 * scale)), value: Math.round(1640 * scale * 4.99) },
-      { pack: "50 credits at A$19.99", sold: count(Math.round(1120 * scale)), value: Math.round(1120 * scale * 19.99) },
-      { pack: "200 credits at A$59.99", sold: count(Math.round(380 * scale)), value: Math.round(380 * scale * 59.99) },
+      { pack: "10 credits at AUD $4.99", sold: count(Math.round(1640 * scale)), value: Math.round(1640 * scale * 4.99) },
+      { pack: "50 credits at AUD $19.99", sold: count(Math.round(1120 * scale)), value: Math.round(1120 * scale * 19.99) },
+      { pack: "200 credits at AUD $59.99", sold: count(Math.round(380 * scale)), value: Math.round(380 * scale * 59.99) },
     ],
   };
 }
@@ -344,11 +344,11 @@ function ftr(): FtrRaw {
       { label: "Other", percent: 9 },
     ],
     incomeBands: [
-      { label: "Up to A$18,200", percent: 11 },
-      { label: "A$18,201 to A$45,000", percent: 31 },
-      { label: "A$45,001 to A$120,000", percent: 48 },
-      { label: "A$120,001 to A$180,000", percent: 8 },
-      { label: "Over A$180,000", percent: 2 },
+      { label: "Up to AUD $18,200", percent: 11 },
+      { label: "AUD $18,201 to AUD $45,000", percent: 31 },
+      { label: "AUD $45,001 to AUD $120,000", percent: 48 },
+      { label: "AUD $120,001 to AUD $180,000", percent: 8 },
+      { label: "Over AUD $180,000", percent: 2 },
     ],
   };
 }
