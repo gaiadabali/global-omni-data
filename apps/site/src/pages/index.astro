@@ -47,6 +47,19 @@ const reports = [
   { k: "Per person", v: "Never. Groups only, and anything under 10 reads “⁠<10”." },
 ];
 
+const fourLines: Record<string, string> = {
+  ftr: "Free: the biggest refund, extra deductions, calculators and a how-to video for every Aussie occupation.",
+  snapapp:
+    "Free app that keeps every receipt and invoice for a bigger, safer refund, with budget alerts.",
+  spambank:
+    "A free anonymous profile with its own email, mail and phone, so spam never reaches your real inbox.",
+  yourtal: "Get paid to take part, find discount vouchers, and have entry forms filled in for you.",
+};
+const fourTools = ["ftr", "snapapp", "spambank", "yourtal"].map((k) => {
+  const b = BRANDS.find((x) => x.key === k)!;
+  return { key: b.key, name: b.name, page: b.page, line: fourLines[k] };
+});
+
 const faq = [
   {
     q: "I own the business. What am I actually paying for?",
@@ -62,7 +75,7 @@ const faq = [
   },
   {
     q: "Will I ever see a customer's real name or number?",
-    a: "No. You deal with their avatar: its name, email address, phone number and P.O. Box. The person behind it stays private, which is a big reason they're happy to take part.",
+    a: "No. You deal with their GOD profile: its name, email address, phone number and P.O. Box. You can contact them through YourTal, and the person behind the profile stays private, which is a big reason they're happy to take part.",
   },
   {
     q: "What do people get for taking part?",
@@ -72,7 +85,7 @@ const faq = [
 
 // From the old About page.
 const does = [
-  "Holds the one profile that joins a member up across the apps, behind their avatar",
+  "Holds the one profile that joins a member up across the apps, behind their GOD profile",
   "Writes the privacy rules once, for all four tools",
   "Sells businesses participation across the tools, and reports the results in groups",
 ];
@@ -145,7 +158,7 @@ const habits = [
       <span class="film-sound-off">Sound on</span>
       <span class="film-sound-on">Sound off</span>
     </button>
-    <a class="film-cue" href="#avatar">
+    <a class="film-cue" href="#four">
       What we do
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
         <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -153,20 +166,39 @@ const habits = [
     </a>
   </section>
 
+  <section class="sec four" id="four" aria-labelledby="four-h">
+    <SectionNo n={next()} />
+    <div class="wrap">
+      <h2 id="four-h" class="visually-hidden">
+        The four GOD tools
+      </h2>
+      <ul class="four-grid">
+        {fourTools.map((t) => (
+          <li data-reveal>
+            <a href={t.page}>
+              <BrandMark brand={t.key} name={t.name} />
+              <span class="four-line">{t.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="sec night avatar numbered" id="avatar" aria-labelledby="avatar-h">
     <SectionNo n={next()} />
     <div class="wrap split">
       <div>
-        <h2 id="avatar-h">Your customer, minus the personal details</h2>
+        <h2 id="avatar-h">Your customer, with their GOD personal profile and contact details</h2>
         <p class="lede">
-          Every member is given their own anonymous avatar: a name that isn't theirs, their own
-          email address, their own phone number and a real P.O. Box, all in the avatar's name. So
-          their real contact details never leave them.
+          Every member has their own GOD personal profile, with its own email address, phone number
+          and a real P.O. Box. You can still contact them, through YourTal, and your contacts are
+          more effective than before: you can reward people for reading what you send.
         </p>
         <p>
-          People are a lot more relaxed about filling in a form when it can't follow them home. You
-          get the entry, the answers and a way to reach the winner. They keep their name, their
-          number and their street.
+          People are a lot more relaxed about filling in a form when they know their details are
+          looked after. You get the entry, the answers and a way to reach the winner. Their own
+          name, number and street stay with them.
         </p>
       </div>
       <AvatarCard night />
@@ -217,7 +249,6 @@ const habits = [
         <div>
           <h2 id="seven-h">Seven points</h2>
         </div>
-        <p class="lede">What you get, start to finish. Start at the first and read down.</p>
       </div>
 
       <ol class="pts">
@@ -234,7 +265,7 @@ const habits = [
               <p>{p.text}</p>
               {p.n === 4 && (
                 <a class="go" href={AVATAR_HREF}>
-                  More on the avatar
+                  More on the profile
                   <Icon name="arrow" />
                 </a>
               )}
@@ -326,17 +357,6 @@ const habits = [
           <li data-reveal>
             <span>{w.h}</span>
             <span>{w.p}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="wrap family">
-      <ul class="family-marks" aria-label="The GOD tools">
-        {BRANDS.map((b) => (
-          <li>
-            <a href={b.page}>
-              <BrandMark brand={b.key} name={b.name} />
-            </a>
           </li>
         ))}
       </ul>
@@ -699,19 +719,38 @@ const habits = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  .family {
-    margin-top: 64px;
+  .four {
+    padding-block: 40px 56px;
   }
-  .family-marks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 40px;
+  .four-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 32px;
     list-style: none;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
+    padding: 0;
+    margin: 0;
   }
-  .family-marks a {
+  .four-grid a {
+    display: grid;
+    gap: 14px;
+    align-content: start;
     text-decoration: none;
+    color: inherit;
+  }
+  .four-line {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-2, var(--ink));
+  }
+  @media (max-width: 900px) {
+    .four-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .four-grid {
+      grid-template-columns: 1fr;
+    }
   }
   .big {
     gap: 12px;

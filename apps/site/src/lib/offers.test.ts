@@ -6,7 +6,7 @@ describe("home page: the seven points", () => {
   it("lists seven points in Ben's order", () => {
     expect(POINTS).toHaveLength(7);
     expect(POINTS.map((p) => p.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(POINTS[3]?.title).toMatch(/avatar/i);
+    expect(POINTS[3]?.title).toMatch(/GOD profile/i);
   });
 
   it("names no tool: the seven points stand on their own", () => {
