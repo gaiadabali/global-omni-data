@@ -203,10 +203,10 @@ export interface YourTalRaw {
   pointsSeries: RawSeries;
   vouchersRedeemed: RawCount;
   vouchersClaimed: RawCount;
-  /** A$, simulated. */
+  /** AUD $, simulated. */
   voucherValueRedeemed: number;
   campaignsByCategory: { label: string; value: RawCount }[];
-  /** A$, simulated. */
+  /** AUD $, simulated. */
   money: { label: string; amount: number }[];
   topCampaigns: {
     name: string;
@@ -227,9 +227,9 @@ export interface SnapAppRaw {
   businessWorkspaces: RawCount;
   receiptsInPeriod: RawCount;
   receiptsSeries: RawSeries;
-  /** A$ */
+  /** AUD $ */
   averageReceipt: number;
-  /** A$, all categories, in the period. */
+  /** AUD $, all categories, in the period. */
   spendCaptured: number;
   sendsToFtrInPeriod: RawCount;
   sendsSeries: RawSeries;
@@ -237,9 +237,9 @@ export interface SnapAppRaw {
   sendShare: number;
   creditPurchasesInPeriod: RawCount;
   creditPurchasesSeries: RawSeries;
-  /** A$ sold in the period. */
+  /** AUD $ sold in the period. */
   creditValue: number;
-  /** A$ millions a month. Sensitive categories are money, not counts. */
+  /** AUD $ millions a month. Sensitive categories are money, not counts. */
   spendByCategory: { label: string; amountM: number }[];
   packs: { pack: string; sold: RawCount; value: number }[];
 }

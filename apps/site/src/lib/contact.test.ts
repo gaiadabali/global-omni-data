@@ -105,10 +105,10 @@ describe("FIELD_LIMITS", () => {
 
   it("is longer than every budget option the form offers", () => {
     for (const o of [
-      "Under $10,000",
-      "$10,000 to $50,000",
-      "$50,000 to $150,000",
-      "Over $150,000",
+      "Under AUD $10,000",
+      "AUD $10,000 to AUD $50,000",
+      "AUD $50,000 to AUD $150,000",
+      "Over AUD $150,000",
     ]) {
       expect(o.length).toBeLessThanOrEqual(FIELD_LIMITS.budget);
     }

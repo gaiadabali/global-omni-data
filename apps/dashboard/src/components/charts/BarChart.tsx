@@ -31,7 +31,7 @@ const GAP = 2; // the surface gap between touching bars and stacked segments
  * and a hidden table.
  *
  * Vertical: one or more series, grouped or `stacked`. Horizontal: one series; `colors` colours each row and
- * `valueLabels` replaces the printed number (for example "<10" or "A$3.05m").
+ * `valueLabels` replaces the printed number (for example "<10" or "AUD $3.05m").
  */
 export function BarChart({
   title,

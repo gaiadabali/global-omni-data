@@ -6,7 +6,7 @@ const good = {
   company: "Harbour & Bean",
   email: "sam@example.com",
   want: "Where do our customers live?",
-  budget: "$10,000 to $50,000",
+  budget: "AUD $10,000 to AUD $50,000",
 };
 
 const fields = (v: ReturnType<typeof validateEnquiry>) => (v.ok ? [] : Object.keys(v.errors).sort());

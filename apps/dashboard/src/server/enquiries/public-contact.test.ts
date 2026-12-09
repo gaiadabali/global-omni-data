@@ -20,7 +20,7 @@ const good = {
   company: "Harbour & Bean",
   email: "sam@example.com",
   want: "Where do our customers live?",
-  budget: "$10,000 to $50,000",
+  budget: "AUD $10,000 to AUD $50,000",
   website: "",
 };
 
@@ -81,7 +81,7 @@ describe("a good enquiry", () => {
       company: "Harbour & Bean",
       email: "sam@example.com",
       want: "Where do our customers live?",
-      budget: "$10,000 to $50,000",
+      budget: "AUD $10,000 to AUD $50,000",
       status: "new",
       handledBy: null,
     });
@@ -478,8 +478,8 @@ describe("header injection", () => {
 
   it("a newline in the budget cannot reach a header either", async () => {
     const { post, sent } = setup();
-    expect((await post(request({ ...good, budget: "$1\r\nBcc: evil@example.com" }))).status).toBe(201);
-    expect(sent[0]!.text).toContain("Budget:   $1 Bcc: evil@example.com");
+    expect((await post(request({ ...good, budget: "AUD $1\r\nBcc: evil@example.com" }))).status).toBe(201);
+    expect(sent[0]!.text).toContain("Budget:   AUD $1 Bcc: evil@example.com");
   });
 });
 

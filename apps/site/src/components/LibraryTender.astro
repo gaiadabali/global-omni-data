@@ -7,8 +7,8 @@ const coupons = [
   {
     biz: "Stride Running Co.",
     where: "Newtown",
-    off: "$30 off",
-    what: "Runners over $150",
+    off: "AUD $30 off",
+    what: "Runners over AUD $150",
     ends: "Ends 31 Dec",
   },
   {
@@ -27,9 +27,9 @@ const coupons = [
   },
 ];
 const bids = [
-  { biz: "Coolroom Appliances", price: "$1,289", extra: "Delivered Thursday", best: true },
-  { biz: "Inner West Whitegoods", price: "$1,315", extra: "Old fridge taken away" },
-  { biz: "Fridge & Co.", price: "$1,349", extra: "Five-year warranty" },
+  { biz: "Coolroom Appliances", price: "AUD $1,289", extra: "Delivered Thursday", best: true },
+  { biz: "Inner West Whitegoods", price: "AUD $1,315", extra: "Old fridge taken away" },
+  { biz: "Fridge & Co.", price: "AUD $1,349", extra: "Five-year warranty" },
 ];
 ---
 
@@ -59,7 +59,7 @@ const bids = [
     <section class="scr tender" aria-label="A tender">
       <p class="lbl">Your tender</p>
       <p class="want">Two-door fridge, 400 litres or more, delivered to 2042 by Friday</p>
-      <p class="budget">Up to $1,400 · 3 offers so far</p>
+      <p class="budget">Up to AUD $1,400 · 3 offers so far</p>
       <ol>
         {bids.map((b) => (
           <li class:list={{ best: b.best }}>
