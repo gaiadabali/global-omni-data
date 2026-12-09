@@ -371,9 +371,10 @@ const choices = [
             and no name or email address.
           </p>
           <p>
-            We don't keep transcripts of your chats. We keep logs for 30 days. They hold only
-            scrambled codes (hashes) made from your IP address and your chat session, which change
-            every day, plus counts, timings and topic labels. They never hold the words.
+            We never store the words of your chats. The logs hold only salted hashes (scrambled
+            codes) of your IP address and chat session, plus counts, timings and topic labels.
+            YORTI's logs are deleted after 30 days. Snapper's logs are kept only as long as we need
+            them to run and protect the service.
           </p>
           <p>
             Please don't type personal details into the chat. The providers may process what you
@@ -425,8 +426,8 @@ const choices = [
           </p>
           <p>
             Version 1.2 (9 December 2026) adds the section "Our chat assistants": that YORTI and
-            Snapper are AI assistants, what is sent to an AI provider, what we keep, and that the
-            chat is optional. Nothing else changed.
+            Snapper are AI assistants, what is sent to an AI provider, what we keep (never the words
+            of a chat), and that the chat is optional. Nothing else changed.
           </p>
         </section>
       </article>
