@@ -120,6 +120,24 @@ try {
             );
             for (const src of empty) entry.failed.push(`EMPTY IMAGE ${src}`.slice(0, 300));
           }
+          if (app === "site" && width <= 430) {
+            // No sideways scroll on a phone: the page must fit the viewport, and no element may poke out of it.
+            const over = await page.evaluate(() => {
+              const vw = window.innerWidth;
+              const wide = [...document.querySelectorAll("body *")]
+                .filter((el) => {
+                  const b = el.getBoundingClientRect();
+                  return b.width > 0 && (b.right > vw + 1 || b.left < -1) && !el.closest("[aria-hidden='true']");
+                })
+                .slice(0, 5)
+                .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} right=${Math.round(el.getBoundingClientRect().right)}`);
+              return { scrollWidth: document.documentElement.scrollWidth, vw, wide };
+            });
+            if (over.scrollWidth > over.vw) entry.failed.push(`OVERFLOW-X scrollWidth ${over.scrollWidth} > ${over.vw}`);
+            for (const w of over.wide) entry.failed.push(`OFF-SCREEN ${w} (viewport ${over.vw})`);
+            const vp = await page.evaluate(() => document.querySelector("meta[name=viewport]")?.getAttribute("content") ?? "");
+            if (!/maximum-scale=1/.test(vp) || !/user-scalable=no/.test(vp)) entry.failed.push(`VIEWPORT META not locked: ${vp}`);
+          }
           await page.screenshot({ path: join(out, `${r.name}-${width}-${theme}.png`), fullPage: r.fullPage ?? true });
         } catch (e) {
           entry.pageErrors.push(`SHOT FAILED: ${String(e).slice(0, 300)}`);

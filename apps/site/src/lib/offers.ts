@@ -33,7 +33,7 @@ export const POINTS: (Point & { n: number })[] = (
     },
     {
       title: "The discount library and the tender",
-      text: "Shoppers search the library for coupons on what they're about to buy, so your offer turns up at the right moment. Or they post a purchase as a tender and let businesses bid for it. Bring your sharpest price.",
+      text: "Two things here. The discount library is where shoppers search before they buy, so the coupon for what they're about to buy is there, and yours turns up at the right moment. The tender is for when they're buying: they put the purchase up, businesses bid, and they get one best-price list, lowest price first, and pick the winner. Bring your sharpest price.",
     },
     {
       title: "Freebies and competitions where entry forms fill themselves in",

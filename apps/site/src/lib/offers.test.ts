@@ -28,6 +28,18 @@ describe("home page: the seven points", () => {
   });
 });
 
+describe("point 6: two things, the library and the tender", () => {
+  it("says the library is for before you buy and the tender is for when you are buying", () => {
+    const p = POINTS[5]!;
+    expect(p.text).toMatch(/two things/i);
+    expect(p.text).toMatch(/discount library/i);
+    expect(p.text).toMatch(/before they buy/i);
+    expect(p.text).toMatch(/tender/i);
+    expect(p.text).toMatch(/best-price list, lowest price first/i);
+    expect(p.text).toMatch(/pick the winner/i);
+  });
+});
+
 describe("anchors on the home page", () => {
   it("has the avatar section the fourth point lands on", () => {
     const home = readFileSync(new URL("../pages/index.astro", import.meta.url), "utf8");
