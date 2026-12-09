@@ -115,14 +115,14 @@ export default async function TeensPage({ searchParams }: Props) {
           />
         </Card>
         <Card title="Spend by category">
-          <p className="small muted">Average A$ a month per active teen.</p>
+          <p className="small muted">Average AUD $ a month per active teen.</p>
           <BarChart
             title="Spend by category"
             description="Average spend a month per active teen, by category. Sensitive categories are not reported for teens."
             orientation="horizontal"
             labels={spend.map((s) => s.label)}
-            series={[{ id: "spend", name: "A$ a month", color: "var(--sa)", values: spend.map((s) => s.amount) }]}
-            valueLabels={spend.map((s) => `A$${s.amount.toFixed(2)}`)}
+            series={[{ id: "spend", name: "AUD $ a month", color: "var(--sa)", values: spend.map((s) => s.amount) }]}
+            valueLabels={spend.map((s) => `AUD $${s.amount.toFixed(2)}`)}
           />
           <p className="xs muted">Sensitive categories are never reported for teens.</p>
         </Card>

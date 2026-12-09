@@ -58,7 +58,7 @@ export function YourTalView({ d }: { d: Present<YourTalRaw> }) {
         <StatTile
           label="Points issued"
           value={d.pointsInPeriod}
-          note={<span className="muted">1 point = A$0.001 of voucher value</span>}
+          note={<span className="muted">1 point = AUD $0.001 of voucher value</span>}
           spark={last12(d.pointsSeries)}
           sparkColor="var(--yt)"
         />
@@ -122,7 +122,7 @@ export function YourTalView({ d }: { d: Present<YourTalRaw> }) {
             title="Campaign money"
             orientation="horizontal"
             labels={d.money.map((m) => m.label)}
-            series={[{ id: "money", name: "A$", color: "var(--yt)", values: d.money.map((m) => m.amount) }]}
+            series={[{ id: "money", name: "AUD $", color: "var(--yt)", values: d.money.map((m) => m.amount) }]}
             valueLabels={d.money.map((m) => fmtAud(m.amount))}
           />
         </Card>
