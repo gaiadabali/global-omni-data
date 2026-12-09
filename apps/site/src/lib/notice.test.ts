@@ -5,7 +5,12 @@ import { CONTACT_EMAIL } from "./site";
 describe("privacy notice facts", () => {
   it("formats the effective date", () => {
     expect(effectiveLabel("2026-11-27")).toBe("27 November 2026");
-    expect(effectiveLabel()).toBe("27 November 2026");
+    expect(effectiveLabel()).toBe("9 December 2026");
+  });
+
+  it("is version 1.2, effective 9 December 2026", () => {
+    expect(NOTICE.version).toBe("1.2");
+    expect(NOTICE.effective).toBe("2026-12-09");
   });
 
   it("falls back without a placeholder while entity, ABN and email are unset", () => {
