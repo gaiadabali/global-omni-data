@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { featuredProfiles } from "@god/synthetic";
 import { allowedInEmergency } from "../access";
 import {
@@ -22,7 +22,7 @@ import { BREAK_GLASS_AMR } from "../store/limits";
 import type { Viewer } from "../types";
 import { beginEnrol, revokeKey } from "./enrol";
 import { emergencyOptions, emergencyVerify } from "./signin";
-import { CONFIG, authResponse, fakeWebAuthn, world } from "./testing/fixtures";
+import { CONFIG, T0, authResponse, fakeWebAuthn, world } from "./testing/fixtures";
 
 /**
  * An emergency (break-glass) session may read what an Owner reads and revoke sessions, nothing more. Each refusal
@@ -130,6 +130,14 @@ describe("the four forbidden actions are refused in an emergency session", () =>
 });
 
 describe("what an emergency session may still do", () => {
+  // The data layer lists active sessions against the real clock, while these sessions are made on the fixtures'
+  // fixed clock (T0). Without pinning the real clock to T0 they count as long ended and the lists come back empty.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(T0);
+  });
+  afterEach(() => vi.useRealTimers());
+
   it("revoke another person's session, and sign them out everywhere; audited as usual", async () => {
     const w = world();
     const { viewer } = await emergencySession(w);
