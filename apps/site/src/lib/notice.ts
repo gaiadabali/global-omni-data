@@ -4,6 +4,12 @@ import { CONTACT_EMAIL } from "./site";
  * The GOD Group Privacy Notice's facts, in one place. `entity`, `abn` and `privacyEmail` are still to be
  * confirmed (2026-11-27). While they are null the page falls back to wording that needs no placeholder, and
  * the page never shows a square bracket. Fill them in here and nowhere else.
+ *
+ * Approval record: version 1.2 (website chat assistants) is owner-approved 2026-12-09, by instruction, under the
+ * owner's 2026-12-05 rule that legal wording is approved by the owner, not outside counsel (see
+ * god/websites/redesign-2026-12-04/spambank-claims.md header). The apps (YourTal, SnapApps, Free Tax Returns) still
+ * record acceptances against version 1.1 on purpose: bumping their constants would ask every member to accept again,
+ * and that is the owner's call. Changelog: Trust and privacy page, section "Changes".
  */
 export const NOTICE: {
   version: string;
@@ -13,8 +19,8 @@ export const NOTICE: {
   privacyEmail: string | null;
   deletionWindow: string;
 } = {
-  version: "1.1",
-  effective: "2026-11-27",
+  version: "1.2",
+  effective: "2026-12-09",
   // MOCK (founder, 2026-11-27): replace with the registered entity name and its ABN before launch.
   // The ABN stays null on purpose: an invented ABN could belong to a real business.
   entity: "Global Omni Data Pty Ltd",
