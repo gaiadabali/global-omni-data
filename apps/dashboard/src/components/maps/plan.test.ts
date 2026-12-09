@@ -104,9 +104,9 @@ describe("activity requests", () => {
   });
 
   it("sends category and the age band in the API's spelling", () => {
-    const url = activityUrl({ category: "cafe", ageBand: "13–17", month: "2026-11" }, 5);
-    expect(url).toBe("/api/map/activity?month=2026-11&h3=5&category=cafe&ageBand=13%E2%80%9317");
-    expect(new URL(url, "http://x").searchParams.get("ageBand")).toBe("13–17");
+    const url = activityUrl({ category: "cafe", ageBand: "18–24", month: "2026-11" }, 5);
+    expect(url).toBe("/api/map/activity?month=2026-11&h3=5&category=cafe&ageBand=18%E2%80%9324");
+    expect(new URL(url, "http://x").searchParams.get("ageBand")).toBe("18–24");
   });
 
   it("sends a box from resolution 6, and never asks for res 8", () => {
@@ -121,7 +121,7 @@ describe("activity requests", () => {
     const query = { month: "2026-11", h3: 7, bbox: snapBBox(sydney, 9.6) };
     const panned: BBox = [sydney[0] + 0.1, sydney[1], sydney[2] + 0.1, sydney[3]];
     expect(planActivity(filters, { z: 9.6, bbox: panned }, { url, query })).toBe(url);
-    expect(planActivity({ ...filters, ageBand: "13–17" }, { z: 9.6, bbox: sydney }, { url, query })).not.toBe(url);
+    expect(planActivity({ ...filters, ageBand: "18–24" }, { z: 9.6, bbox: sydney }, { url, query })).not.toBe(url);
   });
 });
 
@@ -153,6 +153,6 @@ describe("the panels' requests", () => {
     expect(hotspotsUrl({ category: "all", ageBand: "all", month: "2026-11" }, sydney, 10)).toBe(
       "/api/map/hotspots?month=2026-11&limit=10&bbox=150.9%2C-34%2C151.4%2C-33.7",
     );
-    expect(activityAreaUrl({ category: "all", ageBand: "13–17", month: "2026-11" }, "abc")).toContain("ageBand=13%E2%80%9317");
+    expect(activityAreaUrl({ category: "all", ageBand: "18–24", month: "2026-11" }, "abc")).toContain("ageBand=18%E2%80%9324");
   });
 });

@@ -27,7 +27,6 @@ import InsightPage from "./insight/page";
 import HomePage from "./page";
 import PersonPage from "./person/page";
 import QualityPage from "./quality/page";
-import TeensPage from "./teens/page";
 
 const V: Record<string, Viewer> = {
   owner: { id: "dev-owner", displayName: "Alex Morgan", role: "owner" },
@@ -44,7 +43,6 @@ const V: Record<string, Viewer> = {
 const empty = { searchParams: Promise.resolve({}) };
 const PAGES: Record<string, { page: (p: typeof empty) => Promise<unknown>; allowed: string[] }> = {
   insight: { page: InsightPage, allowed: ["owner", "executive", "data"] },
-  teens: { page: TeensPage, allowed: ["owner", "executive", "data"] },
   person: { page: PersonPage, allowed: ["owner", "data"] },
   quality: {
     page: QualityPage as unknown as (p: typeof empty) => Promise<unknown>,
@@ -88,9 +86,6 @@ describe("the print view and the other query forms", () => {
     await expect(InsightPage({ searchParams: Promise.resolve({ print: "1" }) })).rejects.toThrow(
       "FORBIDDEN",
     );
-    await expect(
-      TeensPage({ searchParams: Promise.resolve({ print: "1", entity: "cat-pharm" }) }),
-    ).rejects.toThrow("FORBIDDEN");
     as("executive");
     await expect(
       PersonPage({ searchParams: Promise.resolve({ id: "G-AAAA-BBBB" }) }),
@@ -101,9 +96,6 @@ describe("the print view and the other query forms", () => {
     as("owner");
     await expect(
       InsightPage({ searchParams: Promise.resolve({ entity: "nope" }) }),
-    ).resolves.toBeTruthy();
-    await expect(
-      TeensPage({ searchParams: Promise.resolve({ entity: "cat-pharm" }) }),
     ).resolves.toBeTruthy();
   });
 });
@@ -172,13 +164,10 @@ describe("an emergency (break-glass) Owner session", () => {
 
   it("reads the Owner's pages, but gets a 403 on an export view even by its URL", async () => {
     vi.mocked(getViewer).mockResolvedValue(emergency);
-    for (const page of [InsightPage, TeensPage, PersonPage, AdminPage]) {
+    for (const page of [InsightPage, PersonPage, AdminPage]) {
       await expect(page(empty)).resolves.toBeTruthy();
     }
     await expect(InsightPage({ searchParams: Promise.resolve({ print: "1" }) })).rejects.toThrow("FORBIDDEN");
-    await expect(TeensPage({ searchParams: Promise.resolve({ print: "1", entity: "kidzone" }) })).rejects.toThrow(
-      "FORBIDDEN",
-    );
   });
 
   it("opens no profile from a link", async () => {

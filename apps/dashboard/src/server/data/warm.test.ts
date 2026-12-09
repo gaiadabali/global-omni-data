@@ -20,7 +20,7 @@ describe("warm-up", () => {
     for (let i = 0; i < w.n; i++) if (!w.isBusiness[i]) byState[w.state[i]!] = byState[w.state[i]!]! + w.weight[i]!;
     const lines = [
       `cold start warm-up ${ms} ms`,
-      `points ${w.n}; registered people ${people}; businesses ${w.businessesByMonth.god[23]}; teens ${w.teenPeople} (${((100 * w.teenPeople) / people).toFixed(2)}%)`,
+      `points ${w.n}; registered people ${people}; businesses ${w.businessesByMonth.god[23]}`,
       ...(["yourtal", "snapapp", "ftr"] as const).map((b) => `${b}: people ${w.peopleByMonth[b][23]}, businesses ${w.businessesByMonth[b][23]}`),
       `people by state: ${STATE_CODES.map((c, i) => `${c} ${((100 * byState[i]!) / people).toFixed(1)}%`).join(", ")}`,
     ];

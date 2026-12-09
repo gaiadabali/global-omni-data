@@ -4,7 +4,7 @@ import { trend } from "./series";
 import { CATEGORIES, MONTHS } from "./world";
 
 /**
- * Brand insight and teen market: who shops at a fictional chain, merchant or category. Exact numbers; the
+ * Brand insight: who shops at a fictional chain, merchant or category. Exact numbers; the
  * dashboard's data layer turns every count into a thresholded figure for the viewer. Deterministic: the same
  * entity gives the same report on every machine. Ported from the approved prototype (2026-11-26).
  */
@@ -84,14 +84,9 @@ export function insightEntity(id: string): InsightEntity | undefined {
   return INSIGHT_ENTITIES.find((e) => e.id === id);
 }
 
-/** Whether the entity's category is sensitive (pharmacy and health): higher threshold, never in teen figures. */
+/** Whether the entity's category is sensitive (pharmacy and health): higher threshold. */
 export function isSensitiveEntity(e: InsightEntity): boolean {
   return CATEGORIES[e.category]?.sensitive === true;
-}
-
-/** The entities a teen report may cover: never a sensitive category. */
-export function teenEntities(): InsightEntity[] {
-  return INSIGHT_ENTITIES.filter((e) => !isSensitiveEntity(e));
 }
 
 /* ---------------- vocabulary ---------------- */
@@ -102,16 +97,7 @@ const SEGMENTS: Record<number, readonly string[]> = {
   2: ["Coffee daily", "Weekday lunch", "Weekend brunch", "Remote workers", "Takeaway commuters"],
   3: ["Home upgraders", "Gift buyers", "Bargain hunters", "Outdoor enthusiasts", "Fashion regulars"],
   4: ["Family health stock-up", "Skincare buyers", "Seasonal-wellness buyers", "Regular repeat scripts", "Baby and toddler care"],
-  5: ["Family weekend planners", "Birthday-party hosts", "School-holiday parents", "Date-night goers", "Teen groups"],
-};
-
-/** Teen segments are about what teens do, never about what they buy in a sensitive category. */
-const TEEN_SEGMENTS: Record<number, readonly string[]> = {
-  0: ["Servo snack stops", "After-sport drink runs", "Lifts with family", "Pocket-money spenders", "Late-afternoon top-ups"],
-  1: ["Lunch-break grabbers", "Family shop helpers", "Snack and drink buyers", "Weekend meal planners", "Late-night top-ups"],
-  2: ["After-school bubble tea", "Friend-group hangouts", "Weekend brunch", "Study-break coffee", "Dessert and treats"],
-  3: ["Sneaker and streetwear fans", "Gift buyers", "Back-to-school shoppers", "Phone and gadget buyers", "Bargain hunters"],
-  5: ["Friend-group outings", "Birthday-party guests", "School-holiday regulars", "Arcade and gaming fans", "Cinema goers"],
+  5: ["Family weekend planners", "Birthday-party hosts", "School-holiday parents", "Date-night goers", "Friend-group outings"],
 };
 
 const COMPETITORS: Record<number, readonly string[]> = {
@@ -142,7 +128,7 @@ const SPEND: Record<number, { labels: readonly string[]; weights: readonly numbe
   5: { labels: ["Under AUD $25", "AUD $25–59", "AUD $60–119", "AUD $120+"], weights: [14, 34, 32, 20] },
 };
 
-/** Adult age mix by category, bands 18–24 to 65+ (the teen band is reported by the teen market only). */
+/** Adult age mix by category, bands 18–24 to 65+. */
 const AGE_MIX: Record<number, readonly number[]> = {
   0: [0.18, 0.3, 0.22, 0.15, 0.1, 0.05],
   1: [0.1, 0.22, 0.28, 0.2, 0.12, 0.08],
@@ -152,7 +138,6 @@ const AGE_MIX: Record<number, readonly number[]> = {
   5: [0.04, 0.2, 0.34, 0.22, 0.1, 0.1],
 };
 export const ADULT_AGE_LABELS = ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"] as const;
-export const TEEN_AGE_LABELS = ["13–14", "15–16", "17"] as const;
 
 export const OCCUPATIONS = [
   "Hospitality and retail",
@@ -195,8 +180,7 @@ export interface SegmentRow {
 
 export interface AudienceReport {
   entity: InsightEntity;
-  teen: boolean;
-  /** Registered people in the audience (teens: aged 13 to 17). */
+  /** Registered people in the audience. */
   audience: number;
   /** The last 12 months, oldest first. */
   months: string[];
@@ -207,7 +191,6 @@ export interface AudienceReport {
   homeAreas: AreaRow[];
   activityAreas: AreaRow[];
   age: ShareRow[];
-  /** Empty for teens: occupation and income are not held for them. */
   occupation: ShareRow[];
   income: ShareRow[];
   segments: SegmentRow[];
@@ -282,32 +265,28 @@ function areas(e: InsightEntity, r: Rng, a: number, spill: boolean): AreaRow[] {
     .sort((x, y) => y.n - x.n);
 }
 
-/** The audience report for one entity. `teen: true` gives the 13 to 17 version (about 18% of the adult audience). */
-export function audienceReport(e: InsightEntity, opts: { teen: boolean }): AudienceReport {
-  const teen = opts.teen;
-  if (teen && isSensitiveEntity(e)) throw new RangeError("sensitive categories never appear in teen figures");
-  const r = mulberry32(e.seed * 91 + (teen ? 500 : 0));
-  const a = teen ? Math.round(e.audience * 0.18) : e.audience;
+/** The audience report for one entity. */
+export function audienceReport(e: InsightEntity): AudienceReport {
+  const r = mulberry32(e.seed * 91);
+  const a = e.audience;
 
-  const gs = trend(e.seed * 7 + (teen ? 3 : 0), a * 0.34, a, 0.02).slice(-12);
+  const gs = trend(e.seed * 7, a * 0.34, a, 0.02).slice(-12);
   gs[gs.length - 1] = a;
   const g90 = (gs[11]! - gs[8]!) / gs[8]!;
 
   const homeAreas = areas(e, r, a, false);
   const activityAreas = areas(e, r, a, true);
 
-  const age = teen
-    ? rows(TEEN_AGE_LABELS, jit(r, [0.27, 0.4, 0.33]), a)
-    : rows(ADULT_AGE_LABELS, jit(r, AGE_MIX[e.category]!), a);
-  const occupation = teen ? [] : rows(OCCUPATIONS, jit(r, [24, 17, 15, 14, 9, 12, 9]), a);
-  const income = teen ? [] : rows(INCOME_BANDS, jit(r, [11, 31, 48, 8, 2]), a);
+  const age = rows(ADULT_AGE_LABELS, jit(r, AGE_MIX[e.category]!), a);
+  const occupation = rows(OCCUPATIONS, jit(r, [24, 17, 15, 14, 9, 12, 9]), a);
+  const income = rows(INCOME_BANDS, jit(r, [11, 31, 48, 8, 2]), a);
 
-  const segNames = (teen ? TEEN_SEGMENTS[e.category] : SEGMENTS[e.category]) ?? [];
+  const segNames = SEGMENTS[e.category] ?? [];
   const segments: SegmentRow[] = segNames
     .map((name, i) => {
       const sh = 0.34 - i * 0.045 + (r() - 0.5) * 0.04;
       const ar = 0.12 + r() * 0.08;
-      return { name, n: Math.round(sh * a), areaShare: ar, index: Math.round((sh / ar) * 100 * (teen ? 0.9 : 1)) };
+      return { name, n: Math.round(sh * a), areaShare: ar, index: Math.round((sh / ar) * 100) };
     })
     .sort((x, y) => y.index - x.index);
 
@@ -319,13 +298,10 @@ export function audienceReport(e: InsightEntity, opts: { teen: boolean }): Audie
     .sort((x, y) => y.n - x.n);
 
   const brandShares = [0.64 + r() * 0.1, 0.38 + r() * 0.14, 0.1 + r() * 0.08];
-  const godBrands: ShareRow[] = teen
-    ? rows(["YourTal only", "YourTal and SnapApp", "SnapApp only"], [0.82, 0.14, 0.04], a)
-    : rows(["YourTal", "SnapApp", "Free Tax Returns"], brandShares, a);
+  const godBrands: ShareRow[] = rows(["YourTal", "SnapApp", "Free Tax Returns"], brandShares, a);
 
   return {
     entity: e,
-    teen,
     audience: a,
     months: MONTHS.slice(-12),
     series: gs,
@@ -346,64 +322,5 @@ export function audienceReport(e: InsightEntity, opts: { teen: boolean }): Audie
       householdsWithChildrenPct: 28 + (e.seed % 5),
       bornOverseasPct: 22 + (e.seed % 6),
     },
-  };
-}
-
-/* ---------------- teen market, group-wide ---------------- */
-
-export interface TeenMarket {
-  /** Shares of all teens in GOD (0..1), for the dashboard to turn into counts. */
-  interestsDeclared: { label: string; share: number }[];
-  interestsLearned: { label: string; share: number }[];
-  /** Average A$ a month per active teen. Sensitive categories are not reported for teens, so they are not here. */
-  spendPerActiveTeen: { label: string; amount: number }[];
-  loyalty: { label: string; share: number }[];
-  guardianNoticeShare: number;
-  usesYourTalShare: number;
-  alsoSnapAppShare: number;
-  repeatRate: number;
-  visitsPerActiveTeen: number;
-  cameBackWithin30Days: number;
-  alsoVisitedCompetitor: number;
-}
-
-export function teenMarket(): TeenMarket {
-  return {
-    interestsDeclared: [
-      { label: "Gaming", share: 0.71 },
-      { label: "Music and live shows", share: 0.58 },
-      { label: "Football and sport", share: 0.49 },
-      { label: "Fashion and sneakers", share: 0.41 },
-      { label: "Food and bubble tea", share: 0.38 },
-      { label: "Art and making", share: 0.22 },
-    ],
-    interestsLearned: [
-      { label: "Cafés and desserts", share: 0.64 },
-      { label: "Arcades and play venues", share: 0.57 },
-      { label: "Fast fashion", share: 0.44 },
-      { label: "Phone and gadgets", share: 0.33 },
-      { label: "Cinema", share: 0.31 },
-      { label: "Skate and outdoors", share: 0.19 },
-    ],
-    spendPerActiveTeen: [
-      { label: "Cafés & takeaway", amount: 23.4 },
-      { label: "Entertainment", amount: 19.8 },
-      { label: "Retail", amount: 17.2 },
-      { label: "Groceries", amount: 8.1 },
-      { label: "Fuel", amount: 2.2 },
-    ],
-    loyalty: [
-      { label: "Once a month or less", share: 0.41 },
-      { label: "2 to 3 times a month", share: 0.34 },
-      { label: "Weekly", share: 0.19 },
-      { label: "Two or more a week", share: 0.06 },
-    ],
-    guardianNoticeShare: 0.94,
-    usesYourTalShare: 0.96,
-    alsoSnapAppShare: 0.14,
-    repeatRate: 0.38,
-    visitsPerActiveTeen: 2.6,
-    cameBackWithin30Days: 0.38,
-    alsoVisitedCompetitor: 0.27,
   };
 }

@@ -12,7 +12,7 @@ import { openTransaction, type Transaction } from "./transaction";
  *   1. the transaction cookie opens (untampered, under 10 minutes) and `state` matches it;
  *   2. the code is redeemed and the ID token validated (issuer, audience, nonce, expiry, signature);
  *   3. `amr` must contain `hwk` (a passkey): otherwise "password";
- *   4. `age_band` must be "adult": a teen is refused ("teen");
+ *   4. `age_band` must be "adult": anything else is refused ("not-adult");
  *   5. the allow-list by sub; an unbound entry is bound by email once (bindSub);
  *   6. the entry must be invited or active: otherwise "not-listed", with no hint whether the email exists.
  * Every refusal writes a `signin.refused` audit event with a keyed hash of the sub, never the sub or the email.
@@ -51,12 +51,6 @@ export interface CallbackInput {
   ip: string | null;
 }
 
-/** YourTal's refusal codes (docs/26 §1.5) that map to one of our states. */
-const PROVIDER_REFUSALS: Record<string, SigninReason> = {
-  teen_not_allowed: "teen",
-  teen_invite_required: "teen",
-};
-
 export async function handleCallback(
   input: CallbackInput,
   deps: CallbackDeps,
@@ -91,9 +85,8 @@ export async function handleCallback(
   const error = input.query.get("error");
   if (error) {
     const code = (input.query.get("error_description") ?? "").slice(0, 60);
-    const mapped = PROVIDER_REFUSALS[code];
     return refuse(
-      mapped ?? "retry",
+      "retry",
       `YourTal refused or the person cancelled (${/^[a-z_]+$/.test(code) ? code : error.slice(0, 40)})`,
     );
   }
@@ -126,8 +119,8 @@ export async function handleCallback(
   if (!strongEnough(amr))
     return refuse("password", "Signed in without a passkey (amr has no hwk)", sub);
   // 4. Adults only. Anything but "adult" is refused; a missing band is not assumed to be adult.
-  if (claims.age_band === "teen") return refuse("teen", "A teen account", sub);
-  if (claims.age_band !== "adult") return refuse("retry", "The ID token has no age_band", sub);
+  if (claims.age_band === undefined) return refuse("retry", "The ID token has no age_band", sub);
+  if (claims.age_band !== "adult") return refuse("not-adult", "An account that is not marked adult", sub);
 
   // A fresh passkey check for an existing session.
   if (txn.freshFor) {

@@ -90,7 +90,7 @@ interface AreaT {
   brands: { brand: string; people: PNumT; businesses: PNumT }[];
   god: { people: PNumT; businesses: PNumT } | null;
   series: { months: string[]; values: number[] };
-  ageMix: { band: string; teen: boolean; people: PNumT; share: number | null }[];
+  ageMix: { band: string; people: PNumT; share: number | null }[];
 }
 interface MixT {
   category: string;
@@ -107,7 +107,7 @@ interface ActivityAreaT {
   area: { level: string; id: string; name: string; parent: string };
   total: PNumT;
   categoryMix: MixT[];
-  ageMix: { band: string; teen: boolean; people: PNumT; share: number | null }[];
+  ageMix: { band: string; people: PNumT; share: number | null }[];
   merchants: { id: string; name: string; suburb: string; category: string; value: number; display: string; suppressed: boolean }[];
 }
 
@@ -293,9 +293,7 @@ describe("area detail", () => {
     expect(a.selection.rank.of).toBeGreaterThan(1);
     expect(a.selection.rank.rank).toBeGreaterThanOrEqual(1);
     expect(a.selection.rank.within.length).toBeGreaterThan(1);
-    expect(a.ageMix.map((x) => x.band)).toEqual(["13–17", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
-    expect(a.ageMix[0]!.teen).toBe(true);
-    expect(a.ageMix.slice(1).every((x) => !x.teen)).toBe(true);
+    expect(a.ageMix.map((x) => x.band)).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
   });
 
   it("describes a state, an SA4, and an h3 cell", async () => {
@@ -340,20 +338,11 @@ describe("area detail", () => {
     for (const band of e.ageMix) if (band.people.suppressed) expect(band.share).toBeNull();
   });
 
-  it("keeps teen figures at 20 or more", async () => {
-    const q = `level=sa4&id=125&brand=snapapp`;
-    const e = await ok<AreaT>(handleArea(exec, sp(q)));
-    const teen = e.ageMix[0]!;
-    expect(teen.teen).toBe(true);
-    expect(teen.people.suppressed ? teen.people.display === "<20" : teen.people.value >= 20).toBe(true);
-    // The owner gets no teen figure under 20 either.
-    const small = await ok<AreaT>(handleArea(owner, sp("level=sa2&id=" + SA2.id + "&brand=ftr&month=2024-12")));
-    const t = small.ageMix[0]!.people;
-    if (t.suppressed) expect([t.display, t.value]).toEqual(["<20", 0]);
-    else expect(t.value).toBeGreaterThanOrEqual(20);
-    // FTR has no teens at all.
-    const ftr = await ok<AreaT>(handleArea(owner, sp("level=state&id=NSW&brand=ftr")));
-    expect(ftr.ageMix[0]!.people.display).toBe("<20");
+  it("keeps age-band figures at 10 or more for an executive", async () => {
+    const e = await ok<AreaT>(handleArea(exec, sp(`level=sa4&id=125&brand=snapapp`)));
+    for (const band of e.ageMix) {
+      expect(band.people.suppressed ? band.people.display === "<10" : band.people.value >= 10).toBe(true);
+    }
   });
 
   it("shows a brand lead only their own brand, never the GOD total", async () => {
@@ -400,15 +389,13 @@ describe("activity: heat names, hotspots and area detail", () => {
     expect(h.hotspots.length).toBeLessThanOrEqual(50);
   });
 
-  it("keeps teens at 20 or more and drops sensitive categories from teen hotspots", async () => {
-    const h = await ok<HotspotsT>(handleHotspots(exec, sp("ageBand=13-17&limit=30")));
+  it("takes an age band: figures stay at 10 or more for an executive", async () => {
+    const h = await ok<HotspotsT>(handleHotspots(exec, sp("ageBand=25-34&limit=30")));
     expect(h.hotspots.length).toBeGreaterThan(0);
     for (const x of h.hotspots) {
-      expect(x.value).toBeGreaterThanOrEqual(20);
-      expect(x.mix.some((m) => m.category === "pharm")).toBe(false);
-      for (const m of x.mix) expect(m.suppressed ? m.display === "<20" : (m.value ?? 0) >= 20).toBe(true);
+      expect(x.value).toBeGreaterThanOrEqual(10);
+      for (const m of x.mix) expect(m.suppressed ? m.display === (m.category === "pharm" ? "<20" : "<10") : (m.value ?? 0) >= 10).toBe(true);
     }
-    expect((await handleHotspots(exec, sp("ageBand=13-17&category=pharm"))).status).toBe(400);
   });
 
   it("limits a brand lead's hotspots to people who also use their brand", async () => {
@@ -423,7 +410,7 @@ describe("activity: heat names, hotspots and area detail", () => {
     expect(a.area.parent).toBe("Greater Sydney, NSW");
     expect(a.total.value).toBeGreaterThan(10);
     expect(a.categoryMix.map((m) => m.category)).toEqual(["fuel", "groc", "cafe", "retail", "pharm", "ent"]);
-    expect(a.ageMix.map((m) => m.band)).toEqual(["13–17", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
+    expect(a.ageMix.map((m) => m.band)).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
     expect(a.merchants.length).toBeGreaterThan(0);
     expect(a.merchants.length).toBeLessThanOrEqual(10);
     for (const m of a.merchants) expect(m.suburb.length).toBeGreaterThan(1);
@@ -442,16 +429,13 @@ describe("activity: heat names, hotspots and area detail", () => {
     expect((await handleActivityArea(exec, sp("level=sa4&id=125"))).status).toBe(400);
   });
 
-  it("applies the teen rules in area detail: no sensitive category, and the teen band never beside one", async () => {
+  it("applies an age band in area detail, beside any category", async () => {
     const cell = latLngToCell(-33.815, 151.0035, 6);
-    const teen = await ok<ActivityAreaT>(handleActivityArea(exec, sp(`level=h3&id=${cell}&ageBand=13-17`)));
-    expect(teen.categoryMix.some((m) => m.category === "pharm")).toBe(false);
-    for (const m of teen.categoryMix) expect(m.people?.suppressed ? m.people.display === "<20" : (m.people?.value ?? 0) >= 20).toBe(true);
-    expect(teen.total.suppressed ? teen.total.display === "<20" : teen.total.value >= 20).toBe(true);
-    for (const shop of teen.merchants) expect(shop.category).not.toBe("pharm");
-    const pharm = await ok<ActivityAreaT>(handleActivityArea(exec, sp(`level=h3&id=${cell}&category=pharm`)));
-    expect(pharm.ageMix.some((m) => m.teen)).toBe(false);
-    expect((await handleActivityArea(exec, sp(`level=h3&id=${cell}&ageBand=13-17&category=pharm`))).status).toBe(400);
+    const aged = await ok<ActivityAreaT>(handleActivityArea(exec, sp(`level=h3&id=${cell}&ageBand=25-34`)));
+    expect(aged.categoryMix).toHaveLength(6);
+    expect(aged.ageMix.map((m) => m.band)).toEqual(["18–24", "25–34", "35–44", "45–54", "55–64", "65+"]);
+    const pharm = await ok<ActivityAreaT>(handleActivityArea(exec, sp(`level=h3&id=${cell}&category=pharm&ageBand=25-34`)));
+    for (const shop of pharm.merchants) expect(shop.category).toBe("pharm");
   });
 
   it("limits a brand lead's activity area to people who also use their brand", async () => {

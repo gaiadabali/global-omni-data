@@ -5,16 +5,15 @@ import type { Viewer } from "./types";
  * THE PRIVACY SEAM. Every number that can reach an executive or a brand lead passes through presentCount.
  *
  *   adult figures:            under 10 shows as "<10"
- *   teen and sensitive:       under 20 shows as "<20"
+ *   sensitive:                under 20 shows as "<20"
  *   owner and data roles:     get the exact value of a small adult or sensitive count, with suppressed: true so
- *                             the UI can show a "small number" marker. Never a teen count under 20: those exist
- *                             for nobody (teen data standard, approved 2026-11-26)
+ *                             the UI can show a "small number" marker
  *
  * Brand roles never get the exact value below the threshold, not even in a JSON response (exact is null).
  */
-export type CountKind = "adult" | "teen" | "sensitive";
+export type CountKind = "adult" | "sensitive";
 
-export const THRESHOLDS: Record<CountKind, number> = { adult: 10, teen: 20, sensitive: 20 };
+export const THRESHOLDS: Record<CountKind, number> = { adult: 10, sensitive: 20 };
 
 export interface PresentedCount {
   /** What to print: a formatted number, or "<10" / "<20". */
@@ -42,8 +41,7 @@ export function presentCount(
   const value = Math.round(n);
   const threshold = THRESHOLDS[opts.kind];
   if (value >= threshold) return { display: fmtInt(value), exact: value, suppressed: false };
-  // Teen figures under 20 exist for nobody, Owner and Data team included (teen data standard, pack tab 3).
-  if (opts.kind !== "teen" && seesExactSmallNumbers(opts.viewer)) {
+  if (seesExactSmallNumbers(opts.viewer)) {
     return { display: fmtInt(value), exact: value, suppressed: true };
   }
   return { display: `<${threshold}`, exact: null, suppressed: true };
@@ -60,7 +58,7 @@ export function plottableCount(
   if (!Number.isFinite(n) || n < 0) throw new RangeError(`plottableCount: not a count: ${n}`);
   const value = Math.round(n);
   if (value >= THRESHOLDS[opts.kind]) return value;
-  return opts.kind !== "teen" && seesExactSmallNumbers(opts.viewer) ? value : 0;
+  return seesExactSmallNumbers(opts.viewer) ? value : 0;
 }
 
 /** For charts: the number to plot. A suppressed count is plotted as 0 for roles that must not see it. */

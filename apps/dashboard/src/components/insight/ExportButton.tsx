@@ -14,7 +14,7 @@ export function ExportButton({
   entity,
   reportName,
 }: {
-  kind: "insight" | "teens";
+  kind: "insight";
   entity: string;
   reportName: string;
 }) {
@@ -32,7 +32,7 @@ export function ExportButton({
         intro={
           <p>
             {reportName}. The report prints every count as a brand would see it: groups under 10
-            print as &quot;&lt;10&quot; (under 20 for teens and sensitive categories), for every
+            print as &quot;&lt;10&quot; (under 20 for sensitive categories), for every
             role.
           </p>
         }

@@ -1,5 +1,5 @@
 import { GEO_VERSION } from "@god/geo";
-import { AGE_BANDS, CATEGORIES, CURRENT_MONTH, MONTHS, TEEN_BAND } from "@god/synthetic";
+import { AGE_BANDS, CATEGORIES, CURRENT_MONTH, MONTHS } from "@god/synthetic";
 import { canQueryBrand, requireApi } from "./access";
 import {
   DataAccessError,
@@ -121,7 +121,7 @@ export function parseAreaQuery(sp: URLSearchParams): Parsed<Omit<AreaQuery, "vis
   };
 }
 
-/** category and ageBand, shared by the activity endpoints. The teen band never goes with a sensitive category. */
+/** category and ageBand, shared by the activity endpoints. */
 function parseActivityFilters(sp: URLSearchParams): Parsed<{ category?: string; ageBand?: string }> {
   const category = sp.get("category");
   if (category !== null && !CATEGORIES.some((c) => c.id === category)) {
@@ -131,9 +131,6 @@ function parseActivityFilters(sp: URLSearchParams): Parsed<{ category?: string; 
   const ageRaw = sp.get("ageBand")?.replace("-", "–") ?? null;
   if (ageRaw !== null && !(AGE_BANDS as readonly string[]).includes(ageRaw)) {
     return bad(`ageBand must be one of ${AGE_BANDS.join(", ")}`);
-  }
-  if (ageRaw === AGE_BANDS[TEEN_BAND] && category !== null && CATEGORIES.find((c) => c.id === category)?.sensitive) {
-    return bad("sensitive categories never appear in teen figures");
   }
   return {
     ok: true,
@@ -325,10 +322,8 @@ export interface MapMeta {
   /** "YYYY-MM", oldest first. */
   months: string[];
   currentMonth: string;
-  /** Age band names as the API spells them ("13–17", "18–24", ...). */
+  /** Age band names as the API spells them ("18–24", "25–34", ...). */
   ageBands: string[];
-  /** Index into `ageBands` of the teen band. */
-  teenBand: number;
   categories: { id: string; name: string; sensitive: boolean }[];
   /** The static boundary files (public/geo, generated from @god/geo). The URLs carry the data version and are immutable. */
   geo: { version: string; levels: Record<"state" | "sa4" | "sa3" | "sa2", string> };
@@ -339,7 +334,6 @@ export function mapMeta(): MapMeta {
     months: [...MONTHS],
     currentMonth: CURRENT_MONTH,
     ageBands: [...AGE_BANDS],
-    teenBand: TEEN_BAND,
     categories: CATEGORIES.map((c) => ({ id: c.id, name: c.name, sensitive: c.sensitive })),
     geo: {
       version: GEO_VERSION,

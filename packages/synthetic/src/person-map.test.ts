@@ -15,8 +15,8 @@ import {
 } from "./person-map";
 import { allProfiles, generateProfileDetail } from "./person";
 
-const adults = allProfiles().filter((p) => !p.teen);
-const details = (() => adults.map((p) => generateProfileDetail(p as Parameters<typeof generateProfileDetail>[0])))();
+const adults = allProfiles();
+const details = adults.map((p) => generateProfileDetail(p));
 const maps = details.map((d) => d.activity).filter((a): a is ActivityMapDetail => a !== null);
 
 function inFence(g: FenceGeometry, lon: number, lat: number): boolean {

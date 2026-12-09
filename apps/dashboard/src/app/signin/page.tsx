@@ -25,7 +25,7 @@ const REASONS = {
     text: "This sign-in used a password. The dashboard needs a passkey.",
     action: "Sign in again with your passkey",
   },
-  teen: {
+  "not-adult": {
     title: "This account can't be used here",
     text: "Sign in with a different account, or go back.",
     action: null,
@@ -56,7 +56,7 @@ type Reason = keyof typeof REASONS;
 const DEMO: { reason: Reason; label: string }[] = [
   { reason: "not-listed", label: "Not on the allow-list" },
   { reason: "password", label: "Password, no passkey" },
-  { reason: "teen", label: "Teen account" },
+  { reason: "not-adult", label: "Not an adult account" },
   { reason: "expired", label: "Session ended" },
   { reason: "retry", label: "Did not finish" },
   { reason: "unavailable", label: "YourTal down" },

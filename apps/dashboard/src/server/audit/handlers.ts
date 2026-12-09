@@ -45,7 +45,7 @@ const str = (v: unknown, max = 500): string => (typeof v === "string" ? v.slice(
  */
 async function gate(
   viewer: Viewer | null,
-  page: "insight" | "teens" | "person" | "admin",
+  page: "insight" | "person" | "admin",
   action: GuardedAction,
   deps: Pick<Deps, "audit">,
 ): Promise<Fail | null> {
@@ -74,7 +74,7 @@ async function freshOrFail(deps: Deps): Promise<Fail | null> {
 /* ---------------- open a Person 360 profile ---------------- */
 
 export type OpenResult =
-  { ok: true; outcome: "opened" | "teen-refused" | "not-found"; id: string } | Fail;
+  { ok: true; outcome: "opened" | "not-found"; id: string } | Fail;
 
 export async function handleOpenProfile(
   viewer: Viewer | null,
@@ -104,9 +104,8 @@ export async function handleExport(
   input: { kind: string; entity: string },
   deps: Deps = {},
 ): Promise<ExportResult> {
-  const kind = input.kind === "teens" ? "teens" : input.kind === "insight" ? "insight" : null;
-  if (!kind) return { ok: false, error: "Unknown report." };
-  const denied = await gate(viewer, kind, "export", deps);
+  if (input.kind !== "insight") return { ok: false, error: "Unknown report." };
+  const denied = await gate(viewer, "insight", "export", deps);
   if (denied || !viewer) return denied ?? { ok: false, error: "Sign in required." };
   const entity = str(input.entity, 40);
   const audit = deps.audit ?? getAuditLog();
@@ -114,12 +113,8 @@ export async function handleExport(
 
   let name: string;
   try {
-    // Building the export view also proves the entity exists and may be reported on (a teen report never
-    // covers a sensitive category).
-    const r =
-      kind === "insight"
-        ? await data.insight({ entity, forExport: true })
-        : await data.teens({ entity, forExport: true });
+    // Building the export view also proves the entity exists and may be reported on.
+    const r = await data.insight({ entity, forExport: true });
     name = r.report.entity.name;
   } catch (e) {
     if (e instanceof RangeError) return { ok: false, error: "That report is not available." };
@@ -130,13 +125,13 @@ export async function handleExport(
   await audit.append({
     who: viewer.id,
     action: "export.pdf",
-    target: `${kind}:${entity}`,
-    reason: `${kind === "insight" ? "Brand insight report" : "Teen market report"}: ${name} (PDF)`,
+    target: `insight:${entity}`,
+    reason: `Brand insight report: ${name} (PDF)`,
   });
   return {
     ok: true,
     reportName: name,
-    printPath: `/${kind}?entity=${encodeURIComponent(entity)}&print=1&auto=1`,
+    printPath: `/insight?entity=${encodeURIComponent(entity)}&print=1&auto=1`,
   };
 }
 

@@ -1,4 +1,4 @@
-import { areas, bandResidents, ageGroupCounts, isOtherTerritory } from "@god/geo";
+import { areas, isOtherTerritory } from "@god/geo";
 import { CITIES, STATE_CODES, kmBetween } from "./geo";
 import { cumulative, hash01 } from "./rng";
 
@@ -18,15 +18,11 @@ export interface Placement {
   brandCum: number[][];
   /** Cumulative SA2 weights for a business: residents, leaning to the denser SA2s. */
   bizCum: number[];
-  /** Chance that a YourTal or SnapApp person in this SA2 is a teen (the national 9.3% scaled by the SA2's age mix). */
-  teenP: Float64Array;
   /** State index (as in STATE_CODES) of each SA2, -1 for the Other Territories. */
   sa2State: Int8Array;
 }
 
 const DEFAULT_AFFINITY = [0.9, 0.6, 1.3] as const;
-/** Teens are about 8% of users, on YourTal and SnapApp only. Matches world.ts. */
-const TEEN_PROBABILITY = 0.0932;
 
 let cached: Placement | null = null;
 
@@ -63,34 +59,6 @@ export function getPlacement(): Placement {
   const brandCum = [0, 1, 2].map((b) => cumulative(Array.from(popW, (p, i) => p * affinity[i]![b]! * wobble[b]![i]!)));
   const bizCum = cumulative(Array.from(bizW));
 
-  // Teen share of each SA2's residents aged 13 and over, against the national share.
-  const share = new Float64Array(n);
-  let teens = 0;
-  let adults13 = 0;
-  sa2.forEach((a, i) => {
-    const counts = ageGroupCounts("sa2", a.id);
-    if (!counts || sa2State[i]! < 0) return;
-    const bands = bandResidents(counts);
-    const total = bands.reduce((x, y) => x + y, 0);
-    share[i] = total > 0 ? bands[0]! / total : 0;
-    teens += bands[0]!;
-    adults13 += total;
-  });
-  const national = adults13 > 0 ? teens / adults13 : 0.08;
-  const factor = new Float64Array(n);
-  let weighted = 0;
-  let wsum = 0;
-  for (let i = 0; i < n; i++) {
-    factor[i] = national > 0 ? Math.min(2.2, Math.max(0.4, share[i]! / national)) : 1;
-    // The average weight over the three first brands stands for who gets sampled.
-    const w = (popW[i]! * (affinity[i]![0]! + affinity[i]![1]!)) / 2;
-    weighted += w * factor[i]!;
-    wsum += w;
-  }
-  const norm = wsum > 0 ? weighted / wsum : 1;
-  const teenP = new Float64Array(n);
-  for (let i = 0; i < n; i++) teenP[i] = Math.min(0.5, (TEEN_PROBABILITY * factor[i]!) / norm);
-
-  cached = { brandCum, bizCum, teenP, sa2State };
+  cached = { brandCum, bizCum, sa2State };
   return cached;
 }

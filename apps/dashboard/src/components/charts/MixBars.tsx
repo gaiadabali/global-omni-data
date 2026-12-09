@@ -7,7 +7,7 @@ export interface MixRow {
   display: string;
   /** Bar length, 0 to 1. null draws no bar (a count the viewer may not see). */
   frac: number | null;
-  /** Smaller text after the label, such as "teens". */
+  /** Smaller text after the label, such as "sensitive". */
   note?: string;
   /** Extra mark after the value, such as the small-number marker. */
   marker?: ReactNode;

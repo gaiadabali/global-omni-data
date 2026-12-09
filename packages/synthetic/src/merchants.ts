@@ -1,6 +1,6 @@
 import { getArea, isOtherTerritory, sa2IndexAt, suburbs, type Suburb } from "@god/geo";
 import { STATE_CODES } from "./geo";
-import { CATEGORIES, CATEGORY_BY_AGE, TEEN_BAND } from "./world";
+import { CATEGORIES, CATEGORY_BY_AGE } from "./world";
 import { gaussian, mulberry32, cumulative, pickCum } from "./rng";
 
 /** Fictional chains. Merchants are businesses, so their shop locations are exact. */
@@ -31,7 +31,7 @@ export interface Merchant {
   base: number;
 }
 
-const AGE_ALL = [0.06, 0.2, 0.27, 0.19, 0.12, 0.09, 0.07];
+const AGE_ALL = [0.2, 0.27, 0.19, 0.12, 0.09, 0.07];
 const CATEGORY_WEIGHT = [4, 6, 7, 6, 3, 3];
 const SIZE_BY_CATEGORY = [300, 500, 175, 235, 125, 85];
 
@@ -117,8 +117,7 @@ export interface ReceiptOptions {
   audienceShare?: number;
 }
 
-/** Receipts a merchant had in a month. Teens never have sensitive-category receipts. */
+/** Receipts a merchant had in a month. */
 export function merchantReceipts(m: Merchant, o: ReceiptOptions): number {
-  if (o.ageBand === TEEN_BAND && CATEGORIES[m.category]!.sensitive) return 0;
   return Math.round(m.base * o.factor * ageShare(m.category, o.ageBand) * (o.audienceShare ?? 1));
 }

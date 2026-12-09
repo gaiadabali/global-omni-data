@@ -27,7 +27,6 @@ export const PAGE_ACCESS: Record<PageId, readonly Role[]> = {
   map: EVERYONE,
   activity: EVERYONE,
   insight: OWNER_EXEC_DATA,
-  teens: OWNER_EXEC_DATA,
   person: ["owner", "data"],
   quality: ["owner", "data"],
   admin: ["owner"],

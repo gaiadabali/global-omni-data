@@ -15,8 +15,7 @@ const months = Array.from({ length: 24 }, (_, i) => {
 const meta: MapMetaLike = {
   months,
   currentMonth: "2026-11",
-  ageBands: ["13–17", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
-  teenBand: 0,
+  ageBands: ["18–24", "25–34", "35–44", "45–54", "55–64", "65+"],
   categories: [
     { id: "fuel", name: "Fuel", sensitive: false },
     { id: "cafe", name: "Cafés & takeaway", sensitive: false },
@@ -121,17 +120,16 @@ describe("activity state", () => {
     });
   });
 
-  it("reads the teen band with a hyphen or an en dash", () => {
-    expect(parseActivityState(sp("ageBand=13-17"), meta).ageBand).toBe("13–17");
-    expect(parseActivityState(sp("ageBand=13%E2%80%9317"), meta).ageBand).toBe("13–17");
+  it("reads an age band with a hyphen or an en dash", () => {
+    expect(parseActivityState(sp("ageBand=25-34"), meta).ageBand).toBe("25–34");
+    expect(parseActivityState(sp("ageBand=25%E2%80%9334"), meta).ageBand).toBe("25–34");
     expect(parseActivityState(sp("ageBand=65%2B"), meta).ageBand).toBe("65+");
     expect(parseActivityState(sp("ageBand=99-100"), meta).ageBand).toBe("all");
   });
 
-  it("drops a sensitive category when the age band is 13–17", () => {
-    expect(parseActivityState(sp("ageBand=13-17&category=pharm"), meta).category).toBe("all");
+  it("keeps a sensitive category beside any age band", () => {
     expect(parseActivityState(sp("ageBand=25-34&category=pharm"), meta).category).toBe("pharm");
-    expect(parseActivityState(sp("ageBand=13-17&category=cafe"), meta).category).toBe("cafe");
+    expect(parseActivityState(sp("ageBand=18-24&category=cafe"), meta).category).toBe("cafe");
   });
 
   it("reads the legend toggles and ignores unknown ones", () => {
@@ -141,9 +139,9 @@ describe("activity state", () => {
   });
 
   it("round-trips with a hyphen in the URL and an en dash in the state", () => {
-    const url = "category=cafe&ageBand=13-17&month=2026-02&heat=0&off=fuel&z=9&lat=-37.81&lon=144.96&sel=M-0012";
+    const url = "category=cafe&ageBand=18-24&month=2026-02&heat=0&off=fuel&z=9&lat=-37.81&lon=144.96&sel=M-0012";
     const s = parseActivityState(sp(url), meta);
-    expect(s.ageBand).toBe("13–17");
+    expect(s.ageBand).toBe("18–24");
     const qs = serialiseActivityState(s, meta);
     expect(qs).toBe(url);
     expect(parseActivityState(sp(qs), meta)).toEqual(s);

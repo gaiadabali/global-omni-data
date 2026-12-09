@@ -349,12 +349,10 @@ main:has(> .pd-page) {
 }
 .pd-measure,
 .pd-lock,
-.pd-teen,
 .pd-check {
   grid-column: 1 / -1;
 }
-.pd-lock,
-.pd-teen {
+.pd-lock {
   margin: 0;
 }
 .pd-check {

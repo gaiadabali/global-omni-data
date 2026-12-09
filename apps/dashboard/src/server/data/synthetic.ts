@@ -71,12 +71,6 @@ const CHANGES: Change[] = [
     pageId: "snapapp",
   },
   {
-    severity: "ok",
-    title: txt("Teen accounts that accepted the GOD notice rose to 94%"),
-    detail: txt("Was 91% a month ago"),
-    pageId: "teens",
-  },
-  {
     severity: "info",
     title: txt("YourTal grew fastest in Brisbane and the Gold Coast"),
     detail: txt("+9.4% and +8.8% this month"),

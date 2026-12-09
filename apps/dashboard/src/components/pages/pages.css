@@ -1,5 +1,5 @@
 /*
- * Styles for Brand insight, Teen market, Person 360, Data quality and Admin, plus the print stylesheet for the
+ * Styles for Brand insight, Person 360, Data quality and Admin, plus the print stylesheet for the
  * exported report. Imported by those pages, so they stay out of globals.css. Same rules as everywhere: tokens
  * only, no style="" attributes (the CSP has no 'unsafe-inline' for styles).
  */

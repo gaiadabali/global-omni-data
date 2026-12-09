@@ -90,7 +90,6 @@ describe("query validation", () => {
     ["h3=4", /h3/],
     ["h3=8&bbox=151,-34,151.3,-33.7", /h3 must be 5, 6 or 7/],
     ["h3=7", /bbox is required/],
-    ["ageBand=13-17&category=pharm&h3=5", /sensitive/],
     ["month=2027-01", /month/],
   ])("rejects activity %s", (qs, message) => {
     const r = parseActivityQuery(sp(qs));
@@ -98,9 +97,9 @@ describe("query validation", () => {
     if (!r.ok) expect(r.error).toMatch(message);
   });
 
-  it("takes a plain hyphen for the teen band", () => {
-    const r = parseActivityQuery(sp("ageBand=13-17&h3=6"));
-    expect(r.ok && r.value.ageBand).toBe("13–17");
+  it("takes a plain hyphen for an age band", () => {
+    const r = parseActivityQuery(sp("ageBand=25-34&h3=6"));
+    expect(r.ok && r.value.ageBand).toBe("25–34");
   });
 
   it("validates the summary query", () => {
@@ -204,15 +203,15 @@ const QUERIES: [string, Kind, string][] = [
   ["area h3 7", "r", `level=h3&id=${PARRAMATTA_CELL7}`],
   ["area h3 6", "r", `level=h3&id=${PARRAMATTA_CELL6}&audience=people`],
   ["activity h3 5 all", "a", "h3=5"],
-  ["activity h3 6 teens", "a", "h3=6&ageBand=13-17"],
+  ["activity h3 6 18-24", "a", "h3=6&ageBand=18-24"],
   ["activity h3 7 Sydney cafe", "a", `h3=7&category=cafe&${SYDNEY}`],
   ["activity h3 7 Sydney", "a", `h3=7&${SYDNEY}`],
   ["activity h3 7 SE Qld 25-34", "a", `h3=7&ageBand=25-34&${SEQ}`],
   ["hotspots national", "h", ""],
   ["hotspots Sydney cafe", "h", `category=cafe&${SYDNEY}`],
-  ["hotspots teens", "h", "ageBand=13-17&limit=20"],
+  ["hotspots 18-24", "h", "ageBand=18-24&limit=20"],
   ["activity area h3 7", "x", `level=h3&id=${PARRAMATTA_CELL7}`],
-  ["activity area h3 5 teens", "x", `level=h3&id=${latLngToCell(-33.815, 151.0035, 5)}&ageBand=13-17`],
+  ["activity area h3 5 18-24", "x", `level=h3&id=${latLngToCell(-33.815, 151.0035, 5)}&ageBand=18-24`],
   ["activity area sa2", "x", `level=sa2&id=${PARRAMATTA_SA2}&category=groc`],
 ];
 

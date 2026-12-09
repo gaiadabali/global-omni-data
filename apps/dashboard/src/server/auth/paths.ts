@@ -23,7 +23,7 @@ export function safeReturnPath(value: unknown): string | null {
 }
 
 export type SigninReason =
-  "not-listed" | "password" | "teen" | "expired" | "retry" | "unavailable" | "signed-out";
+  "not-listed" | "password" | "not-adult" | "expired" | "retry" | "unavailable" | "signed-out";
 
 export function signinPath(reason: SigninReason): string {
   return `/signin?reason=${reason}`;

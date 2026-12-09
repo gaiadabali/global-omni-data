@@ -42,8 +42,6 @@ import { matchRows, shareText } from "./pd-lib";
 import { activityAreaUrl, hotspotsUrl, planActivity, type ShownActivity } from "./plan";
 import { topBy } from "./top";
 import {
-  isSensitive,
-  isTeenBand,
   serialiseActivityState,
   type ActivityState,
   type MapMetaLike,
@@ -205,7 +203,6 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
     if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next);
   }, [ui, view, meta]);
 
-  const teen = isTeenBand(ui.ageBand, meta);
   const offSet = useMemo(() => new Set(ui.off), [ui.off]);
   const zoom = view?.z ?? 3.7;
   const labelMode = zoom < 5 ? "states" : "capitals";
@@ -470,21 +467,18 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
           <div className="pd-toolbar pd-toolbar-chips" data-occ-d="top" data-occ-c="top">
             <div className="pd-chips" role="group" aria-label="Merchant dots by category. Press to show or hide.">
               {meta.categories.map((c) => {
-                const blocked = teen && c.sensitive;
-                const on = !offSet.has(c.id) && !blocked;
+                const on = !offSet.has(c.id);
                 return (
                   <button
                     key={c.id}
                     type="button"
                     className={`pd-chip gm-cat-${c.id}${on ? " on" : ""}`}
                     aria-pressed={on}
-                    disabled={blocked}
-                    title={blocked ? "Not offered for ages 13–17" : undefined}
                     onClick={() => toggleCategory(c.id)}
                   >
                     <i className="pd-dotc" aria-hidden="true" />
                     <span>{c.name}</span>
-                    <span className="pd-chip-n">{blocked ? "–" : fmtInt(inViewByCategory.get(c.id) ?? 0)}</span>
+                    <span className="pd-chip-n">{fmtInt(inViewByCategory.get(c.id) ?? 0)}</span>
                   </button>
                 );
               })}
@@ -583,11 +577,7 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
                     value={ui.category}
                     options={[
                       { value: "all", label: "All categories" },
-                      ...meta.categories.map((c) => ({
-                        value: c.id,
-                        label: teen && c.sensitive ? `${c.name} (not offered for 13–17)` : c.name,
-                        disabled: teen && c.sensitive,
-                      })),
+                      ...meta.categories.map((c) => ({ value: c.id, label: c.name })),
                     ]}
                     onChange={(v) => change({ category: v })}
                   />
@@ -596,15 +586,9 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
                     value={ui.ageBand}
                     options={[
                       { value: "all", label: "All ages" },
-                      ...meta.ageBands.map((a) => ({ value: a, label: isTeenBand(a, meta) ? `${a} (teens)` : a })),
+                      ...meta.ageBands.map((a) => ({ value: a, label: a })),
                     ]}
-                    onChange={(v) =>
-                      change({
-                        ageBand: v,
-                        // The API refuses a sensitive category for teens, so go back to all categories.
-                        category: isTeenBand(v, meta) && isSensitive(ui.category, meta) ? "all" : ui.category,
-                      })
-                    }
+                    onChange={(v) => change({ ageBand: v })}
                   />
                   <label className="pd-check">
                     <input type="checkbox" checked={ui.heat} onChange={(e) => change({ heat: e.target.checked })} />
@@ -612,12 +596,6 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
                   </label>
                   {lockedBrandName ? (
                     <p className="xs muted pd-lock">Your role shows people who also use {lockedBrandName}.</p>
-                  ) : null}
-                  {teen ? (
-                    <p className="note pd-teen">
-                      Teen figures cover groups of 20 or more teens, so smaller groups show as &quot;&lt;20&quot;. Sensitive
-                      categories, such as pharmacy and health, are not offered for ages 13&ndash;17.
-                    </p>
                   ) : null}
                 </div>
               </header>
@@ -683,7 +661,6 @@ export default function ActivityMap({ initial, meta, basemapUrl, lockedBrandName
                   error={areaQ.error}
                   month={ui.month}
                   ageBand={ui.ageBand}
-                  teen={teen}
                   seesExact={seesExact}
                   categoryName={categoryName}
                   onClose={() => select(null)}

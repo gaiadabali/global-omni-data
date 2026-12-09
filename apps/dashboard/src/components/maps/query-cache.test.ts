@@ -71,9 +71,9 @@ describe("MapLoader", () => {
     const { fetcher, pending } = controlled();
     const l = new MapLoader<unknown>(fetcher);
     const p = l.load("/bad");
-    pending[0]!.resolve({ error: "sensitive categories never appear in teen figures" }, 400);
+    pending[0]!.resolve({ error: "ageBand must be one of 18–24, 25–34" }, 400);
     await expect(p).rejects.toThrow(MapRequestError);
-    await expect(p).rejects.toMatchObject({ status: 400, message: "sensitive categories never appear in teen figures" });
+    await expect(p).rejects.toMatchObject({ status: 400, message: "ageBand must be one of 18–24, 25–34" });
   });
 
   it("prefetch fills the cache without aborting the live request", async () => {

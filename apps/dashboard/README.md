@@ -24,7 +24,7 @@ src/
                                  next/dynamic, ssr: false). map/maplibre-worker/route.ts serves MapLibre's worker
                                  file from this origin (CSP worker-src 'self'). GOD_BASEMAP_PMTILES, a same-origin
                                  .pmtiles path, switches on the self-hosted base map; unset = land from au-states.json
-    (shell)/insight|teens|person|quality|admin/   Brand insight (with ?print=1), Teen market, Person 360,
+    (shell)/insight|person|quality|admin/   Brand insight (with ?print=1), Person 360,
                                  Data quality, Admin. Actions write to the audit seam (server/audit)
     (shell)/forbidden.tsx     the 403 screen (a real 403, via forbidden())
     api/map/influence|summary|area|activity|hotspots|activity-area/route.ts   GET handlers, thin wrappers over src/server/map-api.ts
@@ -68,8 +68,8 @@ brand: `BRAND_PAGE` limits the brand pages, `canQueryBrand(viewer, brand)` limit
 
 ## Privacy (`src/server/privacy.ts`)
 
-`presentCount(n, { kind: "adult" | "teen" | "sensitive", viewer })` returns `{ display, exact, suppressed }`.
-Under 10 (adult) or under 20 (teen, sensitive) it is `"<10"` / `"<20"` with `exact: null`. Owner and Data team get the
+`presentCount(n, { kind: "adult" | "sensitive", viewer })` returns `{ display, exact, suppressed }`.
+Under 10 (adult) or under 20 (sensitive) it is `"<10"` / `"<20"` with `exact: null`. Owner and Data team get the
 exact number with `suppressed: true`, and the UI shows the **small number** marker (`<Num n={...} />`). `toPNum` is the
 UI-ready form `{ value, display, suppressed }` (`value` is 0 for a suppressed count the viewer must not see).
 
@@ -83,7 +83,7 @@ UI-ready form `{ value, display, suppressed }` (`value` is 0 for a suppressed co
   compute `band` and `legend`.
 - `index.ts`: `getDashboardData(viewer)`. The only door for pages. It also refuses a brand lead's query for another
   brand, as defence in depth.
-- `legend.ts`: log-rounded legend bands that always start `<10` (`<20` for teen and sensitive).
+- `legend.ts`: log-rounded legend bands that always start `<10` (`<20` for sensitive).
 
 ### Map API
 
@@ -164,7 +164,7 @@ stored, logged or sent to the browser.
 
 **The callback, in order, before any session exists** (`callback.ts`): the transaction cookie opens and `state`
 matches; the code is redeemed and the ID token validated; `amr` must contain `hwk` (else `/signin?reason=password`);
-`age_band` must be `adult` (a teen: `reason=teen`; missing: `reason=retry`); the allow-list by `sub`, or an unbound
+`age_band` must be `adult` (any other value: `reason=not-adult`; missing: `reason=retry`); the allow-list by `sub`, or an unbound
 entry bound by its email once (`bindSub`; a second sub for a bound entry is refused); the entry must be invited or
 active (else `reason=not-listed`, with no hint whether the email exists). Every refusal writes `signin.refused` with a
 keyed hash of the sub (`sub#…`), never the sub or the email. A sign-in writes `signin.ok`; sign-out writes `signout`.
@@ -174,7 +174,7 @@ SameSite=Lax, Path=/, 8 hours); the store holds only its SHA-256. `getViewer()` 
 under 30 minutes idle and 8 hours old, and the person still active on the allow-list. `lastSeenAt` is written at most
 once a minute. An ended session lands on `/signin?reason=expired`.
 
-**Fresh passkey check** (`fresh.ts`): exports (insight and teens), opening a Person 360 profile, invites and allow-list
+**Fresh passkey check** (`fresh.ts`): exports (insight), opening a Person 360 profile, invites and allow-list
 changes, and adding or revoking emergency keys need the session's last YourTal sign-in under 5 minutes old with `amr` containing `hwk`. Otherwise the action
 answers with `/auth/start?fresh=1`, the modal sends the browser there (YourTal asks for the passkey again) and back,
 and the person presses the button again. The handlers refuse when no gate is passed. Revoking sessions needs no fresh

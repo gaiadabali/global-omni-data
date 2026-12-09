@@ -31,7 +31,7 @@ describe("countLegend", () => {
     ]);
   });
 
-  it("starts with <20 for teen and sensitive figures", () => {
+  it("starts with <20 for sensitive figures", () => {
     expect(countLegend([5, 300], 20).map((b) => b.label)).toEqual(["<20", "20–49", "50–199", "200+"]);
   });
 

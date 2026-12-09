@@ -47,7 +47,6 @@ import type {
   Present,
   QualityRaw,
   SessionRow,
-  TeensRaw,
 } from "./types";
 
 export * from "./types";
@@ -86,18 +85,17 @@ export class DataAccessError extends Error {
 /** How long an opened profile stays open for the person who gave a reason. */
 export const PERSON_GRANT_MS = 30 * 60_000;
 
-/** What a page gets for a Person 360 id. A teen is refused: there is no variant that carries a teen profile. */
+/** What a page gets for a Person 360 id. */
 export type PersonProfile = Present<PersonProfileRaw>;
 
 export type PersonOutcome =
   | { kind: "profile"; profile: PersonProfile }
   | { kind: "emergency-refused"; id: string }
   | { kind: "needs-reason"; id: string }
-  | { kind: "teen-refused"; id: string }
   | { kind: "not-found" };
 
 export type PersonOpenOutcome =
-  { kind: "opened"; id: string } | { kind: "teen-refused"; id: string } | { kind: "not-found" };
+  { kind: "opened"; id: string } | { kind: "not-found" };
 
 export interface AccessEntry {
   who: string;
@@ -165,9 +163,8 @@ export interface ViewerData {
   activityArea(q: ActivityAreaQuery): Promise<PresentedActivityArea | null>;
   /** `forExport` presents every count as a brand would see it, for every role. */
   insight(q: AudienceQuery): Promise<Present<InsightRaw>>;
-  teens(q: { entity?: string; forExport?: boolean }): Promise<Present<TeensRaw>>;
   personSearch(q: string, limit?: number): Promise<PersonSearchRow[]>;
-  /** Writes an audit event. Gives a reason, opens an adult profile for 30 minutes; refuses (and logs) a teen. */
+  /** Writes an audit event. Gives a reason, opens a profile for 30 minutes. */
   personOpen(id: string, reason: string): Promise<PersonOpenOutcome>;
   personGet(id: string): Promise<PersonOutcome>;
   personAccessedBy(id: string): Promise<AccessEntry[]>;
@@ -209,7 +206,7 @@ export function getDashboardData(
   audit: AuditLog = getAuditLog(),
   stores: Pick<Stores, "allowList" | "sessions"> & { breakGlass?: BreakGlassStore; enquiries?: EnquiryStore } = getStores(),
 ): ViewerData {
-  const need = (page: "insight" | "teens" | "person" | "quality" | "admin") => {
+  const need = (page: "insight" | "person" | "quality" | "admin") => {
     if (!canAccessPage(viewer, page))
       throw new DataAccessError(`This role cannot read ${page} data`);
   };
@@ -273,13 +270,6 @@ export function getDashboardData(
       const raw = await source.insight(q);
       return presentTree(raw, q.forExport ? EXPORT_VIEW : viewer);
     },
-    async teens(q) {
-      need("teens");
-      if (q.forExport) notInEmergency("An export");
-      const raw = await source.teens({ ...(q.entity ? { entity: q.entity } : {}) });
-      return presentTree(raw, q.forExport ? EXPORT_VIEW : viewer);
-    },
-
     async personSearch(q, limit) {
       need("person");
       const rows = await source.personSearch(q);
@@ -292,16 +282,6 @@ export function getDashboardData(
         throw new DataAccessError("A reason is required to open a profile");
       const raw = await source.personGet(id);
       if (raw.kind === "not-found") return { kind: "not-found" };
-      if (raw.kind === "teen") {
-        await audit.append({
-          who: viewer.id,
-          action: "person.open",
-          target: raw.id,
-          reason: "Refused: teen profiles cannot be opened",
-          outcome: "refused",
-        });
-        return { kind: "teen-refused", id: raw.id };
-      }
       await audit.append({ who: viewer.id, action: "person.open", target: raw.profile.id, reason });
       return { kind: "opened", id: raw.profile.id };
     },
@@ -311,16 +291,6 @@ export function getDashboardData(
       if (viewer.breakGlass) return { kind: "emergency-refused", id };
       const raw = await source.personGet(id);
       if (raw.kind === "not-found") return { kind: "not-found" };
-      if (raw.kind === "teen") {
-        await audit.append({
-          who: viewer.id,
-          action: "person.open",
-          target: raw.id,
-          reason: "Refused: teen profiles cannot be opened",
-          outcome: "refused",
-        });
-        return { kind: "teen-refused", id: raw.id };
-      }
       // An adult profile opens only for someone who gave a reason in the last 30 minutes.
       const [latest] = await audit.list({
         who: viewer.id,
